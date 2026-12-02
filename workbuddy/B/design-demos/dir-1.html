@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采购管理 · 采购单审核</title>
+<style>
+:root{
+  --ink:#16283F; --ink2:#33445C; --muted:#5B6B80; --line:#DCE3EC; --line2:#EDF1F6;
+  --bg:#F4F6F9; --card:#FFFFFF; --rail:#16283F;
+  --amber:#A85B06; --amber-bg:#FDF3E3; --amber-line:#E8CFA3;
+  --red:#B3261E; --red-bg:#FCECEA; --green:#1B6E4A;
+  --blue:#1E40AF; --blue-bg:#EEF2FB;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink2);font-family:var(--font);font-size:15px;line-height:1.65;
+  font-synthesis:none;line-break:strict;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums slashed-zero;font-feature-settings:"tnum" 1}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--blue);outline-offset:2px}
+svg{display:block;flex:none}
+
+.app{height:100vh;display:grid;grid-template-rows:56px 1fr;grid-template-columns:72px 1fr;overflow:hidden}
+.topbar{grid-column:1/-1;background:var(--card);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:18px;padding:0 22px 0 0;position:relative;z-index:5}
+.brand{width:72px;height:56px;background:var(--rail);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.brand .mark{width:26px;height:26px;border:1.6px solid rgba(255,255,255,.85);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;font:600 13px/1 var(--serif)}
+.crumb{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:9px;white-space:nowrap}
+.crumb b{color:var(--ink);font-weight:600;font-size:15px}
+.crumb .sep{color:#B7C2D0}
+.topbar .spacer{flex:1}
+.env{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:3px 9px;letter-spacing:.02em}
+.rolebox{display:flex;align-items:center;gap:10px;border-left:1px solid var(--line);padding-left:18px}
+.rolebox .lbl{font-size:12px;color:var(--muted)}
+.rolesel{appearance:none;border:1px solid var(--line);background:#F8FAFC url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%235B6B80' stroke-width='1.4'/></svg>") no-repeat right 10px center;
+  padding:6px 30px 6px 11px;border-radius:3px;font-size:13px;color:var(--ink);min-width:172px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--blue-bg);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
+
+.rail{grid-row:2;grid-column:1;background:var(--rail);display:flex;flex-direction:column;align-items:center;
+  padding-top:14px;gap:6px}
+.rail .ico{width:44px;height:44px;border-radius:3px;display:flex;align-items:center;justify-content:center;
+  color:#93A6BD;border:0;background:transparent;position:relative;transition:background .18s,color .18s}
+.rail .ico:hover{background:rgba(255,255,255,.08);color:#fff}
+.rail .ico.on{background:rgba(255,255,255,.13);color:#fff}
+.rail .ico.on::before{content:"";position:absolute;left:-14px;top:11px;bottom:11px;width:2px;background:#E8B45C}
+.rail .railfoot{margin-top:auto;margin-bottom:16px;color:#6E839D;font-size:11px;writing-mode:vertical-rl;letter-spacing:.18em}
+
+.workspace{grid-row:2;grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) 322px;overflow:hidden}
+.docwrap{overflow:auto;padding:16px 30px 20px 34px}
+.doc{max-width:920px;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(22,40,63,.04);padding:0 0 4px}
+.doc-head{padding:18px 28px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:20px}
+.doc-head .left{min-width:0}
+.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.eyebrow i{display:inline-block;width:14px;height:1px;background:#A9B7C8}
+h1{margin:0;font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:.01em;color:var(--ink);line-height:1.2}
+h1 .mono{font-family:var(--font);font-weight:600;font-size:26px;letter-spacing:-.01em}
+.subline{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.state{margin-left:auto;flex:none;text-align:right}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:2px;
+  background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.state .ver{font-size:12px;color:var(--muted);margin-top:7px}
+
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);padding:0 28px;background:#FCFDFE}
+.tab{border:0;background:transparent;padding:11px 18px;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.tab .tnum{font-variant-numeric:tabular-nums;margin-left:6px;font-size:12px;opacity:.75}
+.tabstat{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.tabstat .dot{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+
+.fields{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.field{padding:13px 28px;border-right:1px solid var(--line2);min-width:0}
+.field:nth-child(3n){border-right:0}
+.field:nth-child(-n+3){border-bottom:1px solid var(--line2)}
+.field .k{font-size:12px;color:var(--muted);margin-bottom:3px}
+.field .v{font-size:14px;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field .v.dash{color:var(--muted);font-weight:400}
+
+.amount{padding:16px 28px 14px;display:flex;align-items:flex-end;gap:26px;border-bottom:1px solid var(--line)}
+.amount .main{min-width:0}
+.amount .k{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:2px}
+.big{font-family:var(--font);font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.big .cur{font-size:22px;font-weight:500;margin-right:6px;vertical-align:5px;color:var(--ink2)}
+.threshold{margin-left:auto;text-align:right;flex:none;font-size:13px;color:var(--muted);line-height:1.9}
+.threshold .row{display:flex;justify-content:flex-end;gap:14px}
+.threshold .row span:first-child{color:var(--muted)}
+.threshold b{font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.over{color:var(--amber)!important;font-weight:600}
+.overbox{margin-top:6px;background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber);
+  font-size:12px;padding:4px 10px;border-radius:2px;display:inline-block;font-weight:600}
+
+.sec{padding:12px 28px 2px}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sec-h h2{margin:0;font-size:14px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.sec-h .hint{font-size:12px;color:var(--muted);margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{text-align:left;font-size:12px;font-weight:500;color:var(--muted);padding:8px 10px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#FAFBFD;white-space:nowrap}
+thead th.r,tbody td.r{text-align:right}
+tbody td{padding:9px 10px;border-bottom:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+tbody td.n{font-variant-numeric:tabular-nums}
+tbody tr.line:hover{background:#F8FAFD}
+tr.group td{background:#F7F9FC;border-bottom:1px solid var(--line);padding:8px 10px;font-size:12px;color:var(--ink);font-weight:600}
+tr.group td .who{color:var(--muted);font-weight:400;margin-left:8px}
+tr.group td .sum{float:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+tr.total td{border-top:1px solid var(--line);border-bottom:0;background:#FCFDFE;font-weight:600;color:var(--ink);padding:11px 10px}
+tr.total td .big-sm{font-size:16px;font-variant-numeric:tabular-nums}
+.note{padding:9px 28px 9px;font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.note .tag{flex:none;border:1px solid var(--line);border-radius:2px;padding:1px 6px;color:var(--ink2)}
+.foot{padding:8px 28px 10px;border-top:1px solid var(--line2);font-size:11px;color:#8795A7;letter-spacing:.01em}
+
+.signoff{border-left:1px solid var(--line);background:var(--card);padding:22px 22px 20px;overflow:auto;
+  display:flex;flex-direction:column;gap:18px}
+.so-h{display:flex;align-items:center;gap:9px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.so-h .sq{width:20px;height:20px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;
+  font:600 11px/1 var(--serif);color:var(--ink)}
+.so-h h2{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+.rule{background:#FAFBFD;border:1px solid var(--line);padding:13px 14px}
+.rule .t{font-size:12px;color:var(--muted);margin-bottom:8px}
+.rule .bigline{font-size:13px;color:var(--ink);font-weight:600;line-height:1.7}
+.rule .bigline em{font-style:normal;color:var(--amber)}
+.rule .desc{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
+.ruletable{width:100%;margin-top:10px;border-collapse:collapse;font-size:12px}
+.ruletable td{padding:5px 0;border-top:1px solid var(--line2);color:var(--muted)}
+.ruletable td:last-child{text-align:right;color:var(--ink2);font-weight:500;font-variant-numeric:tabular-nums}
+.ruletable tr.hi td{color:var(--amber)}
+.ruletable tr.hi td:last-child{color:var(--amber);font-weight:600}
+
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl{display:flex;gap:11px;position:relative;padding-bottom:16px}
+.tl::before{content:"";position:absolute;left:4px;top:12px;bottom:0;width:1px;background:var(--line)}
+.tl:last-child{padding-bottom:0}
+.tl:last-child::before{display:none}
+.tl .pt{width:9px;height:9px;border-radius:50%;background:#C9D4E2;border:2px solid var(--card);flex:none;margin-top:4px;z-index:1}
+.tl.now .pt{background:var(--amber);box-shadow:0 0 0 3px var(--amber-bg)}
+.tl .who{font-size:13px;font-weight:600;color:var(--ink)}
+.tl .what{font-size:12px;color:var(--muted);line-height:1.6}
+.tl .when{font-size:11px;color:#8795A7;font-variant-numeric:tabular-nums;margin-top:2px}
+
+.actions{display:flex;flex-direction:column;gap:9px;margin-top:auto;padding-top:6px}
+.btn{border-radius:3px;padding:11px 14px;font-size:14px;font-weight:600;border:1px solid transparent;transition:background .16s,border-color .16s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#243C58}
+.btn.danger{background:#fff;color:var(--red);border-color:#E3B7B3}
+.btn.danger:hover{background:var(--red-bg)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn .arr{margin-left:8px;font-weight:400}
+.scope{font-size:11px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line2);padding-top:12px}
+.scope b{color:var(--ink2);font-weight:600}
+.scope.hidden-role{background:var(--red-bg);border:1px solid #EBC4C0;color:var(--red);padding:10px 12px;border-radius:2px;border-top:0}
+
+.modal{position:fixed;inset:0;background:rgba(16,28,44,.42);display:none;align-items:center;justify-content:center;z-index:20}
+.modal.open{display:flex}
+.dlg{background:#fff;width:440px;max-width:calc(100vw - 40px);border:1px solid var(--line);box-shadow:0 18px 48px rgba(16,28,44,.22)}
+.dlg-h{padding:18px 22px;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink)}
+.dlg-b{padding:18px 22px;font-size:13px;color:var(--ink2);line-height:1.8}
+.dlg-b .kv{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px solid var(--line2)}
+.dlg-b .kv span:first-child{color:var(--muted)}
+.dlg-b .kv b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.dlg-b .concl{margin-top:14px;background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber);
+  padding:10px 12px;font-size:12px;line-height:1.7;border-radius:2px}
+.dlg-b label{display:block;font-size:12px;color:var(--muted);margin:14px 0 6px}
+.dlg-b textarea{width:100%;min-height:74px;resize:vertical;border:1px solid var(--line);border-radius:2px;
+  padding:9px 11px;font-family:inherit;font-size:13px;color:var(--ink2)}
+.dlg-f{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}
+.dlg-f .btn{padding:8px 16px;font-size:13px}
+.btn.ghost{background:#fff;color:var(--ink2);border-color:var(--line)}
+.btn.ghost:hover{background:#F6F8FB}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(12px);background:var(--ink);color:#fff;
+  padding:11px 18px;border-radius:3px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:30;max-width:80vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:1180px){
+  .workspace{grid-template-columns:minmax(0,1fr) 290px}
+  .docwrap{padding:18px 20px 44px 20px}
+  .fields{grid-template-columns:repeat(2,1fr)}
+  .field:nth-child(3n){border-right:1px solid var(--line2)}
+  .field:nth-child(2n){border-right:0}
+  .field:nth-child(-n+3){border-bottom:1px solid var(--line2)}
+  .field:nth-last-child(-n+2){border-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="mark">徐</span></div>
+    <div class="crumb"><b>采购管理</b><span class="sep">/</span><span>采购单审核</span><span class="sep">/</span><span id="crumbId">CG-002</span></div>
+    <div class="spacer"></div>
+    <span class="env">徐州供应链 · 管理后台</span>
+    <div class="rolebox">
+      <span class="lbl">演示角色</span>
+      <select class="rolesel" id="roleSel" aria-label="切换演示角色">
+        <option value="buyer">采购员 · 林岚</option>
+        <option value="chief" selected>采购主管 · 周振</option>
+        <option value="fin1">财务 · 陈静</option>
+        <option value="fin2">财务 · 许珩</option>
+        <option value="supA">供应商甲 · 王磊</option>
+        <option value="supB">供应商乙 · 赵敏</option>
+      </select>
+      <span class="avatar" id="avatar">周</span>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="主导航">
+    <button class="ico" title="经营工作台" aria-label="经营工作台"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+    <button class="ico on" title="采购管理" aria-label="采购管理"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V3h6v1M9 9h6M9 13h6M9 17h4"/></svg></button>
+    <button class="ico" title="供应商作业" aria-label="供应商作业"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg></button>
+    <button class="ico" title="对账中心" aria-label="对账中心"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg></button>
+    <button class="ico" title="报表中心" aria-label="报表中心"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/></svg></button>
+    <div class="railfoot">PC 工作台</div>
+  </nav>
+
+  <main class="workspace">
+    <div class="docwrap">
+      <article class="doc">
+        <div class="doc-head">
+          <div class="left">
+            <div class="eyebrow"><i></i><span id="kindText">手动补库采购 · 采购单</span></div>
+            <h1><span class="mono" id="docId">CG-002</span> <span id="kindCn">补库存采购单</span></h1>
+            <p class="subline" id="sourceLine">无来源销售单 · 采购员手动提交 · 按有效供货条件取价</p>
+          </div>
+          <div class="state">
+            <span class="badge"><span class="dot"></span><span id="stateText">待采购主管审核</span></span>
+            <div class="ver" id="verText">版本 v1 · 2026-12-02 17:08 提交</div>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="采购单切换">
+          <button class="tab" role="tab" data-id="CG-001" aria-selected="false">CG-001 <span class="tnum">50,000.00</span></button>
+          <button class="tab on" role="tab" data-id="CG-002" aria-selected="true">CG-002 <span class="tnum">50,000.01</span></button>
+          <span class="tabstat"><span class="dot"></span>两单均待采购主管审核</span>
+        </div>
+
+        <div class="fields">
+          <div class="field"><div class="k">采购来源</div><div class="v" id="fSource">补库存（手动）</div></div>
+          <div class="field"><div class="k">下单人 / 提交时间</div><div class="v" id="fSubmitter">林岚 · 2026-12-02 17:08</div></div>
+          <div class="field"><div class="k">版本 / 状态</div><div class="v" id="fVersion">v1 · 待采购主管审核</div></div>
+          <div class="field"><div class="k">来源销售行</div><div class="v dash" id="fSales">无（补库存不虚设销售单）</div></div>
+          <div class="field"><div class="k">到货仓</div><div class="v">徐州中央仓 · A 仓</div></div>
+          <div class="field"><div class="k">要求到货时间</div><div class="v num">2026-12-05 08:00 前</div></div>
+        </div>
+
+        <div class="amount">
+          <div class="main">
+            <div class="k">整单含税金额（人民币）</div>
+            <div class="big num"><span class="cur">¥</span><span id="bigTotal">50,000.01</span></div>
+          </div>
+          <div class="threshold">
+            <div class="row"><span>审批阈值</span><b>¥50,000.00</b></div>
+            <div class="row"><span>本单差额</span><b id="diffVal" class="over">+¥0.01</b></div>
+            <div class="overbox" id="overBox">超过阈值 · 通过后须财务复核</div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-h"><h2>供方明细</h2><span class="hint">含税价 · 金额逐行四舍五入到分再合计</span></div>
+          <table>
+            <thead><tr>
+              <th style="width:52px">行号</th><th>供应商 / 商品规格</th><th class="r">数量</th>
+              <th class="r">含税单价</th><th class="r">含税金额</th><th>到货仓 / 要求到货</th>
+            </tr></thead>
+            <tbody id="lines"></tbody>
+            <tfoot><tr class="total"><td colspan="4">整单合计（甲供方 + 乙供方）</td><td class="r"><span class="big-sm" id="sumTotal">¥50,000.01</span></td><td></td></tr></tfoot>
+          </table>
+        </div>
+
+        <div class="note"><span class="tag">单据备注</span><span id="noteText">手动补库采购，无来源销售订单；按有效供货条件核对起订量、交期与资质，保存采购价、税率及账期快照。</span></div>
+        <div class="foot">演示数据：商品、规格、数量、单价、到货仓、到货时间、下单人及备注为虚构补齐；业务规则以业务规格为准。</div>
+      </article>
+    </div>
+
+    <aside class="signoff">
+      <div class="so-h"><span class="sq">签</span><h2>审批判定与签批</h2></div>
+
+      <div class="rule">
+        <div class="t">REQ-023 · 按整单含税总额审批</div>
+        <div class="bigline" id="ruleMain">本单 <em>¥50,000.01</em> 已超过 ¥50,000.00</div>
+        <table class="ruletable">
+          <tr><td>不超过 50,000 元</td><td>主管通过 → 已下达</td></tr>
+          <tr class="hi" id="ruleHi"><td>超过 50,000 元</td><td>主管通过 → 待财务复核</td></tr>
+          <tr><td>财务复核人</td><td>另一名财务人员</td></tr>
+          <tr><td>获批前供方</td><td>不可见本方任务</td></tr>
+        </table>
+        <div class="desc" id="ruleDesc">主管通过后转「待财务复核」，须另一名财务人员通过方可下达；通过后按各自明细拆发本方任务。</div>
+      </div>
+
+      <div>
+        <div class="t" style="font-size:12px;color:var(--muted);margin-bottom:12px">审批轨迹</div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+
+      <div class="actions" id="actions">
+        <button class="btn primary" id="btnPass">审核通过<span class="arr">›</span></button>
+        <button class="btn danger" id="btnReject">驳回并退回重提</button>
+      </div>
+
+      <div class="scope" id="scope"></div>
+    </aside>
+  </main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <div class="dlg-h" id="dlgTitle">确认审核通过</div>
+    <div class="dlg-b" id="dlgBody"></div>
+    <div class="dlg-f">
+      <button class="btn ghost" id="dlgCancel">取消</button>
+      <button class="btn primary" id="dlgOk">确认通过</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var F = function(n){ return Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+  var ORDERS = {
+    "CG-001":{
+      id:"CG-001", kind:"自动缺口采购", kindCn:"销售缺口采购单",
+      source:"来源销售单 XS-2026-1183 · 销售审核后自动提交",
+      fSource:"销售缺口（自动）", fSales:"XS-2026-1183 第 02 行",
+      submitter:"林岚 · 2026-12-02 16:42", version:"v1 · 待采购主管审核",
+      note:"销售审核后自动提交；已扣除已锁库存与已下达待收量，按来源销售行缺口下达。",
+      total:50000.00, a:30000.00, b:20000.00, over:false,
+      lines:[
+        {g:"甲供方",who:"徐州甲食品有限公司",sum:30000.00,rows:[
+          {no:"01",name:"粳米 一级 · 25kg/袋",qty:"400 袋",price:"¥75.0000",amt:"¥30,000.00",wh:"徐州中央仓 · 12-05 08:00"}]},
+        {g:"乙供方",who:"徐州乙农产品有限公司",sum:20000.00,rows:[
+          {no:"02",name:"土豆 鲜品",qty:"5,000.000 kg",price:"¥2.4000",amt:"¥12,000.00",wh:"徐州中央仓 · 12-05 08:00"},
+          {no:"03",name:"大白菜 鲜品",qty:"4,000.000 kg",price:"¥2.0000",amt:"¥8,000.00",wh:"徐州中央仓 · 12-05 08:00"}]}
+      ]
+    },
+    "CG-002":{
+      id:"CG-002", kind:"手动补库采购", kindCn:"补库存采购单",
+      source:"无来源销售单 · 采购员手动提交 · 按有效供货条件取价",
+      fSource:"补库存（手动）", fSales:"无（补库存不虚设销售单）",
+      submitter:"林岚 · 2026-12-02 17:08", version:"v1 · 待采购主管审核",
+      note:"手动补库采购，无来源销售订单；按有效供货条件核对起订量、交期与资质，保存采购价、税率及账期快照。",
+      total:50000.01, a:30000.00, b:20000.01, over:true,
+      lines:[
+        {g:"甲供方",who:"徐州甲食品有限公司",sum:30000.00,rows:[
+          {no:"01",name:"粳米 一级 · 25kg/袋",qty:"400 袋",price:"¥75.0000",amt:"¥30,000.00",wh:"徐州中央仓 · 12-05 08:00"}]},
+        {g:"乙供方",who:"徐州乙农产品有限公司",sum:20000.01,rows:[
+          {no:"02",name:"土豆 鲜品",qty:"5,000.000 kg",price:"¥2.4000",amt:"¥12,000.00",wh:"徐州中央仓 · 12-05 08:00"},
+          {no:"03",name:"大白菜 鲜品",qty:"4,000.005 kg",price:"¥2.0000",amt:"¥8,000.01",wh:"徐州中央仓 · 12-05 08:00"}]}
+      ]
+    }
+  };
+  var ROLES = {
+    buyer:{name:"采购员 · 林岚",tag:"林",scope:"<b>采购员可见</b>：整单、供方明细、销售来源与含税采购价；可提交 / 重提，申请人不得自审。"},
+    chief:{name:"采购主管 · 周振",tag:"周",scope:"<b>采购主管可见</b>：整单与供方明细、审批轨迹；可执行通过 / 驳回，驳回须留原因、操作人、时间与原版。"},
+    fin1:{name:"财务 · 陈静",tag:"陈",scope:"<b>财务可见</b>：采购及对账来源；超过 50,000 元的单据在主管通过后可加签，须由另一名财务人员完成。"},
+    fin2:{name:"财务 · 许珩",tag:"许",scope:"<b>财务可见</b>：采购及对账来源；超过 50,000 元的单据在主管通过后可加签，须由另一名财务人员完成。"},
+    supA:{name:"供应商甲 · 王磊",tag:"王",scope:"<b>供应商可见</b>：获批前不可见本方任务；获批后仅见本方明细与采购价，不见整单合计、另一供方及销售价。",hidden:true},
+    supB:{name:"供应商乙 · 赵敏",tag:"赵",scope:"<b>供应商可见</b>：获批前不可见本方任务；获批后仅见本方明细与采购价，不见整单合计、另一供方及销售价。",hidden:true}
+  };
+  var cur="CG-002", role="chief", mode="pass";
+  var $=function(id){return document.getElementById(id)};
+
+  function renderLines(o){
+    var h="";
+    o.lines.forEach(function(g){
+      h+='<tr class="group"><td colspan="6">'+g.g+'<span class="who">'+g.who+'</span><span class="sum">¥'+F(g.sum)+'</span></td></tr>';
+      g.rows.forEach(function(r){
+        h+='<tr class="line"><td class="n">'+r.no+'</td><td>'+r.name+'</td><td class="r n">'+r.qty+'</td><td class="r n">'+r.price+'</td><td class="r n">'+r.amt+'</td><td>'+r.wh+'</td></tr>';
+      });
+    });
+    $("lines").innerHTML=h;
+  }
+  function renderOrder(){
+    var o=ORDERS[cur];
+    $("crumbId").textContent=o.id;
+    $("kindText").textContent=o.kind+" · 采购单";
+    $("docId").textContent=o.id;
+    $("kindCn").textContent=o.kindCn;
+    $("sourceLine").textContent=o.source;
+    $("fSource").textContent=o.fSource;
+    $("fSales").textContent=o.fSales;
+    $("fSales").className="v"+(o.fSales.indexOf("无")===0?" dash":"");
+    $("fSubmitter").textContent=o.submitter;
+    $("fVersion").textContent=o.version;
+    $("verText").textContent="版本 v1 · "+o.submitter.split(" · ")[1]+" 提交";
+    $("noteText").textContent=o.note;
+    $("bigTotal").textContent=F(o.total);
+    $("sumTotal").textContent="¥"+F(o.total);
+    $("diffVal").textContent=o.over?"+¥0.01":"±¥0.00";
+    $("diffVal").className=o.over?"over":"";
+    $("overBox").textContent=o.over?"超过阈值 · 通过后须财务复核":"等于阈值 · 主管通过即下达";
+    $("overBox").style.background=o.over?"var(--amber-bg)":"#EDF6F1";
+    $("overBox").style.borderColor=o.over?"var(--amber-line)":"#BFDCCB";
+    $("overBox").style.color=o.over?"var(--amber)":"var(--green)";
+    $("ruleMain").innerHTML=o.over?"本单 <em>¥"+F(o.total)+"</em> 已超过 ¥50,000.00":"本单 ¥"+F(o.total)+" 未超过 ¥50,000.00";
+    $("ruleHi").className=o.over?"hi":"";
+    $("ruleDesc").textContent=o.over
+      ?"主管通过后转「待财务复核」，须另一名财务人员通过方可下达；通过后按各自明细拆发本方任务。"
+      :"主管通过即「已下达」，无需财务复核；通过后按各自明细拆发本方任务。";
+    renderLines(o);
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){
+      var on=t.dataset.id===cur; t.className="tab"+(on?" on":""); t.setAttribute("aria-selected",on?"true":"false");
+    });
+    renderTimeline(o);
+  }
+  function renderTimeline(o){
+    $("timeline").innerHTML=
+      '<div class="tl now"><span class="pt"></span><div><div class="who">等待采购主管审核</div>'+
+      '<div class="what">'+o.id+' · '+o.kind+' · 整单含税 ¥'+F(o.total)+'</div>'+
+      '<div class="when">当前状态 · 尚无审批动作</div></div></div>'+
+      '<div class="tl"><span class="pt"></span><div><div class="who">采购员 · 林岚 提交 v1</div>'+
+      '<div class="what">'+(o.id==="CG-001"?"销售审核后自动提交缺口采购":"手动补库采购，无来源销售单")+'</div>'+
+      '<div class="when">'+o.submitter.split(" · ")[1]+'</div></div></div>';
+  }
+  function renderRole(){
+    var r=ROLES[role];
+    $("avatar").textContent=r.tag;
+    $("scope").innerHTML=r.scope;
+    $("scope").className="scope"+(r.hidden?" hidden-role":"");
+    $("actions").style.display=r.hidden?"none":"flex";
+  }
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.className="toast show";
+    clearTimeout(t._tm); t._tm=setTimeout(function(){t.className="toast"},2800);
+  }
+  function openDlg(kind){
+    mode=kind; var o=ORDERS[cur];
+    if(kind==="pass"){
+      $("dlgTitle").textContent="确认审核通过 · "+o.id;
+      $("dlgBody").innerHTML=
+        '<div class="kv"><span>整单含税金额</span><b>¥'+F(o.total)+'</b></div>'+
+        '<div class="kv"><span>审批阈值</span><b>¥50,000.00</b></div>'+
+        '<div class="kv"><span>本单判定</span><b>'+(o.over?"超过阈值 ¥0.01":"未超过阈值")+'</b></div>'+
+        '<div class="kv"><span>执行人</span><b>'+ROLES[role].name+'</b></div>'+
+        '<div class="concl">'+(o.over
+          ?"通过后状态转「待财务复核」，须另一名财务人员通过方可下达；获批前供方不可见任务。"
+          :"通过后状态转「已下达」，无需财务复核；通过后按各自明细拆发本方任务。")+'</div>';
+      $("dlgOk").textContent="确认通过";
+    }else{
+      $("dlgTitle").textContent="驳回并退回重提 · "+o.id;
+      $("dlgBody").innerHTML=
+        '<div class="kv"><span>驳回后状态</span><b>已驳回</b></div>'+
+        '<div class="kv"><span>需留存</span><b>原因 / 操作人 / 时间 / 原版</b></div>'+
+        '<div class="concl">驳回或关闭均释放未生效额度；重提按新合计重新校验主管、财务审批要求。获批前供方不可见任务。</div>'+
+        '<label for="reason">驳回原因（必填）</label><textarea id="reason" placeholder="例如：乙供方大白菜数量与供货条件不符，请核对后重提"></textarea>';
+      $("dlgOk").textContent="确认驳回";
+      $("dlgOk").disabled=true;
+      setTimeout(function(){var el=$("reason"); if(el)el.focus();},30);
+    }
+    $("modal").className="modal open";
+  }
+  function closeDlg(){ $("modal").className="modal"; }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){
+    t.addEventListener("click",function(){ cur=t.dataset.id; renderOrder(); });
+  });
+  $("roleSel").addEventListener("change",function(e){
+    role=e.target.value; renderRole();
+    if(ROLES[role].hidden) toast("当前角色为供应商：获批前不可见本方任务");
+    else toast("已切换角色："+ROLES[role].name);
+  });
+  $("btnPass").addEventListener("click",function(){openDlg("pass")});
+  $("btnReject").addEventListener("click",function(){openDlg("reject")});
+  $("dlgCancel").addEventListener("click",closeDlg);
+  $("modal").addEventListener("click",function(e){if(e.target===$("modal"))closeDlg()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDlg()});
+  $("dlgBody").addEventListener("input",function(e){
+    if(e.target.id==="reason" && mode==="reject") $("dlgOk").disabled=e.target.value.trim().length===0;
+  });
+  $("dlgOk").addEventListener("click",function(){
+    var o=ORDERS[cur], msg;
+    if(mode==="pass") msg="已记录「通过」操作意图："+o.id+(o.over?" 转待财务复核":" 转已下达")+"。方向初稿不推进状态，完整流转在选定方向后交付。";
+    else msg="已记录「驳回」及原因："+o.id+" 转已驳回、释放未生效额度。方向初稿不推进状态。";
+    closeDlg(); toast(msg);
+  });
+  renderOrder(); renderRole();
+})();
+</script>
+</body>
+</html>

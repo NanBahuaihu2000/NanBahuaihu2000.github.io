@@ -1,0 +1,360 @@
+{
+  "version": "158.0.8127.89",
+  "offline": true,
+  "protocol": "file:",
+  "results": [
+    {
+      "size": "1440×900",
+      "remote": [],
+      "errors": [],
+      "visited": [
+        {
+          "label": "默认主管审核 CG-002",
+          "width": 1440,
+          "height": 900,
+          "documentWidth": 1440,
+          "documentHeight": 900,
+          "buttonBounds": [
+            {
+              "text": "驳回",
+              "left": 992,
+              "top": 734,
+              "right": 1148,
+              "bottom": 773
+            },
+            {
+              "text": "审核通过",
+              "left": 1157,
+              "top": 734,
+              "right": 1385,
+              "bottom": 773
+            }
+          ]
+        },
+        {
+          "label": "供方获批前空态",
+          "width": 1440,
+          "height": 900,
+          "documentWidth": 1440,
+          "documentHeight": 900,
+          "buttonBounds": []
+        },
+        {
+          "label": "供方获批前空态",
+          "width": 1440,
+          "height": 900,
+          "documentWidth": 1440,
+          "documentHeight": 900,
+          "buttonBounds": []
+        },
+        {
+          "label": "CG-001 已下达",
+          "width": 1440,
+          "height": 900,
+          "documentWidth": 1440,
+          "documentHeight": 900,
+          "buttonBounds": []
+        },
+        {
+          "label": "财务办理 CG-002",
+          "width": 1440,
+          "height": 900,
+          "documentWidth": 1440,
+          "documentHeight": 900,
+          "buttonBounds": [
+            {
+              "text": "驳回",
+              "left": 992,
+              "top": 734,
+              "right": 1148,
+              "bottom": 773
+            },
+            {
+              "text": "复核通过",
+              "left": 1157,
+              "top": 734,
+              "right": 1385,
+              "bottom": 773
+            }
+          ]
+        },
+        {
+          "label": "本方任务 · 甲供方",
+          "width": 1440,
+          "height": 900,
+          "documentWidth": 1440,
+          "documentHeight": 900,
+          "buttonBounds": []
+        },
+        {
+          "label": "本方任务 · 乙供方",
+          "width": 1440,
+          "height": 900,
+          "documentWidth": 1440,
+          "documentHeight": 900,
+          "buttonBounds": []
+        },
+        {
+          "label": "供方获批前空态",
+          "width": 1440,
+          "height": 900,
+          "documentWidth": 1440,
+          "documentHeight": 900,
+          "buttonBounds": []
+        },
+        {
+          "label": "CG-002 V2 变更后的审批路径",
+          "width": 1440,
+          "height": 900,
+          "documentWidth": 1440,
+          "documentHeight": 900,
+          "buttonBounds": [
+            {
+              "text": "驳回",
+              "left": 992,
+              "top": 734,
+              "right": 1148,
+              "bottom": 773
+            },
+            {
+              "text": "审核通过",
+              "left": 1157,
+              "top": 734,
+              "right": 1385,
+              "bottom": 773
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "label": "初始状态与角色权限",
+          "pass": true
+        },
+        {
+          "label": "两笔草稿提交与重试",
+          "pass": true
+        },
+        {
+          "label": "50,000.00 元主管直达并按供方拆发",
+          "pass": true
+        },
+        {
+          "label": "50,000.01 元独立财务复核与重复审批",
+          "pass": true
+        },
+        {
+          "label": "两家供应商的独立任务、金额与字段",
+          "pass": true
+        },
+        {
+          "label": "主管驳回、缺口占用释放、保留旧版并重提",
+          "pass": true
+        },
+        {
+          "label": "财务驳回后降额重提，按新整单重新路由",
+          "pass": true
+        },
+        {
+          "label": "恢复初始场景与离线加载",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "size": "1366×768",
+      "remote": [],
+      "errors": [],
+      "visited": [
+        {
+          "label": "默认主管审核 CG-002",
+          "width": 1366,
+          "height": 768,
+          "documentWidth": 1366,
+          "documentHeight": 768,
+          "buttonBounds": [
+            {
+              "text": "驳回",
+              "left": 941,
+              "top": 627,
+              "right": 1092,
+              "bottom": 666
+            },
+            {
+              "text": "审核通过",
+              "left": 1101,
+              "top": 627,
+              "right": 1321,
+              "bottom": 666
+            }
+          ]
+        },
+        {
+          "label": "供方获批前空态",
+          "width": 1366,
+          "height": 768,
+          "documentWidth": 1366,
+          "documentHeight": 768,
+          "buttonBounds": []
+        },
+        {
+          "label": "供方获批前空态",
+          "width": 1366,
+          "height": 768,
+          "documentWidth": 1366,
+          "documentHeight": 768,
+          "buttonBounds": []
+        },
+        {
+          "label": "CG-001 已下达",
+          "width": 1366,
+          "height": 768,
+          "documentWidth": 1366,
+          "documentHeight": 768,
+          "buttonBounds": []
+        },
+        {
+          "label": "财务办理 CG-002",
+          "width": 1366,
+          "height": 768,
+          "documentWidth": 1366,
+          "documentHeight": 768,
+          "buttonBounds": [
+            {
+              "text": "驳回",
+              "left": 941,
+              "top": 627,
+              "right": 1092,
+              "bottom": 666
+            },
+            {
+              "text": "复核通过",
+              "left": 1101,
+              "top": 627,
+              "right": 1321,
+              "bottom": 666
+            }
+          ]
+        },
+        {
+          "label": "本方任务 · 甲供方",
+          "width": 1366,
+          "height": 768,
+          "documentWidth": 1366,
+          "documentHeight": 768,
+          "buttonBounds": []
+        },
+        {
+          "label": "本方任务 · 乙供方",
+          "width": 1366,
+          "height": 768,
+          "documentWidth": 1366,
+          "documentHeight": 768,
+          "buttonBounds": []
+        },
+        {
+          "label": "供方获批前空态",
+          "width": 1366,
+          "height": 768,
+          "documentWidth": 1366,
+          "documentHeight": 768,
+          "buttonBounds": []
+        },
+        {
+          "label": "CG-002 V2 变更后的审批路径",
+          "width": 1366,
+          "height": 768,
+          "documentWidth": 1366,
+          "documentHeight": 768,
+          "buttonBounds": [
+            {
+              "text": "驳回",
+              "left": 941,
+              "top": 627,
+              "right": 1092,
+              "bottom": 666
+            },
+            {
+              "text": "审核通过",
+              "left": 1101,
+              "top": 627,
+              "right": 1321,
+              "bottom": 666
+            }
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "label": "初始状态与角色权限",
+          "pass": true
+        },
+        {
+          "label": "两笔草稿提交与重试",
+          "pass": true
+        },
+        {
+          "label": "50,000.00 元主管直达并按供方拆发",
+          "pass": true
+        },
+        {
+          "label": "50,000.01 元独立财务复核与重复审批",
+          "pass": true
+        },
+        {
+          "label": "两家供应商的独立任务、金额与字段",
+          "pass": true
+        },
+        {
+          "label": "主管驳回、缺口占用释放、保留旧版并重提",
+          "pass": true
+        },
+        {
+          "label": "财务驳回后降额重提，按新整单重新路由",
+          "pass": true
+        },
+        {
+          "label": "恢复初始场景与离线加载",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-supervisor.png",
+      "label": "初始主管审核 CG-002",
+      "size": "1440×900"
+    },
+    {
+      "file": "03-boundary-issued.png",
+      "label": "CG-001 恰好 50,000.00 元，主管通过后已下达",
+      "size": "1440×900"
+    },
+    {
+      "file": "05-supplier-tasks.png",
+      "label": "乙供方只能查看本方已下达任务",
+      "size": "1440×900"
+    },
+    {
+      "file": "06-revision-history.png",
+      "label": "主管驳回后重提，保留原版、原因与释放记录",
+      "size": "1440×900"
+    },
+    {
+      "file": "02-supplier-empty.png",
+      "label": "获批前供应商任务为空",
+      "size": "1366×768"
+    },
+    {
+      "file": "04-finance.png",
+      "label": "CG-002 转交另一名财务人员复核",
+      "size": "1366×768"
+    },
+    {
+      "file": "07-recalculated.png",
+      "label": "CG-002 V2 降至 49,950.01 元，重新进入主管审核",
+      "size": "1366×768"
+    }
+  ]
+}

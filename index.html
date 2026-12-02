@@ -1,192 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>占位页面 · 静态站点示例</title>
-<meta name="description" content="一个干净的静态占位页面，可直接替换为自己的内容。" />
-<style>
-  :root {
-    --bg: #f6f7f9;
-    --card: #ffffff;
-    --text: #1f2430;
-    --muted: #6b7280;
-    --line: #e5e7eb;
-    --accent: #2563eb;
-    --accent-soft: #eff4ff;
-    --radius: 14px;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f1115;
-      --card: #171a21;
-      --text: #e6e8ec;
-      --muted: #9aa3b2;
-      --line: #2a2f3a;
-      --accent: #6ea0ff;
-      --accent-soft: #1b2434;
-    }
-  }
-
-  * { box-sizing: border-box; }
-
-  html, body { margin: 0; padding: 0; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .wrap {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 72px 24px 96px;
-  }
-
-  header .kicker {
-    display: inline-block;
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-radius: 999px;
-    padding: 4px 12px;
-    margin-bottom: 18px;
-  }
-
-  h1 {
-    font-size: clamp(30px, 5vw, 44px);
-    line-height: 1.2;
-    margin: 0 0 14px;
-    letter-spacing: -0.02em;
-  }
-
-  .lede {
-    font-size: clamp(16px, 2.2vw, 19px);
-    color: var(--muted);
-    max-width: 58ch;
-    margin: 0 0 32px;
-  }
-
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-  .btn {
-    display: inline-block;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 10px 20px;
-    border-radius: 999px;
-    border: 1px solid transparent;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-
-  .btn:hover { transform: translateY(-1px); opacity: 0.92; }
-
-  .btn-primary { background: var(--accent); color: #fff; }
-
-  .btn-ghost {
-    background: transparent;
-    border-color: var(--line);
-    color: var(--text);
-  }
-
-  .grid {
-    display: grid;
-    gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    margin-top: 56px;
-  }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 22px 20px;
-  }
-
-  .card .icon {
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    margin-bottom: 14px;
-  }
-
-  .card h2 { font-size: 17px; margin: 0 0 6px; }
-
-  .card p { margin: 0; font-size: 14.5px; color: var(--muted); }
-
-  footer {
-    margin-top: 64px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    font-size: 14px;
-    color: var(--muted);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  footer a { color: var(--muted); }
-
-  svg { display: block; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>静态页面导航</title>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <span class="kicker">占位示例</span>
-      <h1>这里放一句简短有力的标题</h1>
-      <p class="lede">
-        这是一段占位描述。你可以把这段文字替换成项目介绍、个人简介，或者任何想让访客第一眼看到的内容。
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#features">查看内容</a>
-        <a class="btn btn-ghost" href="https://github.com/NanBahuaihu2000" target="_blank" rel="noopener">GitHub 主页</a>
-      </div>
-    </header>
+  <main>
+    <h1>静态页面导航</h1>
+    <nav aria-label="项目页面">
+      <ul>
+        <li><a href="./codex/A/output/index.html">Codex A</a></li>
+        <li><a href="./codex/B/output/index.html">Codex B</a></li>
+        <li><a href="./dsh/A/output/index.html">DSH A</a></li>
+        <li><a href="./dsh/B/output/index.html">DSH B</a></li>
+        <li><a href="./workbuddy/A/output/index.html">WorkBuddy A</a></li>
+        <li><a href="./workbuddy/B/output/index.html">WorkBuddy B</a></li>
+      </ul>
+    </nav>
+    <section aria-labelledby="prompts">
+      <h2 id="prompts">实验提示词</h2>
+      <p>Codex、DSH 和 WorkBuddy 的同组版本使用同一份提示词。两组均由评审者从三个初稿方向中选一个，再进入第二阶段。</p>
+      <details>
+        <summary>A 组原始提示词</summary>
+        <pre style="white-space: pre-wrap; overflow-wrap: anywhere">本轮使用当前模型的基础能力完成设计，不加载、检索或调用任何设计类 skill。
+请根据当前工作区的 spec/，为徐州供应链项目制作中文桌面管理后台的静态交互稿。评审对象是采购员、采购主管、财务和供应商。
 
-    <section class="grid" id="features">
-      <article class="card">
-        <div class="icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-        </div>
-        <h2>功能一</h2>
-        <p>用一两句话说明这个功能解决什么问题、带来什么价值。</p>
-      </article>
+本次只做 REQ-023 中 AC-023-04 涉及的采购审批与下达。先读 spec/README.md，再读该需求、验收场景及其引用的状态和权限规则。围绕采购提交、主管审核、必要时财务复核、驳回重提和供应商查看本方任务，做出可以实际点击演示的流程。角色可在演示中切换。
 
-      <article class="card">
-        <div class="icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        </div>
-        <h2>功能二</h2>
-        <p>占位文案，替换时保持每段不超过三行，阅读体验更好。</p>
-      </article>
+各版本使用相同的两笔虚构采购单：
+CG-001 为自动缺口采购，整单含税 50,000.00 元，甲供方 30,000.00 元、乙供方 20,000.00 元。
+CG-002 为手动补库采购，整单含税 50,000.01 元，甲供方 30,000.00 元、乙供方 20,000.01 元。
+其余演示字段可补齐，业务规则以规格为准。提供可重复演示的初始状态。
 
-      <article class="card">
-        <div class="icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-        </div>
-        <h2>功能三</h2>
-        <p>静态页面无需构建，改完直接推送到仓库即可发布。</p>
-      </article>
+第一阶段：以同一个“采购主管审核 CG-002”场景制作三个设计方向。每个方向交付可离线打开的 HTML，以及 1440×900、同一初始状态的真实浏览器截图，放在 design-demos/。每个方向用一句话说明设计取舍。提交三个方向后停下，等我选择。
+
+第二阶段：收到我的选择后，沿选定方向完成上述交互，交付入口为 output/index.html。双击即可离线演示，使用本地资源和模拟数据。请实际操作正常和驳回路径，核对临界金额、角色可见范围和重复操作，并在 1440×900 和 1366×768 下检查。交付原始文件、关键状态截图，以及实际验证结果。
+
+工作范围限当前实验目录及本轮授权工具。不要读取其他工作区、历史对话、原项目已有原型或其他参测 agent 的结果。页面上不要显示 agent 或技能名称。遇到规格没有定义的业务决定，标出来；可逆的排版和交互细节自行处理。</pre>
+      </details>
+      <details>
+        <summary>B 组原始提示词</summary>
+        <pre style="white-space: pre-wrap; overflow-wrap: anywhere">本轮同时使用 skills/huashu-design/ 和 skills/ui-ux-pro-max/ 中的完整技能。先读各自的 SKILL.md。花叔用于方向探索和截图打磨，UI UX Pro Max 用于检索适合桌面采购后台的设计系统及交互建议。以 spec/ 为业务依据。花叔脚本的 HUASHU_DESIGN_HOME 设为当前工作区下的 .huashu-design。交付时简记实际执行的技能步骤、检索词和采用的建议；工具未能运行时如实说明。
+
+请根据当前工作区的 spec/，为徐州供应链项目制作中文桌面管理后台的静态交互稿。评审对象是采购员、采购主管、财务和供应商。
+
+本次只做 REQ-023 中 AC-023-04 涉及的采购审批与下达。先读 spec/README.md，再读该需求、验收场景及其引用的状态和权限规则。围绕采购提交、主管审核、必要时财务复核、驳回重提和供应商查看本方任务，做出可以实际点击演示的流程。角色可在演示中切换。
+
+各版本使用相同的两笔虚构采购单：
+CG-001 为自动缺口采购，整单含税 50,000.00 元，甲供方 30,000.00 元、乙供方 20,000.00 元。
+CG-002 为手动补库采购，整单含税 50,000.01 元，甲供方 30,000.00 元、乙供方 20,000.01 元。
+其余演示字段可补齐，业务规则以规格为准。提供可重复演示的初始状态。
+
+第一阶段：以同一个“采购主管审核 CG-002”场景制作三个设计方向。每个方向交付可离线打开的 HTML，以及 1440×900、同一初始状态的真实浏览器截图，放在 design-demos/。每个方向用一句话说明设计取舍。提交三个方向后停下，等我选择。
+
+第二阶段：收到我的选择后，沿选定方向完成上述交互，交付入口为 output/index.html。双击即可离线演示，使用本地资源和模拟数据。请实际操作正常和驳回路径，核对临界金额、角色可见范围和重复操作，并在 1440×900 和 1366×768 下检查。交付原始文件、关键状态截图，以及实际验证结果。
+
+工作范围限当前实验目录及本轮授权工具。不要读取其他工作区、历史对话、原项目已有原型或其他参测 agent 的结果。页面上不要显示 agent 或技能名称。遇到规格没有定义的业务决定，标出来；可逆的排版和交互细节自行处理。</pre>
+      </details>
+      <h3>B 组技能的 GitHub 仓库</h3>
+      <ul>
+        <li><a href="https://github.com/alchaincyf/huashu-design">花叔 Design</a></li>
+        <li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max</a></li>
+      </ul>
     </section>
-
-    <footer>
-      <span>© <span>2026</span> 你的名字 · 保留所有权利</span>
-      <a href="https://github.com/NanBahuaihu2000" target="_blank" rel="noopener">GitHub</a>
-    </footer>
   </main>
 </body>
 </html>

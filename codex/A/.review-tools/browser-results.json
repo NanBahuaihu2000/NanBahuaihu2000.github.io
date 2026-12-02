@@ -1,0 +1,110 @@
+{
+  "browser": "158.0.8127.89",
+  "results": [
+    {
+      "file": "a.png",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "cg002": true,
+      "supervisor": true,
+      "amount": true,
+      "approvalActions": [
+        {
+          "label": "驳回",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "label": "审核通过",
+          "visible": true,
+          "disabled": false
+        }
+      ],
+      "horizontalOverflow": false,
+      "errors": [],
+      "failed": [],
+      "remote": [],
+      "pass": true
+    },
+    {
+      "file": "b.png",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "cg002": true,
+      "supervisor": true,
+      "amount": true,
+      "approvalActions": [
+        {
+          "label": "驳回",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "label": "审核通过",
+          "visible": true,
+          "disabled": false
+        }
+      ],
+      "horizontalOverflow": false,
+      "errors": [],
+      "failed": [],
+      "remote": [],
+      "pass": true
+    },
+    {
+      "file": "c.png",
+      "dimensions": [
+        1440,
+        900
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "document": [
+        1440,
+        900
+      ],
+      "cg002": true,
+      "supervisor": true,
+      "amount": true,
+      "approvalActions": [
+        {
+          "label": "驳回",
+          "visible": true,
+          "disabled": false
+        },
+        {
+          "label": "审核通过",
+          "visible": true,
+          "disabled": false
+        }
+      ],
+      "horizontalOverflow": false,
+      "errors": [],
+      "failed": [],
+      "remote": [],
+      "pass": true
+    }
+  ]
+}
