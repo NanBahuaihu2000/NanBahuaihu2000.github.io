@@ -1,0 +1,1552 @@
+{
+  "generatedAt": "2026-12-03T12:18:51.650Z",
+  "startedAt": "2026-12-03T12:18:41.769Z",
+  "page": "file:///Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/index.html",
+  "browser": "Chromium 159.0.8154.6",
+  "requiredScreenshots": [
+    {
+      "path": "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/cg-001-initial-1366x768.png",
+      "width": 1366,
+      "height": 768,
+      "bytes": 237991,
+      "sha256": "e610a95385f107e3fbeddf6246c7f88c53b46e682b910fab549be668ced8d0e6"
+    },
+    {
+      "path": "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/cg-001-initial-1920x1080.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 246237,
+      "sha256": "aa42a0efe3645cbd8b7a0f6f6bafffdd90fd608ed293a54a3499b476fb02335f"
+    }
+  ],
+  "fourResults": [
+    {
+      "id": "approve-cg-001",
+      "title": "批准 CG-001：整单含税 50,000.00 元，主管终审后显示「已下达」",
+      "pass": true,
+      "observations": [
+        "CG-001：整单 ¥50,000.00，主管批准后状态为「已下达」，2 张供应商备货任务与徐州总仓待入库；审批记录 1 条。"
+      ],
+      "evidence": [
+        "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/evidence/cg-001-approved-1366x768.png"
+      ],
+      "checks": [
+        {
+          "name": "默认打开 CG-001",
+          "pass": true,
+          "observed": "CG-001"
+        },
+        {
+          "name": "初始状态为待主管审核",
+          "pass": true,
+          "observed": "待主管审核"
+        },
+        {
+          "name": "整单含税总额 50,000.00",
+          "pass": true,
+          "observed": "¥50,000.00"
+        },
+        {
+          "name": "明细共 2 行",
+          "pass": true,
+          "observed": 2
+        },
+        {
+          "name": "第 1 行为甲粮油大米 200 袋 × 120.00",
+          "pass": true,
+          "observed": "1\t | 甲粮油供应商 | 资格有效 · 报价有效 | \t | 大米 | 25 公斤/袋 | \t200\t袋\t120.00\t24,000.00\t徐州总仓\t | 2026-12-05 18:00 前 | 供方承诺 2026-12-04 前送达"
+        },
+        {
+          "name": "第 2 行为乙粮油食用油 100 箱 × 260.00",
+          "pass": true,
+          "observed": "2\t | 乙粮油供应商 | 资格有效 · 报价有效 | \t | 食用油 | 5 升 × 4 桶/箱 | \t100\t箱\t260.00\t26,000.00\t徐州总仓\t | 2026-12-05 18:00 前 | 供方承诺 2026-12-04 前送达"
+        },
+        {
+          "name": "两行到货仓均为徐州总仓",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "申请人为李婉清",
+          "pass": true,
+          "observed": null
+        },
+        {
+          "name": "审批人为张思远（采购主管）",
+          "pass": true,
+          "observed": "张思远（采购主管）"
+        },
+        {
+          "name": "申请人不得自审提示可见",
+          "pass": true,
+          "observed": "申请人李婉清与当前审批人张思远不是同一人，符合异人审批要求；采购主管审批权限已授权。"
+        },
+        {
+          "name": "采购主管审批权限已授权",
+          "pass": true,
+          "observed": "采购主管 · 已授权采购单审批"
+        },
+        {
+          "name": "批准前去向预览显示直接下达",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "金额判定为未超阈值、仅主管审核",
+          "pass": true,
+          "observed": "未超阈值 · 仅主管审核"
+        },
+        {
+          "name": "核验提示显示两家供方资格、报价、交期有效",
+          "pass": true,
+          "observed": "下达前核验\n4 项通过\n✓\n供应商资格\n2/2 有效\n✓\n报价\n2/2 有效\n✓\n交期\n2/2 可满足\n✓\n到货仓\n均为徐州总仓\n\n任一失效将整单退回"
+        },
+        {
+          "name": "批准后状态显示「已下达」",
+          "pass": true,
+          "observed": "已下达"
+        },
+        {
+          "name": "批准后队列状态更新为「已下达」",
+          "pass": true,
+          "observed": "已下达"
+        },
+        {
+          "name": "结果提示条可见且文本含「已下达」",
+          "pass": true,
+          "observed": "✓\n已批准 · CG-001 已下达\n\n已按供应商拆发 2 张备货任务（甲粮油供应商 1 行、乙粮油供应商 1 行），到货仓徐州总仓，生成待入库记录。审批记录已留存。"
+        },
+        {
+          "name": "结果提示条使用 status live region",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "审批记录恰好 1 条",
+          "pass": true,
+          "observed": "1 条"
+        },
+        {
+          "name": "审批记录含操作人、角色、结果、原版本",
+          "pass": true,
+          "observed": "通过 | 张思远 | 采购主管 | 2026-12-03 20:18:42 | 审批结果 | 已下达 | 原单据版本 | V1 | 审批去向 | 按供应商拆发 2 张备货单 · 徐州总仓待入库 |  | 记录仅追加一次；重复操作不会产生第二次审批结果。"
+        },
+        {
+          "name": "审批记录含拆发去向",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "批准后操作按钮锁定",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "批准后待审数降为 1",
+          "pass": true,
+          "observed": "待审 1"
+        },
+        {
+          "name": "重复点击不产生第二条审批记录",
+          "pass": true,
+          "observed": "1 条"
+        },
+        {
+          "name": "屏幕阅读器状态区收到批准结果",
+          "pass": true,
+          "observed": "CG-001 已批准并下达，审批记录已生成。"
+        }
+      ]
+    },
+    {
+      "id": "approve-cg-002",
+      "title": "批准 CG-002：整单含税 50,001.00 元，主管通过后显示「待财务复核」并交另一名财务",
+      "pass": true,
+      "observations": [
+        "CG-002：整单 ¥50,001.00，主管批准后状态为「待财务复核」，转交财务人员王敏；供应商端尚不可见任务；审批记录 1 条。"
+      ],
+      "evidence": [
+        "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/evidence/cg-002-approved-1366x768.png"
+      ],
+      "checks": [
+        {
+          "name": "同页切换到 CG-002",
+          "pass": true,
+          "observed": "CG-002"
+        },
+        {
+          "name": "CG-002 整单含税总额 50,001.00",
+          "pass": true,
+          "observed": "¥50,001.00"
+        },
+        {
+          "name": "CG-002 大米行保持 120.00",
+          "pass": true,
+          "observed": "1\t | 甲粮油供应商 | 资格有效 · 报价有效 | \t | 大米 | 25 公斤/袋 | \t200\t袋\t120.00\t24,000.00\t徐州总仓\t | 2026-12-05 18:00 前 | 供方承诺 2026-12-04 前送达"
+        },
+        {
+          "name": "CG-002 仅食用油单价改为 260.01",
+          "pass": true,
+          "observed": "2\t | 乙粮油供应商 | 资格有效 · 报价有效 | \t | 食用油 | 5 升 × 4 桶/箱 | \t100\t箱\t260.01\t26,001.00\t徐州总仓\t | 2026-12-05 18:00 前 | 供方承诺 2026-12-04 前送达"
+        },
+        {
+          "name": "CG-002 金额判定为超过阈值、需财务复核",
+          "pass": true,
+          "observed": "超过阈值 · 需财务复核"
+        },
+        {
+          "name": "批准前去向预览含另一名财务人员王敏",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "批准前供应商端不可见任务提示存在",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "批准后状态显示「待财务复核」",
+          "pass": true,
+          "observed": "待财务复核"
+        },
+        {
+          "name": "队列 CG-002 状态更新为「待财务复核」",
+          "pass": true,
+          "observed": "待财务复核"
+        },
+        {
+          "name": "结果提示条可见并含「待财务复核」",
+          "pass": true,
+          "observed": "✓\n主管审核通过 · CG-002 待财务复核\n\n已转交财务人员王敏复核；复核通过后下达并拆发供应商，当前供应商端尚不可见任务。审批记录已留存。"
+        },
+        {
+          "name": "由另一名财务人员王敏接手",
+          "pass": true,
+          "observed": "通过\n张思远\n采购主管\n2026-12-03 20:18:43\n审批结果\n待财务复核\n原单据版本\nV1\n审批去向\n转交王敏（财务）复核\n\n记录仅追加一次；重复操作不会产生第二次审批结果。"
+        },
+        {
+          "name": "审批记录恰好 1 条且结果为待财务复核",
+          "pass": true,
+          "observed": "通过\n张思远\n采购主管\n2026-12-03 20:18:43\n审批结果\n待财务复核\n原单据版本\nV1\n审批去向\n转交王敏（财务）复核\n\n记录仅追加一次；重复操作不会产生第二次审批结果。"
+        },
+        {
+          "name": "财务复核前供应商不可见任务提示存在",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "批准后操作按钮锁定",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "重复点击后记录仍为 1 条",
+          "pass": true,
+          "observed": "1 条"
+        }
+      ]
+    },
+    {
+      "id": "reject-empty-blocked",
+      "title": "空原因驳回被拦截：对话框保持打开，状态仍为待审，无审批记录",
+      "pass": true,
+      "observations": [
+        "空原因（含纯空格）提交均被拦截，对话框保持打开并显示「请填写驳回原因后再提交。」；状态、记录、待审数均不变。"
+      ],
+      "evidence": [
+        "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/evidence/reject-empty-blocked-1366x768.png"
+      ],
+      "checks": [
+        {
+          "name": "驳回对话框打开",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "对话框打开后焦点在原因输入框",
+          "pass": true,
+          "observed": "rejectReason"
+        },
+        {
+          "name": "空原因提交后对话框仍打开",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "空原因错误提示可见",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "空原因错误提示文本正确",
+          "pass": true,
+          "observed": "请填写驳回原因后再提交。"
+        },
+        {
+          "name": "原因输入框标记 aria-invalid",
+          "pass": true,
+          "observed": "true"
+        },
+        {
+          "name": "状态仍为待主管审核",
+          "pass": true,
+          "observed": "待主管审核"
+        },
+        {
+          "name": "未产生审批记录",
+          "pass": true,
+          "observed": "0 条"
+        },
+        {
+          "name": "待审数仍为 2",
+          "pass": true,
+          "observed": "待审 2"
+        },
+        {
+          "name": "仅空格原因仍被拦截",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "Esc 关闭驳回对话框",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "Esc 关闭后焦点回到驳回按钮",
+          "pass": true,
+          "observed": "rejectBtn"
+        },
+        {
+          "name": "取消驳回后状态与记录不变",
+          "pass": true,
+          "observed": true
+        }
+      ]
+    },
+    {
+      "id": "reject-success",
+      "title": "填写原因后驳回成功：状态显示「已驳回」、记录含原因可回查、刷新恢复初始数据",
+      "pass": true,
+      "observations": [
+        "填写原因后驳回成功，状态「已驳回」，记录含原因/操作人/时间/原版本 V1 与额度释放说明；切换两单再回查原因仍在；刷新回到 CG-001 待审初始数据。"
+      ],
+      "evidence": [
+        "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/evidence/reject-success-1366x768.png"
+      ],
+      "checks": [
+        {
+          "name": "原因字数计数已更新",
+          "pass": true,
+          "observed": "29/200"
+        },
+        {
+          "name": "驳回后对话框已关闭",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "状态显示「已驳回」",
+          "pass": true,
+          "observed": "已驳回"
+        },
+        {
+          "name": "队列状态显示「已驳回」",
+          "pass": true,
+          "observed": "已驳回"
+        },
+        {
+          "name": "结果提示条可见且含「已驳回」",
+          "pass": true,
+          "observed": "!\n已驳回 · CG-001\n\n驳回原因已记录，可在本单「审批记录」中查询；未生效额度已释放，可修改后以新版本重新提交。"
+        },
+        {
+          "name": "审批记录恰好 1 条",
+          "pass": true,
+          "observed": "1 条"
+        },
+        {
+          "name": "审批记录含驳回原因",
+          "pass": true,
+          "observed": "驳回 | 张思远 | 采购主管 | 2026-12-03 20:18:46 | 审批结果 | 已驳回 | 原单据版本 | V1 | 审批去向 | 退回申请人，未生效额度已释放 | 驳回原因 |  | 食用油单价与当前有效供货条件报价不一致，请核对后重新提交。 |  | 记录仅追加一次；重复操作不会产生第二次审批结果。"
+        },
+        {
+          "name": "审批记录含操作人、时间、原版本与未生效额度释放",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "操作按钮锁定",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "重复操作后记录仍为 1 条",
+          "pass": true,
+          "observed": "1 条"
+        },
+        {
+          "name": "切换两单后仍可回查驳回原因",
+          "pass": true,
+          "observed": "驳回 | 张思远 | 采购主管 | 2026-12-03 20:18:46 | 审批结果 | 已驳回 | 原单据版本 | V1 | 审批去向 | 退回申请人，未生效额度已释放 | 驳回原因 |  | 食用油单价与当前有效供货条件报价不一致，请核对后重新提交。 |  | 记录仅追加一次；重复操作不会产生第二次审批结果。"
+        },
+        {
+          "name": "刷新后恢复默认 CG-001",
+          "pass": true,
+          "observed": "CG-001"
+        },
+        {
+          "name": "刷新后状态恢复待主管审核",
+          "pass": true,
+          "observed": "待主管审核"
+        },
+        {
+          "name": "刷新后审批记录清空",
+          "pass": true,
+          "observed": "0 条"
+        },
+        {
+          "name": "刷新后待审数恢复 2",
+          "pass": true,
+          "observed": "待审 2"
+        },
+        {
+          "name": "刷新后总额恢复 50,000.00",
+          "pass": true,
+          "observed": "¥50,000.00"
+        }
+      ]
+    }
+  ],
+  "additionalResults": [
+    {
+      "id": "keyboard-focus",
+      "title": "键盘操作与可见焦点：Tab/Enter/Space 可审批，驳回对话框焦点受控且 3px 焦点环可见",
+      "pass": true,
+      "checks": [
+        {
+          "name": "首个 Tab 焦点是跳转链接",
+          "pass": true,
+          "observed": {
+            "cls": "skip-link",
+            "top": 10,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(11, 87, 208)"
+          }
+        },
+        {
+          "name": "跳转链接获得 3px 实线焦点环",
+          "pass": true,
+          "observed": {
+            "cls": "skip-link",
+            "top": 10,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(11, 87, 208)"
+          }
+        },
+        {
+          "name": "跳转链接聚焦后进入可视区域",
+          "pass": true,
+          "observed": 10
+        },
+        {
+          "name": "回车跳转到主内容",
+          "pass": true,
+          "observed": "main-content"
+        },
+        {
+          "name": "Tab 顺序覆盖跳转、两张单、重置、驳回、批准",
+          "pass": true,
+          "observed": [
+            "",
+            "",
+            "",
+            "resetDemo",
+            "rejectBtn",
+            "approveBtn"
+          ]
+        },
+        {
+          "name": "每个可交互元素都有 3px 可见焦点环",
+          "pass": true,
+          "observed": [
+            {
+              "id": "",
+              "cls": "skip-link",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            },
+            {
+              "id": "",
+              "cls": "order-card",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            },
+            {
+              "id": "",
+              "cls": "order-card",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            },
+            {
+              "id": "resetDemo",
+              "cls": "link-btn",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            },
+            {
+              "id": "rejectBtn",
+              "cls": "btn btn-danger-ghost",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            },
+            {
+              "id": "approveBtn",
+              "cls": "btn btn-primary",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            }
+          ]
+        },
+        {
+          "name": "焦点环与背景对比度至少 3:1",
+          "pass": true,
+          "observed": {
+            "outlineColor": "rgb(11, 87, 208)",
+            "background": "rgb(248, 250, 252)",
+            "ratio": 6.1,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px"
+          }
+        },
+        {
+          "name": "空格键批准生效为「已下达」",
+          "pass": true,
+          "observed": "已下达"
+        },
+        {
+          "name": "Tab 到驳回按钮",
+          "pass": true,
+          "observed": "rejectBtn"
+        },
+        {
+          "name": "回车打开驳回对话框",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "对话框打开后焦点在原因输入框",
+          "pass": true,
+          "observed": "rejectReason"
+        },
+        {
+          "name": "Tab 在对话框三个焦点元素间循环（1）",
+          "pass": true,
+          "observed": "confirmReject"
+        },
+        {
+          "name": "对话框按钮焦点环可见",
+          "pass": true,
+          "observed": {
+            "outlineColor": "rgb(11, 87, 208)",
+            "background": "rgb(255, 255, 255)",
+            "ratio": 6.39,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px"
+          }
+        },
+        {
+          "name": "Tab 在对话框三个焦点元素间循环（2）",
+          "pass": true,
+          "observed": "rejectReason"
+        },
+        {
+          "name": "键盘移动到确认驳回按钮",
+          "pass": true,
+          "observed": "confirmReject"
+        },
+        {
+          "name": "键盘提交驳回成功",
+          "pass": true,
+          "observed": "已驳回"
+        },
+        {
+          "name": "键盘驳回记录含原因",
+          "pass": true,
+          "observed": true
+        }
+      ],
+      "error": null,
+      "evidence": [
+        "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/evidence/keyboard-focus-1366x768.png"
+      ],
+      "observations": [
+        "键盘：Tab 覆盖跳转链接、两单、重置、驳回、批准；Enter/Space 可操作；焦点环 3px 实线；驳回对话框焦点循环受控，Esc 可关闭并回到驳回按钮。"
+      ]
+    },
+    {
+      "id": "initial-screenshots",
+      "title": "CG-001 初始截图：1366×768 与 1920×1080 各一张，默认状态正确",
+      "pass": true,
+      "checks": [
+        {
+          "name": "1366×768 默认打开 CG-001",
+          "pass": true,
+          "observed": "CG-001"
+        },
+        {
+          "name": "1366×768 初始状态待审",
+          "pass": true,
+          "observed": "待主管审核"
+        },
+        {
+          "name": "1366×768 初始总额 50,000.00",
+          "pass": true,
+          "observed": "¥50,000.00"
+        },
+        {
+          "name": "1366×768 无横向溢出",
+          "pass": true,
+          "observed": {
+            "scrollWidth": 1366,
+            "scrollHeight": 768,
+            "innerWidth": 1366,
+            "innerHeight": 768
+          }
+        },
+        {
+          "name": "1366×768 截图尺寸正确",
+          "pass": true,
+          "observed": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "name": "1366×768 仅本地文件请求",
+          "pass": true,
+          "observed": {
+            "requests": [
+              "file:///Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/index.html"
+            ],
+            "failed": []
+          }
+        },
+        {
+          "name": "1366×768 无页面脚本错误",
+          "pass": true,
+          "observed": []
+        },
+        {
+          "name": "1920×1080 默认打开 CG-001",
+          "pass": true,
+          "observed": "CG-001"
+        },
+        {
+          "name": "1920×1080 初始状态待审",
+          "pass": true,
+          "observed": "待主管审核"
+        },
+        {
+          "name": "1920×1080 初始总额 50,000.00",
+          "pass": true,
+          "observed": "¥50,000.00"
+        },
+        {
+          "name": "1920×1080 无横向溢出",
+          "pass": true,
+          "observed": {
+            "scrollWidth": 1920,
+            "scrollHeight": 1080,
+            "innerWidth": 1920,
+            "innerHeight": 1080
+          }
+        },
+        {
+          "name": "1920×1080 截图尺寸正确",
+          "pass": true,
+          "observed": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        {
+          "name": "1920×1080 仅本地文件请求",
+          "pass": true,
+          "observed": {
+            "requests": [
+              "file:///Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/index.html"
+            ],
+            "failed": []
+          }
+        },
+        {
+          "name": "1920×1080 无页面脚本错误",
+          "pass": true,
+          "observed": []
+        }
+      ],
+      "error": null,
+      "evidence": [],
+      "observations": []
+    },
+    {
+      "id": "a11y-offline",
+      "title": "对比度 ≥ 4.5:1、文字状态提示、占位符对比度与断网双击加载",
+      "pass": true,
+      "checks": [
+        {
+          "name": "初始页面可见文字对比度全部 ≥ 4.5:1",
+          "pass": true,
+          "observed": []
+        },
+        {
+          "name": "初始页面最差对比度仍高于 4.5:1",
+          "pass": true,
+          "observed": {
+            "text": "待主管审核",
+            "tag": "span",
+            "cls": "chip chip-sm chip-pending",
+            "color": "rgb(146, 64, 14)",
+            "background": "rgb(254, 243, 199)",
+            "fontSize": "10.5px",
+            "ratio": 6.37
+          }
+        },
+        {
+          "name": "驳回原因占位文字对比度 ≥ 4.5:1",
+          "pass": true,
+          "observed": {
+            "placeholder": {
+              "color": "rgb(100, 116, 139)",
+              "background": "rgb(255, 255, 255)"
+            },
+            "ratio": 4.76
+          }
+        },
+        {
+          "name": "驳回对话框与错误提示对比度全部 ≥ 4.5:1",
+          "pass": true,
+          "observed": []
+        },
+        {
+          "name": "空原因错误使用 alert 文本角色",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "结果提示条和屏幕阅读器状态区均为 status live region",
+          "pass": true,
+          "observed": {
+            "bannerRole": "status",
+            "bannerLive": "polite",
+            "srRole": "status",
+            "srLive": "polite"
+          }
+        },
+        {
+          "name": "批准后状态页面可见文字对比度全部 ≥ 4.5:1",
+          "pass": true,
+          "observed": []
+        },
+        {
+          "name": "批准后可见文字状态提示存在",
+          "pass": true,
+          "observed": "✓\n已批准 · CG-001 已下达\n\n已按供应商拆发 2 张备货任务（甲粮油供应商 1 行、乙粮油供应商 1 行），到货仓徐州总仓，生成待入库记录。审批记录已留存。"
+        },
+        {
+          "name": "断网状态可加载本地 index.html",
+          "pass": true,
+          "observed": "CG-001"
+        },
+        {
+          "name": "断网加载无脚本错误",
+          "pass": true,
+          "observed": []
+        }
+      ],
+      "error": null,
+      "evidence": [],
+      "observations": [
+        "对比度扫描（初始/弹窗/批准后）均 0 失败；初始最差 6.37:1，批准后最差 6.1:1；占位符 4.76:1。",
+        "断网（context.setOffline(true)）后加载 file:///index.html 成功，页面默认打开 CG-001。"
+      ]
+    }
+  ],
+  "allCases": [
+    {
+      "id": "approve-cg-001",
+      "title": "批准 CG-001：整单含税 50,000.00 元，主管终审后显示「已下达」",
+      "pass": true,
+      "checks": [
+        {
+          "name": "默认打开 CG-001",
+          "pass": true,
+          "observed": "CG-001"
+        },
+        {
+          "name": "初始状态为待主管审核",
+          "pass": true,
+          "observed": "待主管审核"
+        },
+        {
+          "name": "整单含税总额 50,000.00",
+          "pass": true,
+          "observed": "¥50,000.00"
+        },
+        {
+          "name": "明细共 2 行",
+          "pass": true,
+          "observed": 2
+        },
+        {
+          "name": "第 1 行为甲粮油大米 200 袋 × 120.00",
+          "pass": true,
+          "observed": "1\t | 甲粮油供应商 | 资格有效 · 报价有效 | \t | 大米 | 25 公斤/袋 | \t200\t袋\t120.00\t24,000.00\t徐州总仓\t | 2026-12-05 18:00 前 | 供方承诺 2026-12-04 前送达"
+        },
+        {
+          "name": "第 2 行为乙粮油食用油 100 箱 × 260.00",
+          "pass": true,
+          "observed": "2\t | 乙粮油供应商 | 资格有效 · 报价有效 | \t | 食用油 | 5 升 × 4 桶/箱 | \t100\t箱\t260.00\t26,000.00\t徐州总仓\t | 2026-12-05 18:00 前 | 供方承诺 2026-12-04 前送达"
+        },
+        {
+          "name": "两行到货仓均为徐州总仓",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "申请人为李婉清",
+          "pass": true,
+          "observed": null
+        },
+        {
+          "name": "审批人为张思远（采购主管）",
+          "pass": true,
+          "observed": "张思远（采购主管）"
+        },
+        {
+          "name": "申请人不得自审提示可见",
+          "pass": true,
+          "observed": "申请人李婉清与当前审批人张思远不是同一人，符合异人审批要求；采购主管审批权限已授权。"
+        },
+        {
+          "name": "采购主管审批权限已授权",
+          "pass": true,
+          "observed": "采购主管 · 已授权采购单审批"
+        },
+        {
+          "name": "批准前去向预览显示直接下达",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "金额判定为未超阈值、仅主管审核",
+          "pass": true,
+          "observed": "未超阈值 · 仅主管审核"
+        },
+        {
+          "name": "核验提示显示两家供方资格、报价、交期有效",
+          "pass": true,
+          "observed": "下达前核验\n4 项通过\n✓\n供应商资格\n2/2 有效\n✓\n报价\n2/2 有效\n✓\n交期\n2/2 可满足\n✓\n到货仓\n均为徐州总仓\n\n任一失效将整单退回"
+        },
+        {
+          "name": "批准后状态显示「已下达」",
+          "pass": true,
+          "observed": "已下达"
+        },
+        {
+          "name": "批准后队列状态更新为「已下达」",
+          "pass": true,
+          "observed": "已下达"
+        },
+        {
+          "name": "结果提示条可见且文本含「已下达」",
+          "pass": true,
+          "observed": "✓\n已批准 · CG-001 已下达\n\n已按供应商拆发 2 张备货任务（甲粮油供应商 1 行、乙粮油供应商 1 行），到货仓徐州总仓，生成待入库记录。审批记录已留存。"
+        },
+        {
+          "name": "结果提示条使用 status live region",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "审批记录恰好 1 条",
+          "pass": true,
+          "observed": "1 条"
+        },
+        {
+          "name": "审批记录含操作人、角色、结果、原版本",
+          "pass": true,
+          "observed": "通过 | 张思远 | 采购主管 | 2026-12-03 20:18:42 | 审批结果 | 已下达 | 原单据版本 | V1 | 审批去向 | 按供应商拆发 2 张备货单 · 徐州总仓待入库 |  | 记录仅追加一次；重复操作不会产生第二次审批结果。"
+        },
+        {
+          "name": "审批记录含拆发去向",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "批准后操作按钮锁定",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "批准后待审数降为 1",
+          "pass": true,
+          "observed": "待审 1"
+        },
+        {
+          "name": "重复点击不产生第二条审批记录",
+          "pass": true,
+          "observed": "1 条"
+        },
+        {
+          "name": "屏幕阅读器状态区收到批准结果",
+          "pass": true,
+          "observed": "CG-001 已批准并下达，审批记录已生成。"
+        }
+      ],
+      "error": null,
+      "evidence": [
+        "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/evidence/cg-001-approved-1366x768.png"
+      ],
+      "observations": [
+        "CG-001：整单 ¥50,000.00，主管批准后状态为「已下达」，2 张供应商备货任务与徐州总仓待入库；审批记录 1 条。"
+      ]
+    },
+    {
+      "id": "approve-cg-002",
+      "title": "批准 CG-002：整单含税 50,001.00 元，主管通过后显示「待财务复核」并交另一名财务",
+      "pass": true,
+      "checks": [
+        {
+          "name": "同页切换到 CG-002",
+          "pass": true,
+          "observed": "CG-002"
+        },
+        {
+          "name": "CG-002 整单含税总额 50,001.00",
+          "pass": true,
+          "observed": "¥50,001.00"
+        },
+        {
+          "name": "CG-002 大米行保持 120.00",
+          "pass": true,
+          "observed": "1\t | 甲粮油供应商 | 资格有效 · 报价有效 | \t | 大米 | 25 公斤/袋 | \t200\t袋\t120.00\t24,000.00\t徐州总仓\t | 2026-12-05 18:00 前 | 供方承诺 2026-12-04 前送达"
+        },
+        {
+          "name": "CG-002 仅食用油单价改为 260.01",
+          "pass": true,
+          "observed": "2\t | 乙粮油供应商 | 资格有效 · 报价有效 | \t | 食用油 | 5 升 × 4 桶/箱 | \t100\t箱\t260.01\t26,001.00\t徐州总仓\t | 2026-12-05 18:00 前 | 供方承诺 2026-12-04 前送达"
+        },
+        {
+          "name": "CG-002 金额判定为超过阈值、需财务复核",
+          "pass": true,
+          "observed": "超过阈值 · 需财务复核"
+        },
+        {
+          "name": "批准前去向预览含另一名财务人员王敏",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "批准前供应商端不可见任务提示存在",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "批准后状态显示「待财务复核」",
+          "pass": true,
+          "observed": "待财务复核"
+        },
+        {
+          "name": "队列 CG-002 状态更新为「待财务复核」",
+          "pass": true,
+          "observed": "待财务复核"
+        },
+        {
+          "name": "结果提示条可见并含「待财务复核」",
+          "pass": true,
+          "observed": "✓\n主管审核通过 · CG-002 待财务复核\n\n已转交财务人员王敏复核；复核通过后下达并拆发供应商，当前供应商端尚不可见任务。审批记录已留存。"
+        },
+        {
+          "name": "由另一名财务人员王敏接手",
+          "pass": true,
+          "observed": "通过\n张思远\n采购主管\n2026-12-03 20:18:43\n审批结果\n待财务复核\n原单据版本\nV1\n审批去向\n转交王敏（财务）复核\n\n记录仅追加一次；重复操作不会产生第二次审批结果。"
+        },
+        {
+          "name": "审批记录恰好 1 条且结果为待财务复核",
+          "pass": true,
+          "observed": "通过\n张思远\n采购主管\n2026-12-03 20:18:43\n审批结果\n待财务复核\n原单据版本\nV1\n审批去向\n转交王敏（财务）复核\n\n记录仅追加一次；重复操作不会产生第二次审批结果。"
+        },
+        {
+          "name": "财务复核前供应商不可见任务提示存在",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "批准后操作按钮锁定",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "重复点击后记录仍为 1 条",
+          "pass": true,
+          "observed": "1 条"
+        }
+      ],
+      "error": null,
+      "evidence": [
+        "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/evidence/cg-002-approved-1366x768.png"
+      ],
+      "observations": [
+        "CG-002：整单 ¥50,001.00，主管批准后状态为「待财务复核」，转交财务人员王敏；供应商端尚不可见任务；审批记录 1 条。"
+      ]
+    },
+    {
+      "id": "reject-empty-blocked",
+      "title": "空原因驳回被拦截：对话框保持打开，状态仍为待审，无审批记录",
+      "pass": true,
+      "checks": [
+        {
+          "name": "驳回对话框打开",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "对话框打开后焦点在原因输入框",
+          "pass": true,
+          "observed": "rejectReason"
+        },
+        {
+          "name": "空原因提交后对话框仍打开",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "空原因错误提示可见",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "空原因错误提示文本正确",
+          "pass": true,
+          "observed": "请填写驳回原因后再提交。"
+        },
+        {
+          "name": "原因输入框标记 aria-invalid",
+          "pass": true,
+          "observed": "true"
+        },
+        {
+          "name": "状态仍为待主管审核",
+          "pass": true,
+          "observed": "待主管审核"
+        },
+        {
+          "name": "未产生审批记录",
+          "pass": true,
+          "observed": "0 条"
+        },
+        {
+          "name": "待审数仍为 2",
+          "pass": true,
+          "observed": "待审 2"
+        },
+        {
+          "name": "仅空格原因仍被拦截",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "Esc 关闭驳回对话框",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "Esc 关闭后焦点回到驳回按钮",
+          "pass": true,
+          "observed": "rejectBtn"
+        },
+        {
+          "name": "取消驳回后状态与记录不变",
+          "pass": true,
+          "observed": true
+        }
+      ],
+      "error": null,
+      "evidence": [
+        "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/evidence/reject-empty-blocked-1366x768.png"
+      ],
+      "observations": [
+        "空原因（含纯空格）提交均被拦截，对话框保持打开并显示「请填写驳回原因后再提交。」；状态、记录、待审数均不变。"
+      ]
+    },
+    {
+      "id": "reject-success",
+      "title": "填写原因后驳回成功：状态显示「已驳回」、记录含原因可回查、刷新恢复初始数据",
+      "pass": true,
+      "checks": [
+        {
+          "name": "原因字数计数已更新",
+          "pass": true,
+          "observed": "29/200"
+        },
+        {
+          "name": "驳回后对话框已关闭",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "状态显示「已驳回」",
+          "pass": true,
+          "observed": "已驳回"
+        },
+        {
+          "name": "队列状态显示「已驳回」",
+          "pass": true,
+          "observed": "已驳回"
+        },
+        {
+          "name": "结果提示条可见且含「已驳回」",
+          "pass": true,
+          "observed": "!\n已驳回 · CG-001\n\n驳回原因已记录，可在本单「审批记录」中查询；未生效额度已释放，可修改后以新版本重新提交。"
+        },
+        {
+          "name": "审批记录恰好 1 条",
+          "pass": true,
+          "observed": "1 条"
+        },
+        {
+          "name": "审批记录含驳回原因",
+          "pass": true,
+          "observed": "驳回 | 张思远 | 采购主管 | 2026-12-03 20:18:46 | 审批结果 | 已驳回 | 原单据版本 | V1 | 审批去向 | 退回申请人，未生效额度已释放 | 驳回原因 |  | 食用油单价与当前有效供货条件报价不一致，请核对后重新提交。 |  | 记录仅追加一次；重复操作不会产生第二次审批结果。"
+        },
+        {
+          "name": "审批记录含操作人、时间、原版本与未生效额度释放",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "操作按钮锁定",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "重复操作后记录仍为 1 条",
+          "pass": true,
+          "observed": "1 条"
+        },
+        {
+          "name": "切换两单后仍可回查驳回原因",
+          "pass": true,
+          "observed": "驳回 | 张思远 | 采购主管 | 2026-12-03 20:18:46 | 审批结果 | 已驳回 | 原单据版本 | V1 | 审批去向 | 退回申请人，未生效额度已释放 | 驳回原因 |  | 食用油单价与当前有效供货条件报价不一致，请核对后重新提交。 |  | 记录仅追加一次；重复操作不会产生第二次审批结果。"
+        },
+        {
+          "name": "刷新后恢复默认 CG-001",
+          "pass": true,
+          "observed": "CG-001"
+        },
+        {
+          "name": "刷新后状态恢复待主管审核",
+          "pass": true,
+          "observed": "待主管审核"
+        },
+        {
+          "name": "刷新后审批记录清空",
+          "pass": true,
+          "observed": "0 条"
+        },
+        {
+          "name": "刷新后待审数恢复 2",
+          "pass": true,
+          "observed": "待审 2"
+        },
+        {
+          "name": "刷新后总额恢复 50,000.00",
+          "pass": true,
+          "observed": "¥50,000.00"
+        }
+      ],
+      "error": null,
+      "evidence": [
+        "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/evidence/reject-success-1366x768.png"
+      ],
+      "observations": [
+        "填写原因后驳回成功，状态「已驳回」，记录含原因/操作人/时间/原版本 V1 与额度释放说明；切换两单再回查原因仍在；刷新回到 CG-001 待审初始数据。"
+      ]
+    },
+    {
+      "id": "keyboard-focus",
+      "title": "键盘操作与可见焦点：Tab/Enter/Space 可审批，驳回对话框焦点受控且 3px 焦点环可见",
+      "pass": true,
+      "checks": [
+        {
+          "name": "首个 Tab 焦点是跳转链接",
+          "pass": true,
+          "observed": {
+            "cls": "skip-link",
+            "top": 10,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(11, 87, 208)"
+          }
+        },
+        {
+          "name": "跳转链接获得 3px 实线焦点环",
+          "pass": true,
+          "observed": {
+            "cls": "skip-link",
+            "top": 10,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "outlineColor": "rgb(11, 87, 208)"
+          }
+        },
+        {
+          "name": "跳转链接聚焦后进入可视区域",
+          "pass": true,
+          "observed": 10
+        },
+        {
+          "name": "回车跳转到主内容",
+          "pass": true,
+          "observed": "main-content"
+        },
+        {
+          "name": "Tab 顺序覆盖跳转、两张单、重置、驳回、批准",
+          "pass": true,
+          "observed": [
+            "",
+            "",
+            "",
+            "resetDemo",
+            "rejectBtn",
+            "approveBtn"
+          ]
+        },
+        {
+          "name": "每个可交互元素都有 3px 可见焦点环",
+          "pass": true,
+          "observed": [
+            {
+              "id": "",
+              "cls": "skip-link",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            },
+            {
+              "id": "",
+              "cls": "order-card",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            },
+            {
+              "id": "",
+              "cls": "order-card",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            },
+            {
+              "id": "resetDemo",
+              "cls": "link-btn",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            },
+            {
+              "id": "rejectBtn",
+              "cls": "btn btn-danger-ghost",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            },
+            {
+              "id": "approveBtn",
+              "cls": "btn btn-primary",
+              "outlineStyle": "solid",
+              "outlineWidth": "3px",
+              "outlineColor": "rgb(11, 87, 208)"
+            }
+          ]
+        },
+        {
+          "name": "焦点环与背景对比度至少 3:1",
+          "pass": true,
+          "observed": {
+            "outlineColor": "rgb(11, 87, 208)",
+            "background": "rgb(248, 250, 252)",
+            "ratio": 6.1,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px"
+          }
+        },
+        {
+          "name": "空格键批准生效为「已下达」",
+          "pass": true,
+          "observed": "已下达"
+        },
+        {
+          "name": "Tab 到驳回按钮",
+          "pass": true,
+          "observed": "rejectBtn"
+        },
+        {
+          "name": "回车打开驳回对话框",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "对话框打开后焦点在原因输入框",
+          "pass": true,
+          "observed": "rejectReason"
+        },
+        {
+          "name": "Tab 在对话框三个焦点元素间循环（1）",
+          "pass": true,
+          "observed": "confirmReject"
+        },
+        {
+          "name": "对话框按钮焦点环可见",
+          "pass": true,
+          "observed": {
+            "outlineColor": "rgb(11, 87, 208)",
+            "background": "rgb(255, 255, 255)",
+            "ratio": 6.39,
+            "outlineStyle": "solid",
+            "outlineWidth": "3px"
+          }
+        },
+        {
+          "name": "Tab 在对话框三个焦点元素间循环（2）",
+          "pass": true,
+          "observed": "rejectReason"
+        },
+        {
+          "name": "键盘移动到确认驳回按钮",
+          "pass": true,
+          "observed": "confirmReject"
+        },
+        {
+          "name": "键盘提交驳回成功",
+          "pass": true,
+          "observed": "已驳回"
+        },
+        {
+          "name": "键盘驳回记录含原因",
+          "pass": true,
+          "observed": true
+        }
+      ],
+      "error": null,
+      "evidence": [
+        "/Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/screenshots/evidence/keyboard-focus-1366x768.png"
+      ],
+      "observations": [
+        "键盘：Tab 覆盖跳转链接、两单、重置、驳回、批准；Enter/Space 可操作；焦点环 3px 实线；驳回对话框焦点循环受控，Esc 可关闭并回到驳回按钮。"
+      ]
+    },
+    {
+      "id": "initial-screenshots",
+      "title": "CG-001 初始截图：1366×768 与 1920×1080 各一张，默认状态正确",
+      "pass": true,
+      "checks": [
+        {
+          "name": "1366×768 默认打开 CG-001",
+          "pass": true,
+          "observed": "CG-001"
+        },
+        {
+          "name": "1366×768 初始状态待审",
+          "pass": true,
+          "observed": "待主管审核"
+        },
+        {
+          "name": "1366×768 初始总额 50,000.00",
+          "pass": true,
+          "observed": "¥50,000.00"
+        },
+        {
+          "name": "1366×768 无横向溢出",
+          "pass": true,
+          "observed": {
+            "scrollWidth": 1366,
+            "scrollHeight": 768,
+            "innerWidth": 1366,
+            "innerHeight": 768
+          }
+        },
+        {
+          "name": "1366×768 截图尺寸正确",
+          "pass": true,
+          "observed": {
+            "width": 1366,
+            "height": 768
+          }
+        },
+        {
+          "name": "1366×768 仅本地文件请求",
+          "pass": true,
+          "observed": {
+            "requests": [
+              "file:///Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/index.html"
+            ],
+            "failed": []
+          }
+        },
+        {
+          "name": "1366×768 无页面脚本错误",
+          "pass": true,
+          "observed": []
+        },
+        {
+          "name": "1920×1080 默认打开 CG-001",
+          "pass": true,
+          "observed": "CG-001"
+        },
+        {
+          "name": "1920×1080 初始状态待审",
+          "pass": true,
+          "observed": "待主管审核"
+        },
+        {
+          "name": "1920×1080 初始总额 50,000.00",
+          "pass": true,
+          "observed": "¥50,000.00"
+        },
+        {
+          "name": "1920×1080 无横向溢出",
+          "pass": true,
+          "observed": {
+            "scrollWidth": 1920,
+            "scrollHeight": 1080,
+            "innerWidth": 1920,
+            "innerHeight": 1080
+          }
+        },
+        {
+          "name": "1920×1080 截图尺寸正确",
+          "pass": true,
+          "observed": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        {
+          "name": "1920×1080 仅本地文件请求",
+          "pass": true,
+          "observed": {
+            "requests": [
+              "file:///Users/Geoffrey/github/NanBahuaihu2000.github.io/dsh/A/output-20261203-200750-purchase-review/index.html"
+            ],
+            "failed": []
+          }
+        },
+        {
+          "name": "1920×1080 无页面脚本错误",
+          "pass": true,
+          "observed": []
+        }
+      ],
+      "error": null,
+      "evidence": [],
+      "observations": []
+    },
+    {
+      "id": "a11y-offline",
+      "title": "对比度 ≥ 4.5:1、文字状态提示、占位符对比度与断网双击加载",
+      "pass": true,
+      "checks": [
+        {
+          "name": "初始页面可见文字对比度全部 ≥ 4.5:1",
+          "pass": true,
+          "observed": []
+        },
+        {
+          "name": "初始页面最差对比度仍高于 4.5:1",
+          "pass": true,
+          "observed": {
+            "text": "待主管审核",
+            "tag": "span",
+            "cls": "chip chip-sm chip-pending",
+            "color": "rgb(146, 64, 14)",
+            "background": "rgb(254, 243, 199)",
+            "fontSize": "10.5px",
+            "ratio": 6.37
+          }
+        },
+        {
+          "name": "驳回原因占位文字对比度 ≥ 4.5:1",
+          "pass": true,
+          "observed": {
+            "placeholder": {
+              "color": "rgb(100, 116, 139)",
+              "background": "rgb(255, 255, 255)"
+            },
+            "ratio": 4.76
+          }
+        },
+        {
+          "name": "驳回对话框与错误提示对比度全部 ≥ 4.5:1",
+          "pass": true,
+          "observed": []
+        },
+        {
+          "name": "空原因错误使用 alert 文本角色",
+          "pass": true,
+          "observed": true
+        },
+        {
+          "name": "结果提示条和屏幕阅读器状态区均为 status live region",
+          "pass": true,
+          "observed": {
+            "bannerRole": "status",
+            "bannerLive": "polite",
+            "srRole": "status",
+            "srLive": "polite"
+          }
+        },
+        {
+          "name": "批准后状态页面可见文字对比度全部 ≥ 4.5:1",
+          "pass": true,
+          "observed": []
+        },
+        {
+          "name": "批准后可见文字状态提示存在",
+          "pass": true,
+          "observed": "✓\n已批准 · CG-001 已下达\n\n已按供应商拆发 2 张备货任务（甲粮油供应商 1 行、乙粮油供应商 1 行），到货仓徐州总仓，生成待入库记录。审批记录已留存。"
+        },
+        {
+          "name": "断网状态可加载本地 index.html",
+          "pass": true,
+          "observed": "CG-001"
+        },
+        {
+          "name": "断网加载无脚本错误",
+          "pass": true,
+          "observed": []
+        }
+      ],
+      "error": null,
+      "evidence": [],
+      "observations": [
+        "对比度扫描（初始/弹窗/批准后）均 0 失败；初始最差 6.37:1，批准后最差 6.1:1；占位符 4.76:1。",
+        "断网（context.setOffline(true)）后加载 file:///index.html 成功，页面默认打开 CG-001。"
+      ]
+    }
+  ],
+  "passedCases": 7,
+  "totalCases": 7,
+  "pass": true,
+  "checksFailed": []
+}

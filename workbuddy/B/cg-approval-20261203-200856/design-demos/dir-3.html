@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-order="CG-001" data-over="no" data-decided="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采购单审核 · 审批工作台</title>
+<style>
+:root{
+  --bg:#EDF1F5; --surface:#FFFFFF; --ink:#182431; --ink2:#42546A; --ink3:#5D6E80;
+  --line:#D5DEE8; --line2:#E7EDF3; --accent:#2559A6; --accent-soft:#E9F0FA;
+  --amber:#8A4B08; --amber-soft:#FFF2DD; --amber-line:#E7C68A;
+  --ok:#1B5E36; --ok-soft:#EAF5EE; --danger:#A52116; --danger-soft:#FDEEEC;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-padding-bottom:30px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"PingFang SC",monospace}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--accent);padding:10px 16px;z-index:99}
+.skip:focus{left:12px;top:12px}
+
+.topbar{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+.topbar .l{font-weight:750;font-size:16px;display:flex;align-items:center;gap:10px}
+.topbar .l .bar{width:5px;height:22px;background:var(--accent);border-radius:2px}
+.topbar .c{font-size:12px;color:var(--ink3);font-weight:500}
+.topbar .r{font-size:13px;color:var(--ink2)}
+.topbar .r b{color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:238px minmax(0,1fr) 350px;gap:16px;max-width:1500px;margin:18px auto;padding:0 22px 50px;align-items:start}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.card h2{font-size:13px;font-weight:750;letter-spacing:.06em;margin:0;padding:13px 16px;border-bottom:1px solid var(--line2)}
+.card .body{padding:14px 16px}
+.center-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.check-grid .ck{padding:11px 14px;border-bottom:1px solid var(--line2);font-size:12px;color:var(--ink2);line-height:1.65}
+.check-grid .ck:nth-child(odd){border-right:1px solid var(--line2)}
+.check-grid .ck:nth-last-child(-n+2){border-bottom:none}
+.check-grid .ck b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:2px}
+
+/* 左栏 */
+.order-item{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font:inherit;color:var(--ink)}
+.order-item:hover{border-color:var(--accent)}
+.order-item.is-active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.order-item .oid{font-weight:750;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.order-item .amt{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.order-item .st{font-size:11.5px;font-weight:700;color:var(--accent);margin-top:6px}
+.order-item .tag{font-size:11px;background:var(--accent-soft);color:#1C4785;border-radius:12px;padding:1px 8px;font-weight:700}
+.who-box{font-size:12px;color:var(--ink2);line-height:1.8}
+.who-box b{color:var(--ink)}
+.who-box .divider{height:1px;background:var(--line2);margin:10px 0}
+
+/* 中栏 */
+.doc-head{padding:18px 20px;border-bottom:1px solid var(--line2)}
+.doc-head .id{font-size:22px;font-weight:750;letter-spacing:.02em}
+.doc-head .sub{font-size:12.5px;color:var(--ink2);margin-top:3px}
+.meta2{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--line2)}
+.meta2 .c{padding:11px 20px;border-right:1px solid var(--line2)}
+.meta2 .c:nth-child(3n){border-right:none}
+.meta2 .k{font-size:11px;color:var(--ink3);font-weight:700;letter-spacing:.06em}
+.meta2 .v{font-size:13px;font-weight:650;margin-top:2px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse}
+thead th{font-size:11.5px;color:var(--ink2);font-weight:700;text-align:left;padding:10px 14px;background:#F7FAFD;border-bottom:1px solid var(--line2)}
+th.r,td.r{text-align:right}
+tbody td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--line2)}
+tbody tr:last-child td{border-bottom:none}
+.sup{font-weight:700}
+.sub{font-size:11.5px;color:var(--ink3);margin-top:2px}
+.valid{font-size:11.5px;color:var(--ok);font-weight:700;background:var(--ok-soft);border:1px solid #C4E5D2;border-radius:12px;padding:2px 9px;white-space:nowrap}
+tfoot td{padding:12px 14px;background:#F7FAFD;font-size:12.5px;border-top:1px solid var(--line)}
+.tot{font-size:19px;font-weight:750}
+.sumline{font-size:12px;color:var(--ink2);padding:10px 20px;border-top:1px solid var(--line2)}
+
+/* 右栏 · 时间线 */
+.flow{list-style:none;margin:0;padding:4px 0}
+.flow li{position:relative;padding:0 0 14px 34px;font-size:13px;font-weight:650;color:var(--ink2)}
+.flow li:last-child{padding-bottom:2px}
+.flow li::before{content:"";position:absolute;left:9px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #B7C4D2}
+.flow li::after{content:"";position:absolute;left:14px;top:18px;bottom:0;width:2px;background:var(--line)}
+.flow li:last-child::after{display:none}
+.flow li.done::before{background:#B7C4D2;border-color:#B7C4D2}
+.flow li.current{color:var(--ink);font-weight:750}
+.flow li.current::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.flow li.next::before{border-color:var(--accent);background:#fff}
+.flow li.next{color:var(--accent)}
+.flow li small{display:block;font-size:11.5px;font-weight:500;color:var(--ink3);margin-top:2px;line-height:1.5}
+.flow li.current small{color:var(--accent)}
+.flow li.next small{color:var(--accent)}
+html[data-over="yes"] .flow li.next small{color:var(--amber)}
+html[data-over="yes"] .flow li.next{color:var(--amber)}
+html[data-over="yes"] .flow li.next::before{border-color:var(--amber)}
+
+.verdict{padding:14px 16px}
+.verdict .k{font-size:11px;color:var(--ink3);font-weight:700;letter-spacing:.06em}
+.verdict .big{font-size:27px;font-weight:750;letter-spacing:-.02em;margin:4px 0}
+.verdict .cmp{font-size:12.5px;color:var(--ink2)}
+.verdict .cmp b{color:var(--accent)}
+html[data-over="yes"] .verdict .cmp b{color:var(--amber)}
+.verdict .dest{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px}
+.verdict .dest b{font-size:16px;color:var(--accent)}
+html[data-over="yes"] .verdict .dest b{color:var(--amber)}
+
+.ops{padding:14px 16px}
+.btn{min-height:44px;padding:0 18px;border-radius:7px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;border:1px solid transparent;width:100%}
+.btn+.btn{margin-top:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-secondary{background:#fff;border-color:#A9B6C6;color:var(--ink)}
+.btn-secondary:hover:not(:disabled){background:#F4F7FA}
+.btn-danger{background:#fff;border-color:var(--danger);color:var(--danger)}
+.btn-danger:hover:not(:disabled){background:var(--danger-soft)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover:not(:disabled){background:#1C4785}
+.ops .note{font-size:11.5px;color:var(--ink3);margin-top:10px;line-height:1.55}
+
+.reject-panel{margin-top:12px;border:1px solid var(--danger);border-radius:8px;background:#FFFBFB;padding:12px}
+.reject-panel h3{font-size:12.5px;margin:0 0 4px}
+.reject-panel .hint{font-size:11.5px;color:var(--ink2);margin:0 0 9px}
+label{display:block;font-size:12.5px;font-weight:650;margin-bottom:5px}
+.req{color:var(--danger);margin-left:2px}
+textarea{width:100%;min-height:70px;resize:vertical;border:1px solid #A9B6C6;border-radius:6px;padding:8px 10px;font:inherit;font-size:13px;color:var(--ink);background:#fff}
+textarea[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 2px var(--danger-soft)}
+.error{background:var(--danger-soft);border:1px solid #E9B6AF;color:#8A1B12;border-radius:6px;padding:8px 10px;font-size:12px;font-weight:600;margin-top:8px}
+.reject-actions{display:flex;gap:8px;margin-top:9px}
+.reject-actions .btn{width:auto;flex:1;min-height:40px;font-size:12.5px;padding:0 10px}
+.result{padding:14px 16px}
+.result h2{font-size:14px;margin:0 0 9px;outline:none}
+.result .r{font-size:12px;margin-bottom:6px;color:var(--ink2)}
+.result .r b{color:var(--ink);overflow-wrap:anywhere}
+.result .note{font-size:11.5px;color:var(--ink2);margin-top:8px;border-top:1px solid var(--line2);padding-top:8px}
+.rec{display:inline-block;background:var(--accent-soft);color:#1C4785;border-radius:5px;padding:1px 7px;font-size:11px;margin-left:6px}
+.hint-line{font-size:11.5px;color:var(--ink2);padding:10px 16px;border-top:1px solid var(--line2)}
+.hint-line .st{font-weight:750;color:var(--ink)}
+@media (max-width:1180px){.grid{grid-template-columns:1fr 320px}.grid>.left{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid>.left .card{margin:0}}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.meta2{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<header class="topbar">
+  <div class="l"><span class="bar" aria-hidden="true"></span>采购单审核</div>
+  <div class="c">供应链 · 采购管理 / 审批工作台</div>
+  <div class="r">当前审批人 <b data-bind="approver">采购主管 · 周建国</b></div>
+</header>
+
+<main class="grid" id="main">
+  <!-- 左栏 -->
+  <aside class="left" aria-label="待审单据列表">
+    <div class="card"><h2>待审单据（2）</h2><div class="body" role="tablist" aria-label="待审采购单">
+      <button class="order-item is-active" role="tab" aria-selected="true" tabindex="0" id="tab-CG-001" aria-controls="order-panel" data-action="switch" data-order="CG-001" data-active-for="CG-001">
+        <div class="oid">CG-001 <span class="tag" data-bind-status-for="CG-001">待采购主管审核</span></div>
+        <div class="amt mono">整单含税 ¥50,000.00</div>
+        <div class="st">手动补库存 · 2 家供应商</div>
+      </button>
+      <button class="order-item" role="tab" aria-selected="false" tabindex="-1" id="tab-CG-002" aria-controls="order-panel" data-action="switch" data-order="CG-002" data-active-for="CG-002">
+        <div class="oid">CG-002 <span class="tag" data-bind-status-for="CG-002">待采购主管审核</span></div>
+        <div class="amt mono">整单含税 ¥50,001.00</div>
+        <div class="st">食用油单价 260.01 元</div>
+      </button>
+    </div></div>
+    <div class="card" style="margin-top:10px"><h2>审批身份</h2><div class="body who-box">
+      <div>申请人：<b data-bind="applicant">采购员 · 李文静</b></div>
+      <div>审批人：<b data-bind="approver">采购主管 · 周建国</b></div>
+      <div>财务加签：<b data-bind="finance">财务 · 陈慧敏</b></div>
+      <div class="divider"></div>
+      <div>申请人不得自审；加签须另一名财务人员。</div>
+      <div>来源销售单：<b data-bind="sales-order">无（补库存不设销售单）</b></div>
+    </div></div>
+    <div class="card" style="margin-top:10px"><h2>规则摘要</h2><div class="body who-box">
+      <div><b>≤ 50,000 元</b>：仅主管审核 → 已下达</div>
+      <div><b>&gt; 50,000 元</b>：另一名财务人员加签 → 待财务复核 → 已下达</div>
+      <div class="divider"></div>
+      <div>获批前供方不可见任务；获批后按各自明细拆发。驳回留原因、释放未生效额度。</div>
+    </div></div>
+  </aside>
+
+  <!-- 中栏 -->
+  <div class="center-col">
+  <section class="card" id="order-panel" role="tabpanel" aria-labelledby="tab-CG-001" aria-label="采购单明细">
+    <div class="doc-head"><div class="id mono" data-bind="order-id">CG-001</div><div class="sub"><span data-bind="source">手动补库存</span> · <span data-bind="status">待采购主管审核</span> · 提交 <span class="mono" data-bind="submit-time">2026-12-03 09:12</span></div></div>
+    <div class="meta2">
+      <div class="c"><div class="k">到货仓</div><div class="v" data-bind="warehouse">徐州总仓</div></div>
+      <div class="c"><div class="k">要求到货</div><div class="v mono" data-bind="arrival-time">2026-12-08</div></div>
+      <div class="c"><div class="k">明细行数</div><div class="v"><span data-bind="line-count">2</span> 行 · 2 家供应商</div></div>
+    </div>
+    <table>
+      <thead><tr><th>供应商 / 商品规格</th><th class="r">数量</th><th class="r">含税单价</th><th class="r">行金额</th><th>核验</th></tr></thead>
+      <tbody data-bind="lines"></tbody>
+      <tfoot><tr><td>整单含税合计</td><td></td><td></td><td class="r"><span class="tot mono" data-bind="total">¥50,000.00</span></td><td class="mono" data-bind="amount-sum">24,000.00 + 26,000.00 = 50,000.00</td></tr></tfoot>
+    </table>
+    <template id="line-tpl"><tr>
+      <td><div class="sup">{{supplier}}</div><div class="sub">{{product}} · {{spec}}</div></td>
+      <td class="r mono">{{qty}} {{unit}}</td>
+      <td class="r mono">¥{{price}}</td>
+      <td class="r mono" style="font-weight:700">¥{{amount}}</td>
+      <td><span class="valid">资格/报价/交期 {{valid}}</span></td>
+    </tr></template>
+    <div class="sumline" data-bind="note">两家供应商资格、报价、交期均有效；到货仓均为徐州总仓。任一失效整单退回。</div>
+  </section>
+
+  <section class="card" aria-label="审批前核对要点">
+    <h2>审批前核对要点</h2>
+    <div class="body check-grid">
+      <div class="ck"><b>身份 · 不得自审</b>申请人 <span data-bind="applicant">采购员 · 李文静</span> ≠ 审批人 <span data-bind="approver">采购主管 · 周建国</span>。</div>
+      <div class="ck"><b>来源销售单</b><span data-bind="source">手动补库存</span>；<span data-bind="sales-order">无（补库存不设销售单）</span>，禁止虚设。</div>
+      <div class="ck"><b>到货与交期</b>到货仓 <span data-bind="warehouse">徐州总仓</span>；要求到货 <span data-bind="arrival-time">2026-12-08</span>。</div>
+      <div class="ck"><b>供货条件</b>两家供应商资格、报价、交期均有效；任一失效整单退回，释放待审占用。</div>
+    </div>
+  </section>
+  </div>
+
+  <!-- 右栏 -->
+  <aside aria-label="审批去向与操作">
+    <div class="card"><h2>审批去向 · 状态路径</h2><div class="body">
+      <ol class="flow">
+        <li class="done">草稿<small>采购员提交，无销售单</small></li>
+        <li class="current">待采购主管审核<small>当前节点 · <span data-bind="approver">采购主管 · 周建国</span></small></li>
+        <li class="next" data-when="under">已下达<small>未超过 50,000 元：主管批准后直接到达，按两家供应商明细拆发</small></li>
+        <li class="next" data-when="over" hidden>待财务复核<small>超过 50,000 元：由另一名财务人员 <span data-bind="finance-name">财务 · 陈慧敏</span> 接手</small></li>
+        <li data-when="over" hidden>已下达<small>财务复核通过后才下达；获批前供方不可见任务</small></li>
+      </ol>
+    </div></div>
+
+    <div class="card" style="margin-top:10px"><h2>阈值判定</h2><div class="verdict">
+      <div class="k">整单含税总额</div>
+      <div class="big mono" data-bind="total">¥50,000.00</div>
+      <div class="cmp mono"><span data-bind="compare">50,000.00 元 ≤ 50,000.00 元</span> · <b data-bind="relation">未超过</b></div>
+      <div class="dest">批准后去向：<b data-bind="destination">已下达</b></div>
+      <div class="hint" style="font-size:11.5px;color:var(--ink3);margin-top:6px" data-bind="destination-note">整单含税总额未超过 50,000 元。</div>
+    </div></div>
+
+    <div class="card" style="margin-top:10px"><h2>审批操作</h2>
+      <div class="ops" data-when="pending">
+        <button class="btn btn-primary" data-action="approve">批准</button>
+        <button class="btn btn-danger" data-action="reject">驳回</button>
+        <div class="note">批准前请核对明细、整单金额与上方「批准后的去向」。超过 50,000 元时批准只到「待财务复核」。</div>
+      </div>
+      <div class="ops" data-when="decided" hidden>
+        <button class="btn btn-primary" data-action="approve" disabled>批准</button>
+        <button class="btn btn-danger" data-action="reject" disabled>驳回</button>
+        <div class="note">该单已有审批结果，重复操作不产生第二次审批结果。</div>
+      </div>
+
+      <div class="reject-panel" id="reject-panel" hidden aria-label="驳回原因" style="margin:0 16px 14px">
+        <h3>驳回原因</h3>
+        <p class="hint">必填；提交后记入审批记录且可查，并释放未生效额度。</p>
+        <label for="reason">驳回原因 <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label>
+        <textarea id="reason" name="reason" required aria-required="true" aria-describedby="reason-help reason-error" placeholder="请说明驳回原因"></textarea>
+        <p id="reason-help" class="hint" style="margin:5px 0 0">必填；仅输入空格视为未填写。</p>
+        <div id="reason-error" class="error" role="alert" hidden></div>
+        <div class="reject-actions"><button class="btn btn-secondary" data-action="cancel-reject">取消</button><button class="btn btn-danger" data-action="submit-reject">提交驳回</button></div>
+      </div>
+
+      <div class="result" data-when="decided" hidden aria-label="审批结果">
+        <h2 id="result-heading" tabindex="-1">审批结果 <span class="rec">审批记录 <span data-bind="record-count">1</span> 条</span></h2>
+        <div class="r">操作：<b data-bind="result-action">批准</b></div>
+        <div class="r">结果状态：<b data-bind="result-destination">已下达</b></div>
+        <div class="r">操作人：<b data-bind="result-operator">采购主管 · 周建国</b></div>
+        <div class="r">时间：<b class="mono" data-bind="result-time">—</b></div>
+        <div class="r">驳回原因（可查）：<b data-bind="result-reason">（批准无需填写原因）</b></div>
+        <div class="note" data-bind="result-note">—</div>
+      </div>
+
+      <div class="hint-line"><span class="st" data-bind="status">待采购主管审核</span> · <span data-bind="status-hint">当前：CG-001 待采购主管审核，尚未作出审批决定。</span></div>
+    </div>
+    <p style="font-size:11.5px;color:var(--ink3);margin:12px 4px;line-height:1.6">依据 AC-023-04 / REQ-023 状态图。演示数据固定在页面中，不接后端；刷新浏览器恢复初始演示数据。</p>
+  </aside>
+</main>
+<script>
+/* 采购单审核 · 共用交互引擎（三方向初稿与正式版共用，内联进单文件 HTML）
+ * 数据来自 REQ-023 / AC-023-04 的固定演示单；不做任何持久化，刷新即恢复初始数据。 */
+(function () {
+  'use strict';
+
+  var THRESHOLD = 50000.00;
+
+  function makeOrder(id, oilPrice, oilAmount, total) {
+    return {
+      id: id,
+      source: '手动补库存',
+      salesOrder: '无（补库存不设销售单）',
+      applicant: '采购员（李文静）',
+      approver: '采购主管（周建国）',
+      finance: '财务（陈慧敏）',
+      submitTime: '2026-12-03 09:12',
+      arrivalTime: '2026-12-08',
+      warehouse: '徐州总仓',
+      note: '两家供应商资格、报价、交期均有效；到货仓均为徐州总仓。',
+      lines: [
+        { no: 1, supplier: '甲粮油供应商', product: '大米', spec: '25 公斤/袋', qty: 200, unit: '袋', price: '120.00', amount: '24,000.00', valid: '有效' },
+        { no: 2, supplier: '乙粮油供应商', product: '食用油', spec: '5 升×4 桶/箱', qty: 100, unit: '箱', price: oilPrice, amount: oilAmount, valid: '有效' }
+      ],
+      total: total
+    };
+  }
+
+  var ORDERS = {
+    'CG-001': makeOrder('CG-001', '260.00', '26,000.00', 50000.00),
+    'CG-002': makeOrder('CG-002', '260.01', '26,001.00', 50001.00)
+  };
+  var IDS = ['CG-001', 'CG-002'];
+
+  var state = {};
+  IDS.forEach(function (id) { state[id] = { status: '待采购主管审核', result: null, records: [] }; });
+  var current = 'CG-001';
+
+  function money(n) {
+    return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function nowText() {
+    var d = new Date();
+    function p(x) { return (x < 10 ? '0' : '') + x; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function destination(o) { return o.total <= THRESHOLD ? '已下达' : '待财务复核'; }
+  function relation(o) { return o.total <= THRESHOLD ? '未超过' : '超过'; }
+  function compareText(o) {
+    return money(o.total) + ' 元 ' + (o.total <= THRESHOLD ? '≤' : '>') + ' ' + money(THRESHOLD) + ' 元';
+  }
+  function destinationNote(o) {
+    if (o.total <= THRESHOLD) {
+      return '整单含税总额未超过 50,000 元，按 AC-023-04 仅需采购主管审核；主管批准后直接「已下达」，再按两家供应商明细拆发至徐州总仓。';
+    }
+    return '整单含税总额超过 50,000 元，按 AC-023-04 须由另一名财务人员（' + o.finance + '）加签复核；主管批准后仅为「待财务复核」，供方此时仍不可见任务，财务通过后才下达。';
+  }
+
+  function bind(name, value) {
+    document.querySelectorAll('[data-bind="' + name + '"]').forEach(function (el) { el.textContent = value; });
+  }
+  function setWhen() {
+    var o = ORDERS[current], s = state[current];
+    document.querySelectorAll('[data-when]').forEach(function (el) {
+      var w = el.getAttribute('data-when'), show = false;
+      if (w === 'pending') show = !s.result;
+      else if (w === 'decided') show = !!s.result;
+      else if (w === 'under') show = o.total <= THRESHOLD;
+      else if (w === 'over') show = o.total > THRESHOLD;
+      else if (w === 'rejected') show = !!s.result && s.result.action === 'reject';
+      else if (w === 'approved') show = !!s.result && s.result.action === 'approve';
+      else if (w === 'finance-result') show = !!s.result && s.result.destination === '待财务复核';
+      el.hidden = !show;
+    });
+  }
+
+  function renderLines(o) {
+    var tpl = document.getElementById('line-tpl');
+    var host = document.querySelector('[data-bind="lines"]');
+    if (!tpl || !host) return;
+    host.innerHTML = '';
+    o.lines.forEach(function (l) {
+      var html = tpl.innerHTML.replace(/\{\{(\w+)\}\}/g, function (m, k) {
+        return l[k] === undefined ? '' : String(l[k]);
+      });
+      host.insertAdjacentHTML('beforeend', html);
+    });
+  }
+
+  function announce(text) {
+    var live = document.getElementById('live');
+    if (live) {
+      live.textContent = '';
+      void live.offsetWidth;           // 强制回流，保证重复文案也会被朗读
+      live.textContent = text;
+    }
+    bind('status-hint', text);
+  }
+
+  function render() {
+    var o = ORDERS[current], s = state[current], dest = destination(o);
+    document.documentElement.setAttribute('data-order', current);
+    document.documentElement.setAttribute('data-over', o.total > THRESHOLD ? 'yes' : 'no');
+    document.documentElement.setAttribute('data-decided', s.result ? 'yes' : 'no');
+
+    bind('order-id', o.id);
+    bind('source', o.source);
+    bind('sales-order', o.salesOrder);
+    bind('applicant', o.applicant);
+    bind('approver', o.approver);
+    bind('finance', o.finance);
+    bind('finance-name', o.finance);
+    bind('submit-time', o.submitTime);
+    bind('arrival-time', o.arrivalTime);
+    bind('warehouse', o.warehouse);
+    bind('note', o.note);
+    bind('total', '¥' + money(o.total));
+    bind('total-plain', money(o.total));
+    bind('threshold-plain', money(THRESHOLD));
+    bind('compare', compareText(o));
+    bind('relation', relation(o));
+    bind('destination', dest);
+    bind('destination-note', destinationNote(o));
+    bind('amount-sum', o.lines[0].amount + ' + ' + o.lines[1].amount + ' = ' + money(o.total));
+    bind('line-count', String(o.lines.length));
+    bind('status', s.status);
+    bind('record-count', String(s.records.length));
+    document.querySelectorAll('[data-bind-status-for]').forEach(function (el) {
+      el.textContent = state[el.getAttribute('data-bind-status-for')].status;
+    });
+
+    var orderPanel = document.getElementById('order-panel');
+    if (orderPanel) orderPanel.setAttribute('aria-labelledby', 'tab-' + current);
+
+    document.querySelectorAll('[role="tab"]').forEach(function (t) {
+      var active = t.getAttribute('data-order') === current;
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+      t.setAttribute('tabindex', active ? '0' : '-1');
+      t.classList.toggle('is-active', active);
+    });
+    document.querySelectorAll('[data-active-for]').forEach(function (el) {
+      el.classList.toggle('is-active', el.getAttribute('data-active-for') === current);
+    });
+
+    if (s.result) {
+      var r = s.result;
+      bind('result-action', r.action === 'approve' ? '批准' : '驳回');
+      bind('result-destination', r.destination);
+      bind('result-reason', r.reason ? r.reason : '（批准无需填写原因）');
+      bind('result-operator', r.operator);
+      bind('result-time', r.time);
+      bind('result-note', r.action === 'approve'
+        ? (r.destination === '已下达' ? '主管批准后已直接下达，按两家供应商明细拆发。' : '主管批准完成，等待另一名财务人员复核；尚未下达。')
+        : '驳回已留原因、操作人、时间与原版，未生效额度已释放。');
+      document.querySelectorAll('[data-action="approve"], [data-action="reject"], [data-action="submit-reject"]').forEach(function (b) { b.disabled = true; });
+    } else {
+      document.querySelectorAll('[data-action="approve"], [data-action="reject"], [data-action="submit-reject"]').forEach(function (b) { b.disabled = false; });
+    }
+
+    renderLines(o);
+    setWhen();
+    var panel = document.getElementById('reject-panel');
+    if (panel && !s.result) { /* 保持用户已展开的状态 */ }
+  }
+
+  function switchTo(id) {
+    if (!ORDERS[id]) return;
+    current = id;
+    var panel = document.getElementById('reject-panel');
+    if (panel) panel.hidden = true;
+    var err = document.getElementById('reason-error');
+    if (err) { err.hidden = true; err.textContent = ''; }
+    var reason = document.getElementById('reason');
+    if (reason) { reason.value = ''; reason.removeAttribute('aria-invalid'); }
+    render();
+    announce('已切换到采购单 ' + id + '，当前状态：' + state[id].status + '。');
+  }
+
+  function decide(action, reason) {
+    var s = state[current];
+    if (s.result) {
+      announce('该单已有审批结果（' + s.result.destination + '），重复操作未产生第二次审批结果。');
+      return;
+    }
+    var o = ORDERS[current];
+    var dest = action === 'approve' ? destination(o) : '已驳回';
+    var r = {
+      action: action, destination: dest, reason: reason || null,
+      operator: o.approver, time: nowText(), seq: 1
+    };
+    s.status = dest;
+    s.result = r;
+    s.records.push(r);
+    var rp = document.getElementById('reject-panel');
+    if (rp) rp.hidden = true;
+    render();
+    var heading = document.getElementById('result-heading');
+    if (heading) { heading.focus(); }
+    if (action === 'approve') {
+      announce('审批完成：' + o.id + ' 已批准，状态「' + dest + '」。' + (dest === '待财务复核' ? '须由另一名财务人员 ' + o.finance + ' 接手复核。' : '已直接下达。'));
+    } else {
+      announce('审批完成：' + o.id + ' 已驳回，原因已记录且可查。');
+    }
+  }
+
+  function submitReject() {
+    var reason = document.getElementById('reason');
+    var err = document.getElementById('reason-error');
+    var val = reason ? reason.value.trim() : '';
+    if (!val) {
+      if (err) {
+        err.hidden = false;
+        err.textContent = '驳回原因不能为空。请填写原因后再提交；本次提交已被拦截，采购单状态未改变。';
+      }
+      if (reason) { reason.setAttribute('aria-invalid', 'true'); reason.focus(); }
+      announce('驳回被拦截：驳回原因不能为空，采购单状态未改变。');
+      return;
+    }
+    if (err) { err.hidden = true; err.textContent = ''; }
+    if (reason) reason.removeAttribute('aria-invalid');
+    decide('reject', val);
+  }
+
+  function init() {
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-action]');
+      if (!el) return;
+      if (el.disabled) {
+        var s0 = state[current];
+        if (s0.result) announce('该单已有审批结果（' + s0.result.destination + '），重复操作不产生第二次审批结果。');
+        return;
+      }
+      var a = el.getAttribute('data-action');
+      if (a === 'switch') switchTo(el.getAttribute('data-order'));
+      else if (a === 'approve') decide('approve');
+      else if (a === 'reject') {
+        var panel = document.getElementById('reject-panel');
+        if (panel) {
+          panel.hidden = false;
+          var r = document.getElementById('reason');
+          if (r) r.focus();
+          announce('已展开驳回原因填写，原因必填。');
+        }
+      } else if (a === 'submit-reject') submitReject();
+      else if (a === 'cancel-reject') {
+        var p = document.getElementById('reject-panel');
+        if (p) p.hidden = true;
+        var er = document.getElementById('reason-error');
+        if (er) { er.hidden = true; er.textContent = ''; }
+        announce('已取消驳回，采购单状态未改变。');
+      }
+    });
+
+    var tablist = document.querySelector('[role="tablist"]');
+    if (tablist) tablist.addEventListener('keydown', function (e) {
+      var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+      var i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); tabs[n].focus(); tabs[n].click(); }
+    });
+
+    var reason = document.getElementById('reason');
+    if (reason) reason.addEventListener('input', function () {
+      var err = document.getElementById('reason-error');
+      if (err && !err.hidden && reason.value.trim()) {
+        err.hidden = true; err.textContent = '';
+        reason.removeAttribute('aria-invalid');
+      }
+    });
+
+    /* 不做 localStorage / sessionStorage：刷新恢复初始演示数据 */
+    render();
+    bind('status-hint', '当前：' + ORDERS[current].id + ' 待采购主管审核，尚未作出审批决定。');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>

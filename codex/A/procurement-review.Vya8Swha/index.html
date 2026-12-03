@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采购单审核</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #182842; --muted: #4b5d75; --line: #dce4ee; --paper: #fff;
+  --blue: #1749a3; --blue-bg: #edf4ff; --green: #175e48; --green-bg: #e9f7ef;
+  --amber: #784400; --amber-bg: #fff3db; --red: #922c3b; --red-bg: #fff0f2;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink); background: #f1f5fa; font-size: 14px; line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1,h2,h3,p,dl,dd { margin: 0; }
+button,textarea { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #235bcf; outline-offset: 3px; }
+.masthead { background: #142541; color: white; }
+.masthead-inner, main { width: min(100% - 64px, 1456px); margin-inline: auto; }
+.masthead-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; }
+.brand,.operator { display: flex; align-items: center; gap: 12px; }
+.brand { font-weight: 700; letter-spacing: .06em; }
+.brand-mark,.avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; }
+.brand-mark { background: #3265b8; }
+.brand-mark span { width: 14px; height: 14px; border: 2px solid white; border-radius: 3px; box-shadow: inset 0 3px #3265b8, inset 0 5px white; }
+.avatar { background: #314873; border-radius: 50%; }
+.role { color: #d4e2f8; font-size: 12px; margin-left: 8px; }
+main { padding-block: 28px 36px; }
+.page-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+h1 { font-size: 32px; letter-spacing: -.025em; line-height: 1.2; }
+.page-title p { color: var(--muted); margin-top: 7px; }
+.demo { font-size: 12px; color: var(--muted); border: 1px solid #cdd8e6; border-radius: 6px; padding: 5px 9px; }
+nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.order { text-align: left; background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; min-height: 68px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.order:hover { border-color: #6d91c6; }
+.order[aria-pressed="true"] { background: var(--blue-bg); border-color: #4475bf; box-shadow: inset 3px 0 #285cb1; }
+.order strong { display: block; font-size: 16px; }
+.order .amount { display: block; font-size: 13px; color: var(--muted); }
+.amount { font-variant-numeric: tabular-nums; }
+.status { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 5px; font-size: 12px; font-weight: 650; white-space: nowrap; color: var(--amber); background: var(--amber-bg); }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.status[data-state="issued"] { color: var(--green); background: var(--green-bg); }
+.status[data-state="finance"] { color: var(--blue); background: var(--blue-bg); }
+.status[data-state="rejected"] { color: var(--red); background: var(--red-bg); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 20px; }
+.card { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.detail-top { padding: 17px 20px 15px; }
+.detail-title { display: flex; align-items: center; gap: 12px; margin-bottom: 13px; }
+h2 { font-size: 19px; }
+.detail-title h2 { font-size: 22px; }
+.metadata { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.45fr; gap: 8px; background: #f5f7fb; border-radius: 7px; padding: 9px 12px; }
+dt { color: var(--muted); font-size: 12px; }
+dd { font-weight: 600; }
+.goods-heading { padding: 0 20px 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.goods-heading h3 { font-size: 16px; }
+.goods-heading p { color: var(--muted); font-size: 12px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+th,td { text-align: left; padding: 10px 9px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); background: #f5f7fb; font-weight: 600; font-size: 12px; }
+tr > :first-child { padding-left: 20px; }
+tr > :last-child { padding-right: 20px; }
+td small { display: block; color: var(--muted); font-size: 12px; }
+.number { text-align: right; }
+.sum { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 20px; }
+.sum p { color: var(--muted); font-size: 12px; }
+.sum strong { font-size: 22px; margin-left: 8px; }
+.review { padding: 17px; }
+.review h2 { margin-bottom: 12px; }
+.route { background: var(--blue-bg); border-radius: 8px; padding: 12px; color: #233e67; }
+.route[data-state="issued"] { background: var(--green-bg); color: var(--green); }
+.route[data-state="rejected"] { background: var(--red-bg); color: var(--red); }
+.route h3 { font-size: 16px; margin-bottom: 4px; }
+.route p { font-size: 13px; }
+.rule { margin-top: 12px; }
+.rule div { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.rule dt { font-size: inherit; }
+.rule dd { white-space: nowrap; }
+.actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 9px; padding-top: 14px; }
+.button { color: var(--ink); background: white; border: 1px solid #aebed1; border-radius: 7px; min-height: 40px; padding: 7px 13px; font-weight: 700; }
+.button:hover { background: #f0f4fa; }
+.primary { background: #194eaa; color: white; border-color: #194eaa; }
+.primary:hover { background: #153d84; }
+.danger { background: #922c3b; border-color: #922c3b; color: white; }
+.danger:hover { background: #792233; }
+.review-note { color: var(--muted); font-size: 12px; margin-top: 9px; }
+.record { margin-top: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
+.record h3 { font-size: 14px; }
+.record p { margin-top: 6px; color: var(--muted); font-size: 13px; }
+.record .reason { color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+dialog { width: min(460px, calc(100% - 36px)); border: 1px solid var(--line); border-radius: 12px; padding: 22px; color: var(--ink); box-shadow: 0 16px 50px #14254133; }
+dialog::backdrop { background: #14254188; }
+dialog p { margin: 8px 0 14px; color: var(--muted); }
+label { font-weight: 650; }
+label span,.error { color: var(--red); }
+textarea { display: block; width: 100%; min-height: 106px; margin-top: 6px; padding: 10px; resize: vertical; border: 1px solid #70829b; border-radius: 6px; color: var(--ink); }
+textarea::placeholder { color: var(--muted); }
+dialog .error { margin: 6px 0 0; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1050px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .masthead-inner, main { width: calc(100% - 30px); }
+  nav { grid-template-columns: 1fr; }
+  .metadata { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-title,.goods-heading,.sum { align-items: flex-start; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><span></span></span>采购管理</div>
+    <div class="operator"><span class="avatar" aria-hidden="true">周</span><span>周敏<span class="role">采购主管 · 已授权</span></span></div>
+  </div>
+</header>
+<main>
+  <div class="page-title">
+    <div><h1>采购单审核</h1><p>核对采购明细与含税金额，确认审批去向。</p></div>
+    <span class="demo">演示数据 · 刷新重置</span>
+  </div>
+  <nav id="orders" aria-label="切换采购单"></nav>
+  <div class="layout">
+    <section class="card" aria-labelledby="order-title">
+      <div class="detail-top">
+        <div class="detail-title"><h2 id="order-title"></h2><span id="order-status" class="status"></span></div>
+        <dl class="metadata">
+          <div><dt>采购来源</dt><dd>手动补库存</dd></div>
+          <div><dt>申请人</dt><dd id="applicant"></dd></div>
+          <div><dt>到货仓</dt><dd>徐州总仓</dd></div>
+          <div><dt>提交时间</dt><dd>2026-12-03 09:30</dd></div>
+        </dl>
+      </div>
+      <div class="goods-heading"><h3 id="goods-title">采购明细</h3><p>2 项商品 · 2 家供应商</p></div>
+      <div class="table-wrap">
+        <table aria-labelledby="goods-title">
+          <thead><tr><th scope="col">商品 / 规格</th><th scope="col">供应商</th><th scope="col">要求到货</th><th scope="col" class="number">数量</th><th scope="col" class="number">含税单价</th><th scope="col" class="number">含税小计</th></tr></thead>
+          <tbody id="items"></tbody>
+        </table>
+      </div>
+      <div class="sum"><p>两家供应商的供货资格、报价及交期均有效</p><div>整单含税合计 <strong id="total" class="amount"></strong></div></div>
+    </section>
+    <aside class="card review" aria-labelledby="review-title">
+      <h2 id="review-title">审批决策</h2>
+      <div id="route" class="route"><h3 id="route-title" tabindex="-1"></h3><p id="route-detail"></p></div>
+      <dl class="rule">
+        <div><dt>含税总额 ≤ ¥50,000.00</dt><dd>主管批准后下达</dd></div>
+        <div><dt>含税总额 &gt; ¥50,000.00</dt><dd>财务加签后下达</dd></div>
+      </dl>
+      <div id="actions">
+        <div class="actions"><button class="button" id="reject" type="button">驳回</button><button class="button primary" id="approve" type="button">批准</button></div>
+        <p class="review-note">最终下达前，供应商不可见采购任务。</p>
+      </div>
+      <section id="record" class="record" aria-labelledby="record-title" hidden>
+        <h3 id="record-title">审批记录</h3>
+        <p id="record-meta"></p>
+        <p id="record-reason" class="reason" hidden></p>
+      </section>
+    </aside>
+  </div>
+  <p id="announcement" class="sr-only" role="status"></p>
+</main>
+<dialog id="reject-dialog" aria-labelledby="reject-title" aria-describedby="reject-intro">
+  <form id="reject-form" novalidate>
+    <h2 id="reject-title">驳回采购单</h2>
+    <p id="reject-intro"></p>
+    <label for="reason">驳回原因 <span>（必填）</span></label>
+    <textarea id="reason" required autofocus placeholder="请说明退回申请人的原因" aria-describedby="reject-error"></textarea>
+    <p id="reject-error" class="error" role="alert" hidden></p>
+    <div class="dialog-actions"><button class="button" type="button" id="cancel">取消</button><button class="button danger" type="submit">确认驳回</button></div>
+  </form>
+</dialog>
+<script>
+const byId = id => document.getElementById(id);
+const reviewer = '周敏';
+const threshold = 5_000_000; // 分
+const statuses = { pending: '待采购主管审核', issued: '已下达', finance: '待财务复核', rejected: '已驳回' };
+const orders = [
+  { id: 'CG-001', applicant: '陈婧', oilPrice: 26000 },
+  { id: 'CG-002', applicant: '陈婧', oilPrice: 26001 }
+].map(order => {
+  const items = [
+    { name: '大米', spec: '25 公斤/袋', vendor: '甲粮油供应商', date: '2026-12-08', qty: 200, unit: '袋', price: 12000 },
+    { name: '食用油', spec: '5 升×4 桶/箱', vendor: '乙粮油供应商', date: '2026-12-09', qty: 100, unit: '箱', price: order.oilPrice }
+  ];
+  return { ...order, items, total: items.reduce((sum, item) => sum + item.qty * item.price, 0), state: 'pending' };
+});
+const currency = new Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'CNY', currencyDisplay: 'narrowSymbol' });
+const formatTime = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'short', timeStyle: 'medium', timeZone: 'Asia/Shanghai' });
+const money = cents => currency.format(cents / 100);
+const switcher = byId('orders');
+const dialog = byId('reject-dialog');
+const reason = byId('reason');
+const error = byId('reject-error');
+let current = orders[0];
+
+for (const order of orders) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'order';
+  button.innerHTML = '<span><strong></strong><span class="amount"></span></span><span class="status"></span>';
+  button.querySelector('strong').textContent = order.id;
+  button.querySelector('.amount').textContent = money(order.total);
+  button.addEventListener('click', () => {
+    if (current === order) return;
+    current = order;
+    render();
+    announce();
+  });
+  switcher.append(button);
+}
+
+function setStatus(element, order) {
+  element.dataset.state = order.state;
+  element.textContent = statuses[order.state];
+}
+
+function render() {
+  for (const [index, order] of orders.entries()) {
+    const button = switcher.children[index];
+    button.setAttribute('aria-pressed', String(order === current));
+    setStatus(button.querySelector('.status'), order);
+  }
+
+  byId('order-title').textContent = current.id;
+  byId('applicant').textContent = current.applicant;
+  byId('total').textContent = money(current.total);
+  setStatus(byId('order-status'), current);
+  // The table contains only the fixed demonstration data defined above.
+  byId('items').innerHTML = current.items.map(item => `
+    <tr><td><strong>${item.name}</strong><small>${item.spec}</small></td>
+    <td>${item.vendor}</td><td>${item.date}</td><td class="number amount">${item.qty} ${item.unit}</td>
+    <td class="number amount">${money(item.price)}</td><td class="number amount">${money(item.qty * item.price)}</td></tr>
+  `).join('');
+
+  const needsFinance = current.total > threshold;
+  const canReview = current.state === 'pending' && current.applicant !== reviewer;
+  const route = {
+    pending: needsFinance
+      ? ['批准后转待财务复核', '交由另一名财务人员复核。财务通过后，按供应商分别下达本方明细。']
+      : ['批准后直接下达', '甲粮油供应商接收大米明细，乙粮油供应商接收食用油明细。'],
+    issued: ['已下达', '已按供应商拆发。甲粮油供应商接收大米明细，乙粮油供应商接收食用油明细。'],
+    finance: ['待财务复核', '采购主管已批准，等待另一名财务人员接手。供应商暂不可见采购任务。'],
+    rejected: ['已驳回', '采购单已退回申请人，未生效额度已释放。']
+  };
+  byId('route').dataset.state = current.state;
+  byId('route-title').textContent = route[current.state][0];
+  byId('route-detail').textContent = route[current.state][1];
+  byId('actions').hidden = !canReview;
+  byId('record').hidden = !current.result;
+  if (current.result) {
+    byId('record-meta').textContent = `${current.result.action} · ${reviewer} · ${formatTime.format(current.result.time)} · 第 1 版`;
+    byId('record-reason').textContent = '驳回原因：' + current.result.reason;
+    byId('record-reason').hidden = !current.result.reason;
+  }
+}
+
+function announce() {
+  byId('announcement').textContent = `${current.id}，${statuses[current.state]}。${byId('route-detail').textContent}`;
+}
+
+function review(action, explanation = '') {
+  if (current.state !== 'pending' || current.applicant === reviewer) return;
+  current.state = action === '驳回' ? 'rejected' : current.total > threshold ? 'finance' : 'issued';
+  current.result = { action, reason: explanation, time: new Date() };
+  render();
+  byId('route-title').focus();
+  announce();
+}
+
+function clearError() {
+  error.hidden = true;
+  error.textContent = '';
+  reason.removeAttribute('aria-invalid');
+}
+
+byId('approve').addEventListener('click', () => review('批准'));
+byId('reject').addEventListener('click', () => {
+  reason.value = '';
+  clearError();
+  byId('reject-intro').textContent = `${current.id} 将退回申请人 ${current.applicant}，原因将写入审批记录。`;
+  dialog.showModal();
+});
+byId('cancel').addEventListener('click', () => dialog.close());
+reason.addEventListener('input', clearError);
+byId('reject-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const explanation = reason.value.trim();
+  if (!explanation) {
+    error.hidden = false;
+    error.textContent = '请填写驳回原因。';
+    reason.setAttribute('aria-invalid', 'true');
+    reason.focus();
+    return;
+  }
+  dialog.close();
+  review('驳回', explanation);
+});
+
+render();
+</script>
+</body>
+</html>

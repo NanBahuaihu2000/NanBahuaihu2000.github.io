@@ -1,0 +1,81 @@
+### Result
+"通过 | CG-001 批准后已下达，重试保留单条结果\n通过 | CG-002 批准后待财务复核，由另一名财务人员接手\n通过 | 空白与纯空格驳回均被拦截\n通过 | 填写原因后驳回，切单返回仍可查\n通过 | Tab、Space、Enter、Shift+Tab、Escape、焦点样式及状态区域"
+### Ran Playwright code
+```js
+await (async page => {
+  const check = (truth, message) => { if (!truth) throw Error(message); };
+  const read = selector => page.locator(selector).innerText();
+  const has = async (selector, expected) => check((await read(selector)).includes(expected), selector + ' 应显示 ' + expected);
+  const notes = [];
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.context().setOffline(true);
+  await page.goto(new URL('index.html', page.url()).href);
+  check(await page.locator('#doc-id').count() === 1, '缺少采购单审核界面');
+  const reload = async () => { await page.reload(); await has('#doc-id', 'CG-001'); };
+  const click = name => page.getByRole('button', {name, exact:true}).click();
+  await has('#total', '50,000.00');
+  await has('#destination', '已下达');
+  await click('批准');
+  await has('#modal-summary', '50,000.00');
+  await click('确认批准');
+  await has('#state', '已下达');
+  check(await page.getByRole('button', {name:'批准', exact:true}).count() === 0, '批准仍可操作');
+  const originalAudit = await read('#audit-entry');
+  await page.locator('#decision-form').evaluate(form => form.requestSubmit());
+  check(await read('#audit-entry') === originalAudit, '重试改变了原结果');
+  await has('#announcement', 'CG-001，已下达');
+  check(await page.locator('#audit-entry').count() === 1, '重复审批结果');
+  notes.push('通过 | CG-001 批准后已下达，重试保留单条结果');
+  await page.locator('[data-order="CG-002"]').click();
+  await has('#total', '50,001.00');
+  await has('#destination', '待财务复核');
+  await click('批准');
+  await has('#modal-summary', '另一名财务人员');
+  await click('确认批准');
+  await has('#state', '待财务复核');
+  await has('#explanation', '供方暂不可见');
+  notes.push('通过 | CG-002 批准后待财务复核，由另一名财务人员接手');
+  await reload();
+  await has('#pending-count', '2');
+  await click('驳回');
+  await click('确认驳回');
+  await has('#reason-error', '请填写驳回原因');
+  check(await page.locator('#reason').evaluate(el => document.activeElement === el), '错误后焦点未回到原因');
+  await page.locator('#reason').fill('   ');
+  await click('确认驳回');
+  await has('#reason-error', '请填写驳回原因');
+  await has('#state', '待主管审核');
+  notes.push('通过 | 空白与纯空格驳回均被拦截');
+  await page.locator('#reason').fill('请补充采购说明 <复核>');
+  await click('确认驳回');
+  await has('#state', '已驳回');
+  await has('#audit-entry', '请补充采购说明 <复核>');
+  await page.locator('[data-order="CG-002"]').click();
+  await page.locator('[data-order="CG-001"]').click();
+  await has('#audit-entry', '请补充采购说明 <复核>');
+  notes.push('通过 | 填写原因后驳回，切单返回仍可查');
+  await reload();
+  await page.keyboard.press('Tab');
+  const focus = id => page.evaluate(id => document.activeElement.matches(id), id);
+  check(await focus('[data-order="CG-001"]'), '第一个 Tab 未聚焦首单');
+  check(await page.locator(':focus').evaluate(el => getComputedStyle(el).outlineStyle === 'solid'), '焦点无外框');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Space');
+  await has('#doc-id', 'CG-002');
+  await page.keyboard.press('Tab');
+  check(await focus('#reject'), 'Tab 未到驳回');
+  await page.keyboard.press('Tab');
+  check(await focus('#approve'), 'Tab 未到批准');
+  await page.keyboard.press('Enter');
+  check(await focus('#cancel'), '批准弹窗未将焦点放在取消');
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Escape');
+  check(await focus('#approve'), '关闭弹窗未归还焦点');
+  check(await page.locator('#announcement').getAttribute('role') === 'status', '缺少状态播报区域');
+  notes.push('通过 | Tab、Space、Enter、Shift+Tab、Escape、焦点样式及状态区域');
+  check(errors.length === 0, errors.join('\n'));
+  return notes.join('\n');
+}
+)(page);
+```

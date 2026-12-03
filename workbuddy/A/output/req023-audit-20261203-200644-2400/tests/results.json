@@ -1,0 +1,1016 @@
+{
+  "html": "/Users/Geoffrey/github/NanBahuaihu2000.github.io/workbuddy/A/output/req023-audit-20261203-200644-2400/index.html",
+  "browserExecutable": "/Users/Geoffrey/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+  "generatedAt": "2026-12-03T12:13:12.061Z",
+  "fourTests": {
+    "T1_批准CG001": {
+      "result": "已下达",
+      "badge": "已下达",
+      "recordCount": "1 条",
+      "listBadge": "已下达",
+      "statusText": "【CG-001】批准成功，整单含税 ¥50,000.00，状态变更为「已下达」。已按供应商拆发采购明细。",
+      "buttonsDisabled": true,
+      "downstreamInRecord": true
+    },
+    "T2_批准CG002": {
+      "result": "待财务复核",
+      "badge": "待财务复核",
+      "listBadge": "待财务复核",
+      "recordCount": "1 条",
+      "statusText": "【CG-002】批准成功，整单含税 ¥50,001.00，状态变更为「待财务复核」。须由另一名财务人员 陈静（财务，另一名财务人员） 复核后下达。",
+      "financeInRecord": true
+    },
+    "T3_空原因驳回被拦截": {
+      "errVisible": true,
+      "errText": "驳回被拦截：驳回原因不能为空。请填写原因后再提交；本单仍为「待采购主管审核」，未产生审批结果。",
+      "errRole": "alert",
+      "ariaInvalid": "true",
+      "focused": "reasonInput",
+      "badge": "待采购主管审核",
+      "count": "0 条",
+      "status": "【CG-001】驳回失败：原因不能为空，未生成审批记录。",
+      "results": {}
+    },
+    "T4_填写原因后驳回成功": {
+      "result": "已驳回",
+      "badge": "已驳回",
+      "listBadge": "已驳回",
+      "recordCount": "1 条",
+      "reasonQueryable": true,
+      "buttonsDisabled": true,
+      "statusText": "【CG-001】驳回成功，状态变更为「已驳回」，原因已记入审批记录供查询；未生效额度已释放。"
+    }
+  },
+  "extraChecks": {
+    "initial": {
+      "title": "采购单审核 · 供应链管理",
+      "activeOrder": "CG-001",
+      "badge": "待采购主管审核",
+      "recordCount": "0 条",
+      "CG001_totalCents": 5000000,
+      "CG002_totalCents": 5000100,
+      "hasTwoLines": true,
+      "routeMentions已下达": true,
+      "routeMentions阈值": true
+    },
+    "switchCG002": {
+      "active": "CG-002",
+      "routeMentions待财务复核": true,
+      "routeMentions另一名财务": true,
+      "price26001": true
+    },
+    "idempotency": {
+      "before": "{\"CG-001\":{\"kind\":\"approve\",\"status\":\"已下达\",\"operator\":\"王敏（采购主管）\",\"time\":\"2026/12/03 20:13:13（中国标准时间 CST）\",\"basis\":\"整单含税 50,000.00 元，未超过 50,000.00 元阈值；仅需采购主管审核，无需财务加签。\",\"nextHandler\":null,\"downstream\":\"已最终下达：按供应商、到货仓、要求交货时间拆发 2 行采购明细（甲粮油供应商 / 乙粮油供应商）至 徐州总仓；获批前供方不可见任务，获批后按各自明细拆发。\"}}",
+      "after": "{\"CG-001\":{\"kind\":\"approve\",\"status\":\"已下达\",\"operator\":\"王敏（采购主管）\",\"time\":\"2026/12/03 20:13:13（中国标准时间 CST）\",\"basis\":\"整单含税 50,000.00 元，未超过 50,000.00 元阈值；仅需采购主管审核，无需财务加签。\",\"nextHandler\":null,\"downstream\":\"已最终下达：按供应商、到货仓、要求交货时间拆发 2 行采购明细（甲粮油供应商 / 乙粮油供应商）至 徐州总仓；获批前供方不可见任务，获批后按各自明细拆发。\"}}",
+      "duplicate": true,
+      "count": "1 条",
+      "status": "【CG-001】已存在审批结果（已下达），本次重复操作未生成第二次审批记录。"
+    },
+    "refreshRestoresInitial": {
+      "active": "CG-001",
+      "results": {},
+      "badge": "待采购主管审核",
+      "count": "0 条",
+      "listBadge": "待采购主管审核",
+      "reasonValue": "",
+      "approveDisabled": false
+    },
+    "rejectIdempotency": {
+      "before": "{\"CG-001\":{\"kind\":\"reject\",\"status\":\"已驳回\",\"reason\":\"报价异常，退回采购员重提。\",\"operator\":\"王敏（采购主管）\",\"time\":\"2026/12/03 20:13:14（中国标准时间 CST）\"}}",
+      "after": "{\"CG-001\":{\"kind\":\"reject\",\"status\":\"已驳回\",\"reason\":\"报价异常，退回采购员重提。\",\"operator\":\"王敏（采购主管）\",\"time\":\"2026/12/03 20:13:14（中国标准时间 CST）\"}}",
+      "duplicate": true,
+      "count": "1 条",
+      "status": "【CG-001】已存在审批结果（已驳回），本次重复操作未生成第二次审批记录。",
+      "record": "审批结果：已驳回\n已驳回\n驳回 · 第 1 次（唯一）\n驳回原因\n报价异常，退回采购员重提。\n操作人\n王敏（采购主管）\n操作时间\n2026/12/03 20:13:14（中国标准时间 CST）\n原版本\nCG-001 第 1 版（初始演示单）\n额度处理\n驳回释放未生效报价额度与未生效数量；供方不可见任务。采购员可修正后以新版本重提，按新合计重新校验主管、财务审批要求。\n当前状态\n已驳回（原因可查，重复操作不覆盖原记录）",
+      "originalReasonKept": true
+    },
+    "keyboardTabSequence": [
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "skip",
+        "text": "跳转到审核主内容",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(29, 78, 216)"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "order-btn",
+        "text": "CG-001待采购主管审核手动补库存",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(29, 78, 216)"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "order-btn",
+        "text": "CG-002待采购主管审核手动补库存",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(29, 78, 216)"
+      },
+      {
+        "tag": "textarea",
+        "id": "reasonInput",
+        "cls": "",
+        "text": "",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(29, 78, 216)"
+      },
+      {
+        "tag": "button",
+        "id": "approveBtn",
+        "cls": "btn btn-primary",
+        "text": "批准本单",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(29, 78, 216)"
+      },
+      {
+        "tag": "button",
+        "id": "rejectBtn",
+        "cls": "btn btn-danger",
+        "text": "驳回本单",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(29, 78, 216)"
+      },
+      {
+        "tag": "body",
+        "id": "",
+        "cls": "",
+        "text": "跳转到审核主内容 采 采购单审核 供",
+        "focusVisible": false,
+        "outlineWidth": "3px",
+        "outlineStyle": "none",
+        "outlineColor": "rgb(31, 41, 55)"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "skip",
+        "text": "跳转到审核主内容",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(29, 78, 216)"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "order-btn",
+        "text": "CG-001待采购主管审核手动补库存",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(29, 78, 216)"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "order-btn",
+        "text": "CG-002待采购主管审核手动补库存",
+        "focusVisible": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(29, 78, 216)"
+      }
+    ],
+    "visibleFocus": {
+      "focusVisibleCount": 9,
+      "allOutlined": true,
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "skip",
+          "text": "跳转到审核主内容",
+          "focusVisible": true,
+          "outlineWidth": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(29, 78, 216)"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "order-btn",
+          "text": "CG-001待采购主管审核手动补库存",
+          "focusVisible": true,
+          "outlineWidth": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(29, 78, 216)"
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "cls": "order-btn",
+          "text": "CG-002待采购主管审核手动补库存",
+          "focusVisible": true,
+          "outlineWidth": "3px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(29, 78, 216)"
+        }
+      ]
+    },
+    "arrowKeySwitch": {
+      "active": "CG-002",
+      "focused": "CG-002"
+    },
+    "enterKeyApprove": "已下达",
+    "textStatusAndA11y": {
+      "statusRole": "status",
+      "statusLive": "polite",
+      "statusAtomic": "true",
+      "errRole": "alert",
+      "labelFor": true,
+      "describedby": "reasonHint",
+      "lang": "zh-CN",
+      "tableCaption": true,
+      "thScope": 7,
+      "badgeIsText": true,
+      "listPressed": "true"
+    },
+    "offlineFileOpen": {
+      "loaded": true,
+      "total": 5000000,
+      "badge": "待采购主管审核",
+      "route": "¥50,000.00 = ¥50,000.00\n未超过阈值\n仅需采购主管审核\n待采购主管审核\n当前状态\n→\n本岗批准\n王"
+    }
+  },
+  "contrast": {
+    "CG001_初始": {
+      "count": 111,
+      "min": 5.74,
+      "below45": [],
+      "lowest": [
+        {
+          "tag": "placeholder",
+          "cls": "",
+          "text": "驳回原因 placeholder",
+          "fg": "rgb(91, 103, 121)",
+          "bg": "rgb(255, 255, 255)",
+          "ratio": 5.74
+        },
+        {
+          "tag": "span",
+          "cls": "badge b-wait",
+          "text": "待采购主管审核",
+          "fg": "rgb(122, 74, 6)",
+          "bg": "rgb(253, 236, 203)",
+          "ratio": 6.42
+        },
+        {
+          "tag": "span",
+          "cls": "badge b-wait",
+          "text": "待采购主管审核",
+          "fg": "rgb(122, 74, 6)",
+          "bg": "rgb(253, 236, 203)",
+          "ratio": 6.42
+        },
+        {
+          "tag": "span",
+          "cls": "badge b-wait",
+          "text": "待采购主管审核",
+          "fg": "rgb(122, 74, 6)",
+          "bg": "rgb(253, 236, 203)",
+          "ratio": 6.42
+        },
+        {
+          "tag": "button",
+          "cls": "btn btn-primary",
+          "text": "批准本单",
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(29, 78, 216)",
+          "ratio": 6.7
+        },
+        {
+          "tag": "span",
+          "cls": "row2",
+          "text": "手动补库存 · 申请人 李强（采购员）",
+          "fg": "rgb(71, 85, 105)",
+          "bg": "rgb(240, 245, 255)",
+          "ratio": 6.93
+        },
+        {
+          "tag": "span",
+          "cls": "row3",
+          "text": "整单含税 ¥50,000.00 · 徐州总仓",
+          "fg": "rgb(71, 85, 105)",
+          "bg": "rgb(240, 245, 255)",
+          "ratio": 6.93
+        },
+        {
+          "tag": "div",
+          "cls": "lab",
+          "text": "整单含税总额",
+          "fg": "rgb(71, 85, 105)",
+          "bg": "rgb(247, 249, 253)",
+          "ratio": 7.19
+        }
+      ]
+    },
+    "CG002_待财务复核": {
+      "count": 131,
+      "min": 6.24,
+      "below45": [],
+      "lowest": [
+        {
+          "tag": "button",
+          "cls": "btn btn-primary",
+          "text": "批准本单",
+          "fg": "rgb(75, 85, 102)",
+          "bg": "rgb(230, 234, 241)",
+          "ratio": 6.24
+        },
+        {
+          "tag": "button",
+          "cls": "btn btn-danger",
+          "text": "驳回本单",
+          "fg": "rgb(75, 85, 102)",
+          "bg": "rgb(230, 234, 241)",
+          "ratio": 6.24
+        },
+        {
+          "tag": "button:disabled",
+          "cls": "",
+          "text": "批准本单",
+          "fg": "rgb(75, 85, 102)",
+          "bg": "rgb(230, 234, 241)",
+          "ratio": 6.24
+        },
+        {
+          "tag": "button:disabled",
+          "cls": "",
+          "text": "驳回本单",
+          "fg": "rgb(75, 85, 102)",
+          "bg": "rgb(230, 234, 241)",
+          "ratio": 6.24
+        },
+        {
+          "tag": "span",
+          "cls": "badge b-wait",
+          "text": "待采购主管审核",
+          "fg": "rgb(122, 74, 6)",
+          "bg": "rgb(253, 236, 203)",
+          "ratio": 6.42
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "text": "【CG-002】批准成功，整单含税 ¥50,001.00，状态变更为",
+          "fg": "rgb(6, 95, 70)",
+          "bg": "rgb(228, 245, 236)",
+          "ratio": 6.79
+        },
+        {
+          "tag": "span",
+          "cls": "row2",
+          "text": "手动补库存 · 申请人 李强（采购员）",
+          "fg": "rgb(71, 85, 105)",
+          "bg": "rgb(240, 245, 255)",
+          "ratio": 6.93
+        },
+        {
+          "tag": "span",
+          "cls": "row3",
+          "text": "整单含税 ¥50,001.00 · 徐州总仓",
+          "fg": "rgb(71, 85, 105)",
+          "bg": "rgb(240, 245, 255)",
+          "ratio": 6.93
+        }
+      ]
+    },
+    "CG001_已驳回": {
+      "count": 127,
+      "min": 6.24,
+      "below45": [],
+      "lowest": [
+        {
+          "tag": "button",
+          "cls": "btn btn-primary",
+          "text": "批准本单",
+          "fg": "rgb(75, 85, 102)",
+          "bg": "rgb(230, 234, 241)",
+          "ratio": 6.24
+        },
+        {
+          "tag": "button",
+          "cls": "btn btn-danger",
+          "text": "驳回本单",
+          "fg": "rgb(75, 85, 102)",
+          "bg": "rgb(230, 234, 241)",
+          "ratio": 6.24
+        },
+        {
+          "tag": "button:disabled",
+          "cls": "",
+          "text": "批准本单",
+          "fg": "rgb(75, 85, 102)",
+          "bg": "rgb(230, 234, 241)",
+          "ratio": 6.24
+        },
+        {
+          "tag": "button:disabled",
+          "cls": "",
+          "text": "驳回本单",
+          "fg": "rgb(75, 85, 102)",
+          "bg": "rgb(230, 234, 241)",
+          "ratio": 6.24
+        },
+        {
+          "tag": "span",
+          "cls": "badge b-wait",
+          "text": "待采购主管审核",
+          "fg": "rgb(122, 74, 6)",
+          "bg": "rgb(253, 236, 203)",
+          "ratio": 6.42
+        },
+        {
+          "tag": "span",
+          "cls": "",
+          "text": "【CG-001】驳回成功，状态变更为「已驳回」，原因已记入审批记录供",
+          "fg": "rgb(6, 95, 70)",
+          "bg": "rgb(228, 245, 236)",
+          "ratio": 6.79
+        },
+        {
+          "tag": "span",
+          "cls": "row2",
+          "text": "手动补库存 · 申请人 李强（采购员）",
+          "fg": "rgb(71, 85, 105)",
+          "bg": "rgb(240, 245, 255)",
+          "ratio": 6.93
+        },
+        {
+          "tag": "span",
+          "cls": "row3",
+          "text": "整单含税 ¥50,000.00 · 徐州总仓",
+          "fg": "rgb(71, 85, 105)",
+          "bg": "rgb(240, 245, 255)",
+          "ratio": 6.93
+        }
+      ]
+    },
+    "CG001_驳回错误提示": {
+      "count": 112,
+      "min": 5.44,
+      "below45": [],
+      "lowest": [
+        {
+          "tag": "placeholder",
+          "cls": "",
+          "text": "驳回原因 placeholder",
+          "fg": "rgb(91, 103, 121)",
+          "bg": "rgb(255, 247, 247)",
+          "ratio": 5.44
+        },
+        {
+          "tag": "span",
+          "cls": "badge b-wait",
+          "text": "待采购主管审核",
+          "fg": "rgb(122, 74, 6)",
+          "bg": "rgb(253, 236, 203)",
+          "ratio": 6.42
+        },
+        {
+          "tag": "span",
+          "cls": "badge b-wait",
+          "text": "待采购主管审核",
+          "fg": "rgb(122, 74, 6)",
+          "bg": "rgb(253, 236, 203)",
+          "ratio": 6.42
+        },
+        {
+          "tag": "span",
+          "cls": "badge b-wait",
+          "text": "待采购主管审核",
+          "fg": "rgb(122, 74, 6)",
+          "bg": "rgb(253, 236, 203)",
+          "ratio": 6.42
+        },
+        {
+          "tag": "button",
+          "cls": "btn btn-primary",
+          "text": "批准本单",
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(29, 78, 216)",
+          "ratio": 6.7
+        },
+        {
+          "tag": "span",
+          "cls": "row2",
+          "text": "手动补库存 · 申请人 李强（采购员）",
+          "fg": "rgb(71, 85, 105)",
+          "bg": "rgb(240, 245, 255)",
+          "ratio": 6.93
+        },
+        {
+          "tag": "span",
+          "cls": "row3",
+          "text": "整单含税 ¥50,000.00 · 徐州总仓",
+          "fg": "rgb(71, 85, 105)",
+          "bg": "rgb(240, 245, 255)",
+          "ratio": 6.93
+        },
+        {
+          "tag": "div",
+          "cls": "lab",
+          "text": "整单含税总额",
+          "fg": "rgb(71, 85, 105)",
+          "bg": "rgb(247, 249, 253)",
+          "ratio": 7.19
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "path": "/Users/Geoffrey/github/NanBahuaihu2000.github.io/workbuddy/A/output/req023-audit-20261203-200644-2400/screenshots/CG-001-初始-1366x768.png",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "scrollWidth": 1366,
+      "innerWidth": 1366,
+      "active": "CG-001",
+      "badge": "待采购主管审核",
+      "cardOverlap": null
+    },
+    {
+      "path": "/Users/Geoffrey/github/NanBahuaihu2000.github.io/workbuddy/A/output/req023-audit-20261203-200644-2400/screenshots/CG-001-初始-1920x1080.png",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "active": "CG-001",
+      "badge": "待采购主管审核",
+      "cardOverlap": null
+    }
+  ],
+  "consoleErrors": [],
+  "externalRequests": [],
+  "failures": [
+    {
+      "label": "默认打开 CG-001",
+      "detail": "CG-001",
+      "pass": true
+    },
+    {
+      "label": "CG-001 初始状态为待采购主管审核",
+      "detail": "待采购主管审核",
+      "pass": true
+    },
+    {
+      "label": "CG-001 整单含税 50,000.00 元（按明细实时汇总）",
+      "detail": 5000000,
+      "pass": true
+    },
+    {
+      "label": "CG-002 整单含税 50,001.00 元（单价 260.01）",
+      "detail": 5000100,
+      "pass": true
+    },
+    {
+      "label": "初始无审批结果",
+      "detail": {},
+      "pass": true
+    },
+    {
+      "label": "批准前可预览 CG-001 去向为「已下达」",
+      "detail": "¥50,000.00 = ¥50,000.00\n未超过阈值\n仅需采购主管审核\n待采购主管审核\n当前状态\n→\n本岗批准\n王敏\n→\n已下达\n终态\n判定：整单含税 50,000.00 元未超过 50,000.00 元，按 REQ-023 与 AC-023-04，仅需采购主管审核，无需财务加签。\n批准后状态：已下达（本岗批准后即为最终下达状态）。\n下游：按供应商、到货仓、要求交货时间拆发 2 行采购明细—",
+      "pass": true
+    },
+    {
+      "label": "明细含两家供应商两行",
+      "detail": "lines",
+      "pass": true
+    },
+    {
+      "label": "到货仓徐州总仓",
+      "detail": "head",
+      "pass": true
+    },
+    {
+      "label": "同页切换至 CG-002",
+      "detail": "CG-002",
+      "pass": true
+    },
+    {
+      "label": "批准前可预览 CG-002 去向为「待财务复核」+另一名财务",
+      "detail": "route",
+      "pass": true
+    },
+    {
+      "label": "CG-002 食用油单价为 260.01 元",
+      "detail": "lines",
+      "pass": true
+    },
+    {
+      "label": "T1 批准 CG-001 → 显示「已下达」",
+      "detail": "已下达",
+      "pass": true
+    },
+    {
+      "label": "T1 文字状态提示含「已下达」",
+      "detail": "【CG-001】批准成功，整单含税 ¥50,000.00，状态变更为「已下达」。已按供应商拆发采购明细。",
+      "pass": true
+    },
+    {
+      "label": "T1 审批记录可查（含按供应商拆发）",
+      "detail": "审批结果：已下达\n已下达\n批准 · 第 1 次（唯一）\n判定依据\n整单含税 50,000.00 元，未超过 50,000.00 元阈值；仅需采购主管审核，无需财务加签。\n审批人\n王敏（采购主管）；申请人 李强（采购员）（申请人不得自审，已校验）\n操作时间\n2026/12/03 20:13:13（中国标准时间 CST）\n",
+      "pass": true
+    },
+    {
+      "label": "重复批准不产生第二次审批结果（幂等）",
+      "detail": {
+        "before": "{\"CG-001\":{\"kind\":\"approve\",\"status\":\"已下达\",\"operator\":\"王敏（采购主管）\",\"time\":\"2026/12/03 20:13:13（中国标准时间 CST）\",\"basis\":\"整单含税 50,000.00 元，未超过 50,000.00 元阈值；仅需采购主管审核，无需财务加签。\",\"nextHandler\":null,\"downstream\":\"已最终下达：按供应商、到货仓、要求交货时间拆发 2 行采购明细（甲粮油供应商 / 乙粮油供应商）至 徐州总仓；获批前供方不可见任务，获批后按各自明细拆发。\"}}",
+        "after": "{\"CG-001\":{\"kind\":\"approve\",\"status\":\"已下达\",\"operator\":\"王敏（采购主管）\",\"time\":\"2026/12/03 20:13:13（中国标准时间 CST）\",\"basis\":\"整单含税 50,000.00 元，未超过 50,000.00 元阈值；仅需采购主管审核，无需财务加签。\",\"nextHandler\":null,\"downstream\":\"已最终下达：按供应商、到货仓、要求交货时间拆发 2 行采购明细（甲粮油供应商 / 乙粮油供应商）至 徐州总仓；获批前供方不可见任务，获批后按各自明细拆发。\"}}",
+        "duplicate": true,
+        "count": "1 条",
+        "status": "【CG-001】已存在审批结果（已下达），本次重复操作未生成第二次审批记录。"
+      },
+      "pass": true
+    },
+    {
+      "label": "T2 批准 CG-002 → 显示「待财务复核」",
+      "detail": "待财务复核",
+      "pass": true
+    },
+    {
+      "label": "T2 由另一名财务人员接手（文字提示）",
+      "detail": "【CG-002】批准成功，整单含税 ¥50,001.00，状态变更为「待财务复核」。须由另一名财务人员 陈静（财务，另一名财务人员） 复核后下达。 | 审批结果：待财务复核\n待财务复核\n批准 · 第 1 次（唯一）\n判定依据\n整单含税 50,001.00 元，超过 50,000.00 元阈值 1.00 元；主管批准后须另一名财务人员复核。\n审批人\n王敏（采购主管）；申请人 李强（采购员）（申请人不",
+      "pass": true
+    },
+    {
+      "label": "T2 审批记录可查接手人",
+      "detail": "审批结果：待财务复核\n待财务复核\n批准 · 第 1 次（唯一）\n判定依据\n整单含税 50,001.00 元，超过 50,000.00 元阈值 1.00 元；主管批准后须另一名财务人员复核。\n审批人\n王敏（采购主管）；申请人 李强（采购员）（申请人不得自审，已校验）\n操作时间\n2026/12/03 20:13:14（中国标准时间 CST）\n接手人\n陈静（财务，另一名财务人员），待其复核通过后方可下达",
+      "pass": true
+    },
+    {
+      "label": "T3 空原因驳回被拦截并显示文字错误（role=alert）",
+      "detail": "驳回被拦截：驳回原因不能为空。请填写原因后再提交；本单仍为「待采购主管审核」，未产生审批结果。",
+      "pass": true
+    },
+    {
+      "label": "T3 错误字段标记 aria-invalid 并聚焦",
+      "detail": {
+        "ariaInvalid": "true",
+        "focused": "reasonInput"
+      },
+      "pass": true
+    },
+    {
+      "label": "T3 未产生审批结果，状态不变",
+      "detail": {
+        "badge": "待采购主管审核",
+        "count": "0 条"
+      },
+      "pass": true
+    },
+    {
+      "label": "T3 状态条文字提示驳回失败",
+      "detail": "【CG-001】驳回失败：原因不能为空，未生成审批记录。",
+      "pass": true
+    },
+    {
+      "label": "T4 填写原因后驳回成功，状态「已驳回」",
+      "detail": "已驳回",
+      "pass": true
+    },
+    {
+      "label": "T4 驳回原因提交后可查",
+      "detail": "审批结果：已驳回\n已驳回\n驳回 · 第 1 次（唯一）\n驳回原因\n食用油报价需重新确认，且交期凭证待补齐，退回采购员修正后重提。\n操作人\n王敏（采购主管）\n操作时间\n2026/12/03 20:13:14（中国标准时间 CST）\n原版本\nCG-001 第 1 版（初始演示单）\n额度处理\n驳回释放未生效报价额度与未生效数量；供方不可见任务。采购员可修正后以新版本重提，按新合计重新校验主管、财务审批要求。\n当前状态\n已驳回（原因可查，重复操",
+      "pass": true
+    },
+    {
+      "label": "T4 提交后按钮停用、错误提示清除",
+      "detail": {
+        "disabled": true,
+        "errHidden": true
+      },
+      "pass": true
+    },
+    {
+      "label": "刷新恢复初始演示数据（状态、记录、输入框、按钮全部复位）",
+      "detail": {
+        "active": "CG-001",
+        "results": {},
+        "badge": "待采购主管审核",
+        "count": "0 条",
+        "listBadge": "待采购主管审核",
+        "reasonValue": "",
+        "approveDisabled": false
+      },
+      "pass": true
+    },
+    {
+      "label": "重复驳回不产生第二次结果，且不覆盖原驳回原因",
+      "detail": {
+        "before": "{\"CG-001\":{\"kind\":\"reject\",\"status\":\"已驳回\",\"reason\":\"报价异常，退回采购员重提。\",\"operator\":\"王敏（采购主管）\",\"time\":\"2026/12/03 20:13:14（中国标准时间 CST）\"}}",
+        "after": "{\"CG-001\":{\"kind\":\"reject\",\"status\":\"已驳回\",\"reason\":\"报价异常，退回采购员重提。\",\"operator\":\"王敏（采购主管）\",\"time\":\"2026/12/03 20:13:14（中国标准时间 CST）\"}}",
+        "duplicate": true,
+        "count": "1 条",
+        "status": "【CG-001】已存在审批结果（已驳回），本次重复操作未生成第二次审批记录。",
+        "record": "审批结果：已驳回\n已驳回\n驳回 · 第 1 次（唯一）\n驳回原因\n报价异常，退回采购员重提。\n操作人\n王敏（采购主管）\n操作时间\n2026/12/03 20:13:14（中国标准时间 CST）\n原版本\nCG-001 第 1 版（初始演示单）\n额度处理\n驳回释放未生效报价额度与未生效数量；供方不可见任务。采购员可修正后以新版本重提，按新合计重新校验主管、财务审批要求。\n当前状态\n已驳回（原因可查，重复操作不覆盖原记录）",
+        "originalReasonKept": true
+      },
+      "pass": true
+    },
+    {
+      "label": "Tab 首个可达「跳转到主内容」跳过链接",
+      "detail": [
+        "skip",
+        "order-btn",
+        "order-btn"
+      ],
+      "pass": true
+    },
+    {
+      "label": "Tab 可达 CG-001 切换按钮",
+      "detail": [
+        "skip",
+        "order-btn",
+        "order-btn",
+        "reasonInput",
+        "approveBtn",
+        "rejectBtn",
+        "",
+        "skip",
+        "order-btn",
+        "order-btn"
+      ],
+      "pass": true
+    },
+    {
+      "label": "Tab 可达 CG-002 切换按钮",
+      "detail": [
+        "skip",
+        "order-btn",
+        "order-btn",
+        "reasonInput",
+        "approveBtn",
+        "rejectBtn",
+        "",
+        "skip",
+        "order-btn",
+        "order-btn"
+      ],
+      "pass": true
+    },
+    {
+      "label": "Tab 可达「批准本单」",
+      "detail": [
+        "skip",
+        "order-btn",
+        "order-btn",
+        "reasonInput",
+        "approveBtn",
+        "rejectBtn",
+        "",
+        "skip",
+        "order-btn",
+        "order-btn"
+      ],
+      "pass": true
+    },
+    {
+      "label": "Tab 可达「驳回本单」",
+      "detail": [
+        "skip",
+        "order-btn",
+        "order-btn",
+        "reasonInput",
+        "approveBtn",
+        "rejectBtn",
+        "",
+        "skip",
+        "order-btn",
+        "order-btn"
+      ],
+      "pass": true
+    },
+    {
+      "label": "Tab 可达驳回原因输入框",
+      "detail": [
+        "skip",
+        "order-btn",
+        "order-btn",
+        "reasonInput",
+        "approveBtn",
+        "rejectBtn",
+        "",
+        "skip",
+        "order-btn",
+        "order-btn"
+      ],
+      "pass": true
+    },
+    {
+      "label": "每个键盘焦点均有可见 outline（≥2px，:focus-visible）",
+      "detail": {
+        "focusVisibleCount": 9,
+        "allOutlined": true,
+        "sample": [
+          {
+            "tag": "a",
+            "id": "",
+            "cls": "skip",
+            "text": "跳转到审核主内容",
+            "focusVisible": true,
+            "outlineWidth": "3px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(29, 78, 216)"
+          },
+          {
+            "tag": "button",
+            "id": "",
+            "cls": "order-btn",
+            "text": "CG-001待采购主管审核手动补库存",
+            "focusVisible": true,
+            "outlineWidth": "3px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(29, 78, 216)"
+          },
+          {
+            "tag": "button",
+            "id": "",
+            "cls": "order-btn",
+            "text": "CG-002待采购主管审核手动补库存",
+            "focusVisible": true,
+            "outlineWidth": "3px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(29, 78, 216)"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "label": "方向键 ↓ 切换单据并保持焦点",
+      "detail": {
+        "active": "CG-002",
+        "focused": "CG-002"
+      },
+      "pass": true
+    },
+    {
+      "label": "Enter 键可触发批准",
+      "detail": "已下达",
+      "pass": true
+    },
+    {
+      "label": "文字状态提示使用 role=status/aria-live 与 role=alert",
+      "detail": {
+        "statusRole": "status",
+        "statusLive": "polite",
+        "statusAtomic": "true",
+        "errRole": "alert",
+        "labelFor": true,
+        "describedby": "reasonHint",
+        "lang": "zh-CN",
+        "tableCaption": true,
+        "thScope": 7,
+        "badgeIsText": true,
+        "listPressed": "true"
+      },
+      "pass": true
+    },
+    {
+      "label": "表单标签、表格语义、语言标记完整",
+      "detail": {
+        "statusRole": "status",
+        "statusLive": "polite",
+        "statusAtomic": "true",
+        "errRole": "alert",
+        "labelFor": true,
+        "describedby": "reasonHint",
+        "lang": "zh-CN",
+        "tableCaption": true,
+        "thScope": 7,
+        "badgeIsText": true,
+        "listPressed": "true"
+      },
+      "pass": true
+    },
+    {
+      "label": "Space 键可激活「批准本单」",
+      "detail": "已下达",
+      "pass": true
+    },
+    {
+      "label": "Shift+Tab 可反向导航到上一可聚焦控件",
+      "detail": "approveBtn",
+      "pass": true
+    },
+    {
+      "label": "所有状态下正文对比度均 ≥ 4.5:1",
+      "detail": {
+        "globalMin": 5.44,
+        "totalBelow45": 0
+      },
+      "pass": true
+    },
+    {
+      "label": "1366x768 无横向溢出",
+      "detail": {
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "active": "CG-001",
+        "badge": "待采购主管审核",
+        "cardOverlap": null
+      },
+      "pass": true
+    },
+    {
+      "label": "1366x768 截图为 CG-001 初始状态",
+      "detail": {
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "active": "CG-001",
+        "badge": "待采购主管审核",
+        "cardOverlap": null
+      },
+      "pass": true
+    },
+    {
+      "label": "1366x768 卡片无重叠",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "label": "1920x1080 无横向溢出",
+      "detail": {
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "active": "CG-001",
+        "badge": "待采购主管审核",
+        "cardOverlap": null
+      },
+      "pass": true
+    },
+    {
+      "label": "1920x1080 截图为 CG-001 初始状态",
+      "detail": {
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "active": "CG-001",
+        "badge": "待采购主管审核",
+        "cardOverlap": null
+      },
+      "pass": true
+    },
+    {
+      "label": "1920x1080 卡片无重叠",
+      "detail": null,
+      "pass": true
+    },
+    {
+      "label": "页面未发起任何 http(s) 外部请求（可断网打开）",
+      "detail": [],
+      "pass": true
+    },
+    {
+      "label": "浏览器控制台无错误",
+      "detail": [],
+      "pass": true
+    },
+    {
+      "label": "浏览器离线模式下 file:// 双击打开正常（无后端、无网络）",
+      "detail": {
+        "loaded": true,
+        "total": 5000000,
+        "badge": "待采购主管审核",
+        "route": "¥50,000.00 = ¥50,000.00\n未超过阈值\n仅需采购主管审核\n待采购主管审核\n当前状态\n→\n本岗批准\n王"
+      },
+      "pass": true
+    }
+  ],
+  "contrastSummary": {
+    "globalMin": 5.44,
+    "totalBelow45": 0,
+    "scannedStates": [
+      "CG001_初始",
+      "CG002_待财务复核",
+      "CG001_已驳回",
+      "CG001_驳回错误提示"
+    ]
+  },
+  "summary": {
+    "total": 50,
+    "passed": 50,
+    "failed": 0,
+    "unchecked": []
+  }
+}

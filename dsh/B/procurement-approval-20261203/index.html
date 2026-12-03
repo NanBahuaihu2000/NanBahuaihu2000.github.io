@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>采购单审核 · 采购工作台</title>
+<style>
+  :root{
+    --bench:#F4F5F4;
+    --paper:#FFFFFF;
+    --ink:#1F2328;
+    --ink-2:#3D4541;
+    --muted:#5D6560;
+    --line:#E3E6E2;
+    --line-strong:#CFD5CF;
+    --nav-bg:#EDEFEB;
+    --green:#0F6B5C;
+    --green-dark:#0A564A;
+    --green-tint:#E9F1ED;
+    --green-line:#C9DCD5;
+    --red:#A32B1F;
+    --red-dark:#8A2319;
+    --red-tint:#F8EEEC;
+    --red-line:#E7CBC6;
+    --amber:#8A5A00;
+    --amber-tint:#FBF3E2;
+    --amber-line:#E6D6B4;
+    --focus:#0F6B5C;
+    --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+    --shell-top:114px;
+    --rail-h:calc(100dvh - 162px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{color-scheme:light}
+  body{
+    margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--bench);color:var(--ink);
+    font-family:var(--sans);font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,p,ol,ul,dl,dd,dt,figure{margin:0}
+  ol,ul{padding:0;list-style:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  button:disabled{cursor:not-allowed}
+  table{border-collapse:collapse;width:100%}
+  svg{display:block}
+  time{font-variant-numeric:tabular-nums}
+  ::selection{background:#D5E6DF;color:#1F2328}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .sr-only{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+    clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;
+  }
+  .skip-link{
+    position:fixed;left:16px;top:12px;z-index:200;
+    display:inline-flex;align-items:center;height:44px;padding:0 16px;
+    background:var(--ink);color:#fff;border-radius:6px;font-size:14px;font-weight:500;
+    text-decoration:none;transform:translateY(-180%);
+  }
+  .skip-link:focus{transform:none;outline:2px solid #fff;outline-offset:3px}
+  .ic{width:16px;height:16px;flex:none;stroke-width:1.7}
+
+  /* ---------- shell ---------- */
+  .app{display:grid;grid-template-columns:240px minmax(0,1fr);height:100vh;height:100dvh}
+  .main{display:flex;flex-direction:column;min-width:0;min-height:0}
+
+  /* ---------- sidebar ---------- */
+  .sidebar{
+    display:flex;flex-direction:column;min-height:0;overflow:hidden;
+    background:var(--nav-bg);border-right:1px solid var(--line-strong);
+    padding:16px 12px 14px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:2px 6px 18px}
+  .brand-mark{
+    width:31px;height:31px;flex:none;border-radius:7px;background:var(--green);color:#fff;
+    display:grid;place-items:center;
+  }
+  .brand-mark .ic{width:17px;height:17px;stroke-width:1.8}
+  .brand-name{font-size:14.5px;font-weight:600;letter-spacing:.01em;line-height:1.3}
+  .brand-sub{margin-top:2px;font-size:12px;color:var(--muted);line-height:1.3}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav-sect{font-size:12px;color:var(--muted);padding:14px 8px 6px;line-height:1.2}
+  .nav-item{
+    display:flex;align-items:center;gap:9px;height:34px;padding:0 9px;border-radius:6px;
+    font-size:13px;color:var(--muted);border:1px solid transparent;
+  }
+  .nav-item .ic{width:16px;height:16px;color:#8A938D}
+  .nav-item.is-static{cursor:default}
+  .nav-item.is-active{
+    background:var(--paper);border-color:var(--line);color:var(--ink);font-weight:600;
+    box-shadow:0 1px 2px rgba(31,35,40,.06);
+  }
+  .nav-item.is-active .ic{color:var(--green)}
+  .nav-demo{margin:10px 8px 0;font-size:12px;line-height:1.5;color:var(--muted)}
+  .nav-badge{
+    margin-left:auto;font-size:12px;line-height:1;padding:4px 6px;border-radius:4px;
+    background:var(--green-tint);color:var(--green);font-weight:600;
+    border:1px solid var(--green-line);
+  }
+  .side-foot{margin-top:auto;border-top:1px solid var(--line);padding:14px 6px 2px}
+  .side-approver{display:flex;align-items:center;gap:9px}
+  .side-approver .avatar{width:30px;height:30px;font-size:13px}
+  .sa-name{font-size:13.5px;font-weight:600;line-height:1.3}
+  .sa-role{font-size:12px;color:var(--muted);line-height:1.3;margin-top:1px}
+  .side-note{margin-top:10px;font-size:12px;line-height:1.55;color:var(--muted)}
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    flex:none;height:58px;display:flex;align-items:center;gap:12px;
+    padding:0 26px 0 24px;background:var(--paper);border-bottom:1px solid var(--line);
+  }
+  .topbar h1{font-size:19px;font-weight:600;letter-spacing:.01em;line-height:1.2}
+  .top-sub{font-size:12.5px;color:var(--muted);padding-left:12px;border-left:1px solid var(--line)}
+  .top-count{font-size:12.5px;color:var(--muted)}
+  .top-count b{color:var(--green);font-weight:600;font-size:13px}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:9px}
+  .top-k{font-size:12px;color:var(--muted)}
+  .top-name{font-size:13.5px;font-weight:500}
+
+  /* ---------- order tabs ---------- */
+  .tabsbar{flex:none;height:56px;display:flex;align-items:center;gap:14px;padding:0 24px}
+  .order-tabs{display:flex;gap:8px}
+  .order-tab{
+    height:44px;display:inline-flex;align-items:center;gap:10px;padding:0 16px;
+    border-radius:7px;border:1px solid transparent;background:transparent;
+    color:var(--muted);transition:background-color .14s,border-color .14s;
+  }
+  .order-tab:hover{background:#EBEDEA}
+  .order-tab[aria-selected="true"]{
+    background:var(--paper);border-color:var(--line-strong);
+    box-shadow:inset 0 2px 0 var(--green),0 1px 2px rgba(31,35,40,.06);
+  }
+  .order-tab[aria-selected="true"]:hover{background:var(--paper)}
+  .tab-no{font-size:13.5px;font-weight:600;color:var(--ink-2);letter-spacing:.01em}
+  .order-tab[aria-selected="true"] .tab-no{color:var(--ink)}
+  .tab-status{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
+  .dot{width:7px;height:7px;border-radius:50%;flex:none;background:#98A19B}
+  .dot.pending{background:transparent;border:1.5px solid #8E9791}
+  .dot.ok{background:var(--green)}
+  .dot.finance{background:var(--amber)}
+  .dot.bad{background:var(--red)}
+  .tabs-hint{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  kbd{
+    display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;
+    font:inherit;font-size:12px;line-height:1;color:var(--ink-2);
+    background:var(--paper);border:1px solid var(--line-strong);border-radius:4px;
+  }
+
+  /* ---------- content ---------- */
+  .content{
+    flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+    padding:0 24px 18px;scrollbar-gutter:stable;
+    scrollbar-width:thin;scrollbar-color:#AEB6AE transparent;
+    scroll-padding-block:14px;
+  }
+  .content:focus{outline:none}
+  .content:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+  .content::-webkit-scrollbar{width:10px}
+  .content::-webkit-scrollbar-thumb{background:#C3CAC3;border:2px solid var(--bench);border-radius:6px}
+  .content::-webkit-scrollbar-thumb:hover{background:#A8B1A8}
+  .content::-webkit-scrollbar-track{background:transparent}
+  .rail-body::-webkit-scrollbar{width:8px}
+  .rail-body::-webkit-scrollbar-thumb{background:#CFD5CF;border-radius:4px}
+  .workspace{
+    display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;
+    align-items:start;max-width:1560px;margin:0 auto;width:100%;
+  }
+  .card{background:var(--paper);border:1px solid var(--line-strong);border-radius:9px;min-width:0}
+
+  /* ---------- document ---------- */
+  .doc{overflow:hidden}
+  .doc-head{padding:16px 22px 9px;border-bottom:1px solid var(--line)}
+  .doc-eyebrow{font-size:12px;color:var(--muted);line-height:1.4}
+  .doc-title-row{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+  .doc-no{font-size:32px;line-height:1.12;font-weight:600;letter-spacing:-.012em}
+  .doc-title-row .tag{margin-top:4px}
+  .layers{
+    margin-left:auto;display:inline-flex;gap:2px;padding:2px;
+    background:#F4F5F3;border:1px solid var(--line);border-radius:7px;
+  }
+  .layer-tab{
+    border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:500;
+    min-height:44px;display:inline-flex;align-items:center;padding:10px 11px;border-radius:5px;line-height:1.4;
+  }
+  .layer-count{
+    display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;
+    margin-left:6px;padding:0 5px;border-radius:9px;
+    background:var(--green-tint);border:1px solid var(--green-line);
+    color:var(--green);font-size:11px;font-weight:600;line-height:1;
+  }
+  .layer-tab:hover{color:var(--ink-2)}
+  .layer-tab[aria-selected="true"]{
+    background:var(--paper);color:var(--ink);font-weight:600;
+    box-shadow:0 1px 2px rgba(31,35,40,.12);
+  }
+  .doc-people{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    margin-top:11px;font-size:13px;color:var(--ink-2);
+  }
+  .person{display:inline-flex;align-items:center;gap:6px}
+  .avatar{
+    width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:#E5E9E5;color:#38413C;font-size:12px;font-weight:600;
+  }
+  .avatar.av-approver{background:var(--green-tint);color:var(--green)}
+  .person .avatar{width:22px;height:22px;font-size:12px}
+  .p-label{font-size:12px;color:var(--muted)}
+  .p-name{font-size:13px;font-weight:500}
+  .people-arrow{width:14px;height:14px;color:#98A19B}
+  .nonself{
+    display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;
+    border-radius:4px;background:var(--green-tint);border:1px solid var(--green-line);
+    color:var(--green);font-size:12px;font-weight:500;
+  }
+  .nonself .ic{width:12px;height:12px}
+
+  /* tags */
+  .tag{
+    display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;
+    border-radius:4px;font-size:12px;font-weight:500;border:1px solid transparent;white-space:nowrap;
+  }
+  .tag .ic{width:13px;height:13px;stroke-width:1.8}
+  .tag-pending{background:#F0F2EF;border-color:#DDE1DC;color:var(--ink-2)}
+  .tag-issued{background:var(--green-tint);border-color:var(--green-line);color:var(--green)}
+  .tag-finance{background:var(--amber-tint);border-color:var(--amber-line);color:var(--amber)}
+  .tag-rejected{background:var(--red-tint);border-color:var(--red-line);color:var(--red)}
+
+  /* result strip */
+  .result-strip{
+    display:flex;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);
+  }
+  .result-strip[data-kind="approved"]{background:#EEF5F1}
+  .result-strip[data-kind="finance"]{background:var(--amber-tint)}
+  .result-strip[data-kind="rejected"]{background:#FAF1EF}
+  .seal{
+    width:42px;height:42px;flex:none;border:1.6px solid currentColor;border-radius:5px;
+    display:grid;place-items:center;transform:rotate(-3deg);
+  }
+  .seal .ic{width:21px;height:21px;stroke-width:1.9}
+  .result-strip[data-kind="approved"] .seal{color:var(--green)}
+  .result-strip[data-kind="finance"] .seal{color:var(--amber)}
+  .result-strip[data-kind="rejected"] .seal{color:var(--red)}
+  .rs-label{font-size:12px;color:var(--muted);line-height:1.3}
+  .rs-title{font-size:17px;font-weight:600;line-height:1.3;margin-top:1px}
+  .result-strip[data-kind="approved"] .rs-title{color:var(--green)}
+  .result-strip[data-kind="finance"] .rs-title{color:var(--amber)}
+  .result-strip[data-kind="rejected"] .rs-title{color:var(--red)}
+  .rs-meta{display:flex;gap:10px;align-items:baseline;margin-top:3px;font-size:12.5px;color:var(--muted)}
+  .rs-desc{margin-top:6px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .rs-record-hint{margin-top:7px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+  .rs-reason{
+    margin-top:7px;padding:7px 10px;background:var(--paper);
+    border:1px solid var(--red-line);border-radius:6px;font-size:14px;line-height:1.5;color:var(--ink);
+  }
+  .rs-reason-k{font-size:12px;color:var(--red);font-weight:600;margin-right:6px}
+
+  /* facts */
+  .facts{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;
+    padding:13px 22px 15px;border-bottom:1px solid var(--line);
+  }
+  .fact dt{font-size:12px;color:var(--muted);line-height:1.4;margin-bottom:2px}
+  .fact dd{font-size:14px;font-weight:500;line-height:1.45;color:var(--ink)}
+
+  /* sections */
+  .doc-section{padding:14px 22px 0}
+  .doc-section:last-child{padding-bottom:20px}
+  .sec-head{display:flex;align-items:baseline;gap:9px;margin-bottom:8px}
+  .sec-title{font-size:14.5px;font-weight:600;line-height:1.4}
+  .sec-meta{font-size:12px;color:var(--muted)}
+
+  /* line items */
+  .lines{table-layout:fixed;font-size:14px}
+  .lines col:nth-child(1){width:40px}
+  .lines col:nth-child(2){width:23%}
+  .lines col:nth-child(3){width:12.5%}
+  .lines col:nth-child(4){width:14.5%}
+  .lines col:nth-child(5){width:23%}
+  .lines col:nth-child(6){width:auto}
+  .lines thead th{
+    font-size:12px;font-weight:500;color:var(--muted);text-align:left;
+    padding:6px 10px;border-bottom:1px solid var(--line-strong);background:#FAFBFA;
+    white-space:nowrap;
+  }
+  .lines .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lines tbody th,.lines tbody td{padding:7px 10px;vertical-align:top}
+  .line-group th{background:#F5F7F4;padding:6px 10px;text-align:left}
+  .lg{display:flex;align-items:center;gap:12px;min-width:0}
+  .lg-name{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .lg-name .ic{width:15px;height:15px;color:var(--muted)}
+  .lg-count{font-size:12px;color:var(--muted);padding-left:10px;border-left:1px solid var(--line);white-space:nowrap}
+  .lg-checks{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--green);white-space:nowrap}
+  .lg-check{display:inline-flex;align-items:center;gap:4px}
+  .lg-check .ic{width:12px;height:12px;stroke-width:2}
+  .lg-sub{margin-left:auto;display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}
+  .lg-sub-k{font-size:12px;color:var(--muted)}
+  .lg-sub-v{font-size:13.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .line-row th.col-no{font-size:13px;font-weight:500;color:var(--muted);text-align:left}
+  .line-row td{border-bottom:1px solid var(--line)}
+  .line-row .product{display:block;font-size:14px;font-weight:500;line-height:1.4}
+  .line-row .spec{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:1px}
+  .line-row .wh{display:block;font-size:13px;line-height:1.4;white-space:nowrap}
+  .line-row .due{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:1px;white-space:nowrap}
+  .line-row .col-amount{font-size:14px;font-weight:500}
+  .lines tbody:last-of-type .line-row th,.lines tbody:last-of-type .line-row td{border-bottom:0}
+  .lines tfoot th,.lines tfoot td{
+    padding:10px;border-top:1px solid var(--line-strong);background:#F7F8F6;
+    text-align:left;vertical-align:baseline;
+  }
+  .tf-label{font-size:13px;font-weight:600;color:var(--ink)}
+  .tf-meta{font-weight:400;font-size:12px;color:var(--muted);margin-left:10px}
+  .tf-amount{font-size:18px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+  .lines-note{margin-top:8px;font-size:14px;line-height:1.55;color:var(--muted)}
+  .record-section{padding-top:26px}
+
+  /* approval record */
+  .records{display:flex;flex-direction:column}
+  .rec{display:flex;gap:11px;position:relative;padding-bottom:14px}
+  .rec:last-child{padding-bottom:0}
+  .rec::before{
+    content:"";position:absolute;left:9px;top:24px;bottom:2px;width:1px;background:var(--line);
+  }
+  .rec:last-child::before{display:none}
+  .rec-mark{
+    width:19px;height:19px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:var(--paper);border:1px solid var(--line-strong);color:var(--muted);margin-top:1px;
+  }
+  .rec-mark .ic{width:11px;height:11px;stroke-width:2}
+  .rec-mark.ok{background:var(--green-tint);border-color:var(--green-line);color:var(--green)}
+  .rec-mark.bad{background:var(--red-tint);border-color:var(--red-line);color:var(--red)}
+  .rec-body{min-width:0}
+  .rec-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-size:13px}
+  .rec-action{font-weight:600;color:var(--ink)}
+  .rec-action.ok{color:var(--green)}
+  .rec-action.bad{color:var(--red)}
+  .rec-actor{color:var(--ink-2)}
+  .rec-head time{color:var(--muted);font-size:12.5px}
+  .rec-note{margin-top:3px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .rec-note.rec-reason{color:var(--ink)}
+
+  /* flow */
+  .flow{display:flex;flex-direction:column}
+  .flow-item{position:relative;padding:0 0 18px 33px}
+  .flow-item:last-child{padding-bottom:0}
+  .flow-item::before{
+    content:"";position:absolute;left:10px;top:23px;bottom:1px;width:1px;background:var(--line);
+  }
+  .flow-item:last-child::before{display:none}
+  .flow-mark{
+    position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;
+    display:grid;place-items:center;background:var(--paper);
+    border:1px solid var(--line-strong);color:var(--muted);
+  }
+  .flow-mark .ic{width:12px;height:12px;stroke-width:2}
+  .flow-item[data-state="done"] .flow-mark{background:var(--green-tint);border-color:var(--green-line);color:var(--green)}
+  .flow-item[data-state="current"] .flow-mark{background:var(--green);border-color:var(--green);color:#fff}
+  .flow-item[data-state="current"] .flow-mark .ic{stroke-width:2.1}
+  .flow-item[data-tone="finance"][data-state="current"] .flow-mark{background:var(--amber);border-color:var(--amber)}
+  .flow-item[data-tone="finance"][data-state="current"] .flow-flag{background:var(--amber-tint);color:var(--amber);border-color:var(--amber-line)}
+  .flow-item[data-state="rejected"] .flow-mark{background:var(--red-tint);border-color:var(--red-line);color:var(--red)}
+  .flow-item[data-state="skip"] .flow-mark{border-style:dashed;color:#8E9791}
+  .flow-title{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-size:14px;font-weight:600;line-height:1.5}
+  .flow-item[data-state="wait"] .flow-title,.flow-item[data-state="skip"] .flow-title{color:var(--ink-2);font-weight:500}
+  .flow-flag{
+    font-size:12px;font-weight:500;padding:1px 6px;border-radius:3px;
+    background:var(--green-tint);color:var(--green);border:1px solid var(--green-line);
+  }
+  .flow-item[data-state="skip"] .flow-flag{background:#F1F3F0;color:var(--muted);border-color:var(--line)}
+  .flow-item[data-state="rejected"] .flow-flag{background:var(--red-tint);color:var(--red);border-color:var(--red-line)}
+  .flow-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:2px;font-size:12.5px;color:var(--muted)}
+  .flow-note{margin-top:3px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+
+  /* ---------- approval rail ---------- */
+  .rail{
+    position:sticky;top:0;display:flex;flex-direction:column;
+    height:auto;max-height:var(--rail-h);min-height:0;overflow:hidden;scrollbar-width:thin;
+  }
+  .rail-head{
+    flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 18px 11px;border-bottom:1px solid var(--line);
+  }
+  .rail-kicker{font-size:13px;font-weight:600;letter-spacing:.02em}
+  .rail-node{font-size:12px;color:var(--muted)}
+  .rail-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 18px 0;display:flex;flex-direction:column;gap:14px}
+  .rail-amount{padding:0 0 2px}
+  .rail-label{font-size:12px;color:var(--muted);line-height:1.4}
+  .rail-value{font-size:34px;line-height:1.1;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+  .rail-block{padding-top:12px;border-top:1px solid var(--line)}
+  .rail-label-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .th-ref{font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+  .th-verdict{
+    display:flex;gap:8px;margin-top:8px;padding:8px 10px;border-radius:6px;
+    background:#F4F5F3;border:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink-2);
+  }
+  .th-verdict .ic{width:15px;height:15px;margin-top:1px;color:var(--muted)}
+  .rule-text{margin-top:5px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .route-title{display:flex;gap:7px;margin-top:6px;font-size:14.5px;font-weight:600;line-height:1.45;color:var(--green)}
+  .route-title.finance{color:var(--amber)}
+  .route-title .ic{width:15px;height:15px;margin-top:2px;flex:none}
+  .route-note{margin-top:5px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .rail-result{padding-top:12px;border-top:1px solid var(--line)}
+  .rail-result:focus{outline:none}
+  .rail-result:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:5px}
+  .rr-title{font-size:17px;font-weight:600;line-height:1.35;margin-top:2px}
+  .rr-title.ok{color:var(--green)}
+  .rr-title.finance{color:var(--amber)}
+  .rr-title.bad{color:var(--red)}
+  .rr-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:3px;font-size:12.5px;color:var(--muted)}
+  .rr-reason{
+    margin-top:9px;font-size:13.5px;line-height:1.55;color:var(--ink-2);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .rail-actions{
+    flex:none;padding:12px 18px 14px;border-top:1px solid var(--line-strong);background:var(--paper);
+  }
+  .btn-pair{display:flex;gap:10px}
+  .btn-pair .btn{flex:1}
+  .action-hint{margin-top:9px;font-size:14px;color:var(--muted)}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    height:44px;padding:0 18px;border-radius:6px;border:1px solid transparent;
+    font-size:14px;font-weight:500;line-height:1;transition:background-color .14s,border-color .14s,color .14s;
+  }
+  .btn .ic{width:15px;height:15px;stroke-width:2}
+  .btn-primary,.btn.primary{background:var(--green);color:#fff}
+  .btn.primary:hover{background:var(--green-dark)}
+  .btn.danger-outline{background:var(--paper);border-color:var(--red);color:var(--red)}
+  .btn.danger-outline:hover{background:var(--red-tint)}
+  .btn.danger-solid{background:var(--red);color:#fff}
+  .btn.danger-solid:hover{background:var(--red-dark)}
+  .btn.ghost{background:var(--paper);border-color:var(--line-strong);color:var(--ink-2)}
+  .btn.ghost:hover{background:#F2F4F1}
+  .btn:disabled{
+    background:#E8EBE7;border-color:#DDE1DC;color:#5F6763;
+  }
+  .btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .btn.primary:focus-visible,.btn.danger-solid:focus-visible{outline-color:var(--green)}
+  .rail-actions .btn{height:44px}
+
+  .locked-note{
+    display:flex;gap:6px;margin-top:9px;padding:8px 9px;border-radius:6px;
+    background:#F1F3F0;border:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--ink-2);
+  }
+  .locked-note .ic{width:14px;height:14px;margin-top:1px;flex:none;color:var(--muted)}
+
+  /* ---------- statusbar ---------- */
+  .statusbar{
+    flex:none;height:30px;display:flex;align-items:center;gap:16px;
+    padding:0 24px;background:#FAFBFA;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);
+  }
+  .status-demo{display:inline-flex;align-items:center;gap:6px}
+  .status-demo .ic{width:13px;height:13px}
+  .status-right{margin-left:auto;display:inline-flex;gap:8px;align-items:center}
+
+  /* ---------- dialogs ---------- */
+  .dialog-layer{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px}
+  .dialog-backdrop{position:absolute;inset:0;background:rgba(24,30,27,.46)}
+  .dialog{
+    position:relative;width:540px;max-width:100%;max-height:calc(100vh - 48px);overflow:auto;
+    background:var(--paper);border-radius:11px;box-shadow:0 24px 64px -16px rgba(18,26,22,.45);
+  }
+  .dialog.wide{width:566px}
+  .dialog-head{padding:22px 24px 0}
+  .dialog-title{font-size:19px;font-weight:600;line-height:1.35}
+  .dialog-title .no{font-variant-numeric:tabular-nums}
+  .dialog-sub{margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .dialog-body{padding:18px 24px 2px}
+  .dialog-foot{display:flex;justify-content:flex-end;gap:10px;padding:20px 24px 22px}
+  .dialog-foot .btn{min-width:96px;height:44px}
+  .dlg-amount{
+    display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    padding:12px 14px;background:#F6F7F5;border:1px solid var(--line);border-radius:7px;
+  }
+  .dlg-amount .k{font-size:12px;color:var(--muted)}
+  .dlg-amount .v{font-size:26px;font-weight:600;letter-spacing:-.015em}
+  .dlg-block{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:7px}
+  .dlg-block .k{font-size:12px;color:var(--muted)}
+  .dlg-block .t{display:flex;gap:7px;margin-top:4px;font-size:15px;font-weight:600;line-height:1.45;color:var(--green)}
+  .dlg-block .t .ic{width:15px;height:15px;margin-top:2px;flex:none}
+  .dlg-block .t.finance{color:var(--amber)}
+  .dlg-block .n{margin-top:5px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .dlg-note{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+  .dlg-summary{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--muted);padding-bottom:13px;border-bottom:1px solid var(--line)}
+  .dlg-summary .amt{font-size:14.5px;font-weight:600;color:var(--ink)}
+  .field{margin-top:14px}
+  .field-label{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-bottom:7px}
+  .field textarea{
+    display:block;width:100%;min-height:104px;resize:vertical;padding:10px 12px;
+    border:1px solid var(--line-strong);border-radius:7px;background:var(--paper);
+    font:inherit;font-size:14px;line-height:1.6;color:var(--ink);
+  }
+  .field textarea::placeholder{color:#6B736E;opacity:1}
+  .field textarea:focus-visible{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+  .field textarea[aria-invalid="true"]{border-color:var(--red);background:#FDF8F7}
+  .field-error{
+    display:flex;align-items:center;gap:6px;margin-top:7px;
+    font-size:13px;font-weight:500;color:var(--red);line-height:1.4;
+  }
+  .field-error .ic{width:14px;height:14px;flex:none;stroke-width:2}
+  .field-hint{margin-top:7px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+  @media (min-height: 1000px){
+    .doc-head{padding:22px 26px 18px}
+    .facts{padding:18px 26px 20px;gap:18px 28px}
+    .doc-section{padding:20px 26px 0}
+    .sec-head{margin-bottom:12px}
+    .lines thead th{padding:9px 12px}
+    .line-group th{padding:9px 12px}
+    .lines tbody th,.lines tbody td{padding:11px 12px}
+    .lines tfoot th,.lines tfoot td{padding:14px 12px}
+    .lines-note{margin-top:12px}
+    .record-section{padding-top:34px}
+    .rec{padding-bottom:20px}
+    .rail-head{padding:16px 20px 13px}
+    .rail-body{padding:18px 20px 0;gap:18px}
+    .rail-block{padding-top:16px}
+    .rail-value{font-size:38px}
+    .rail-actions{padding:16px 20px 18px}
+    .rail-actions .btn{height:44px}
+  }
+  @media (max-width: 1180px){
+    .workspace{grid-template-columns:minmax(0,1fr)}
+    .rail{position:static;height:auto;max-height:none}
+    .rail-body{overflow:visible}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.4 3.5h6.1l4.9 4.9V19a1.5 1.5 0 0 1-1.5 1.5H7.4A1.5 1.5 0 0 1 5.9 19V5a1.5 1.5 0 0 1 1.5-1.5Z"/>
+    <path d="M13.3 3.7v4.9h4.9"/><path d="M9.1 12.6h5.9M9.1 16.1h4.2"/>
+  </symbol>
+  <symbol id="i-supplier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="9.2" cy="8.7" r="2.7"/>
+    <path d="M4.4 19.3c.4-3.1 2.3-4.9 4.8-4.9s4.4 1.8 4.8 4.9"/>
+    <path d="M15.3 7.1a2.5 2.5 0 0 1 0 4.9M16.4 14.7c1.9.4 3 2 3.3 4.4"/>
+  </symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.6 20 8v8l-8 4.4L4 16V8Z"/><path d="M4.3 8.2 12 12.5l7.7-4.3M12 12.5v7.8"/>
+  </symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.2 4.3h11.6v15.3H6.2Z"/><path d="M9 8.4h6M9 12h6M9 15.6h3.4"/>
+  </symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.2 13.4 6 5.4h12l1.8 8v5.2H4.2Z"/><path d="M4.4 13.4h4.2l1 2h4.8l1-2h4.2"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12.4 9.6 17 19 6.9"/>
+  </symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.2"/><path d="M8.4 12.2 10.9 14.7l4.8-5"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.2"/><path d="M12 7.5v4.9l3.1 1.9"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.2 6.2 17.8 17.8M17.8 6.2 6.2 17.8"/>
+  </symbol>
+  <symbol id="i-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.2"/><path d="M9.2 9.2 14.8 14.8M14.8 9.2 9.2 14.8"/>
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.6 12h14.1M13.3 6.6 18.7 12l-5.4 5.4"/>
+  </symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4.6 20.6 19.1H3.4Z"/><path d="M12 9.7v4.2"/><path d="M12 16.9h.01"/>
+  </symbol>
+  <symbol id="i-equal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <path d="M6.4 9.4h11.2M6.4 14.6h11.2"/>
+  </symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+    <path d="M6.6 12h10.8"/>
+  </symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19.6 12a7.6 7.6 0 1 1-2.2-5.4"/><path d="M19.8 4.9v4.4h-4.4"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.3 10.5h9.4v8.1H7.3Z"/><path d="M9.4 10.5V8.3a2.6 2.6 0 0 1 5.2 0v2.2"/>
+  </symbol>
+</svg>
+
+<div class="app">
+  <a class="skip-link" href="#content">跳到主要内容</a>
+  <aside class="sidebar" aria-label="主导航">
+    <div class="brand">
+      <span class="brand-mark"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"></use></svg></span>
+      <div>
+        <p class="brand-name">采购工作台</p>
+        <p class="brand-sub">供应链中心 / 试运行</p>
+      </div>
+    </div>
+    <nav class="nav" aria-label="章节">
+      <p class="nav-sect">采购管理</p>
+      <span class="nav-item is-active" aria-current="page">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"></use></svg>
+        <span>采购单审核</span>
+        <span class="nav-badge" id="navPending">2</span>
+      </span>
+      <span class="nav-item is-static">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-supplier"></use></svg>
+        <span>供应商档案</span>
+      </span>
+      <span class="nav-item is-static">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-box"></use></svg>
+        <span>库存与补货</span>
+      </span>
+      <span class="nav-item is-static">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-receipt"></use></svg>
+        <span>对账与付款</span>
+      </span>
+      <p class="nav-sect">审批</p>
+      <span class="nav-item is-static">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-inbox"></use></svg>
+        <span>待我审批</span>
+      </span>
+      <span class="nav-item is-static">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check-circle"></use></svg>
+        <span>我已审批</span>
+      </span>
+      <p class="nav-demo">演示页仅开放「采购单审核」，其他章节为静态示意。</p>
+    </nav>
+    <div class="side-foot">
+      <div class="side-approver">
+        <span class="avatar av-approver" aria-hidden="true">陈</span>
+        <div>
+          <p class="sa-name">陈立</p>
+          <p class="sa-role">采购主管 / 当前审批人</p>
+        </div>
+      </div>
+      <p class="side-note">申请人王敏不可自审；本页不办理财务复核。</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1>采购单审核</h1>
+      <span class="top-sub">手动补库存</span>
+      <span class="top-count" id="topCount">待审 2 单</span>
+      <div class="top-right">
+        <span class="top-k">当前审批人</span>
+        <span class="avatar av-approver" aria-hidden="true">陈</span>
+        <span class="top-name">陈立（采购主管）</span>
+      </div>
+    </header>
+
+    <div class="tabsbar">
+      <div class="order-tabs" role="tablist" aria-label="采购单切换" id="orderTabs"></div>
+      <span class="tabs-hint"><kbd>←</kbd><kbd>→</kbd> 切换单据</span>
+    </div>
+
+    <main class="content" id="content" tabindex="-1" aria-label="采购单审核内容">
+      <div class="workspace">
+        <section class="card doc" id="orderPanel" role="tabpanel" aria-label="采购单详情"></section>
+        <aside class="card rail" id="rail" aria-label="审批操作区"></aside>
+      </div>
+    </main>
+
+    <footer class="statusbar">
+      <span class="status-demo">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-refresh"></use></svg>
+        演示数据 · 刷新页面恢复初始状态
+      </span>
+      <span class="status-right">试运行环境 / 无后端 / 审批结果仅存于当前页面</span>
+    </footer>
+  </div>
+</div>
+
+<div class="dialog-layer" id="dialogLayer" hidden>
+  <div class="dialog-backdrop" id="dialogBackdrop"></div>
+
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="approveTitle" aria-describedby="approveSub" id="approveDialog" hidden>
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="approveTitle">确认批准采购单 <span class="no" id="approveOrderNo">CG-001</span></h2>
+      <p class="dialog-sub" id="approveSub">采购单 / 手动补库存（无销售单） / 申请人 王敏（采购员）</p>
+    </div>
+    <div class="dialog-body">
+      <div class="dlg-amount">
+        <span class="k">整单含税总额</span>
+        <span class="v" id="approveAmount">¥50,000.00</span>
+      </div>
+      <div class="dlg-block">
+        <p class="k">批准后去向</p>
+        <p class="t" id="approveRouteTitle"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg><span>已下达 · 按供应商拆发 2 份备货任务</span></p>
+        <p class="n" id="approveRouteNote">甲粮油供应商 ¥24,000.00、乙粮油供应商 ¥26,000.00；到货仓 徐州总仓；供应商自批准后可见任务。</p>
+      </div>
+      <p class="dlg-note" id="approveNote">确认后本单状态变为「已下达」，并将 陈立（采购主管） 与操作时间写入审批记录。</p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn ghost" data-close>取消</button>
+      <button type="button" class="btn primary" id="approveConfirmBtn">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>确认批准
+      </button>
+    </div>
+  </div>
+
+  <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="rejectTitle" aria-describedby="rejectSub" id="rejectDialog" hidden>
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="rejectTitle">驳回采购单 <span class="no" id="rejectOrderNo">CG-001</span></h2>
+      <p class="dialog-sub" id="rejectSub">原因必填，驳回后本单退回申请人补充说明。</p>
+    </div>
+    <div class="dialog-body">
+      <p class="dlg-summary">
+        <span>整单价税合计</span>
+        <span class="amt" id="rejectAmount">¥50,000.00</span>
+        <span>·</span>
+        <span>审批人 陈立（采购主管）</span>
+      </p>
+      <div class="field">
+        <label class="field-label" for="rejectReason">驳回原因（必填）</label>
+        <textarea id="rejectReason" rows="4" maxlength="200" placeholder="说明驳回原因，将记入审批记录并退回申请人。"
+          aria-describedby="rejectHint rejectError" aria-invalid="false"></textarea>
+        <p class="field-error" id="rejectError" role="alert" hidden>
+          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-alert"></use></svg>
+          <span>请填写驳回原因后再提交。</span>
+        </p>
+        <p class="field-hint" id="rejectHint">驳回后本单退回申请人，未生效额度释放；原因全文保留在审批记录中。</p>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn ghost" data-close>取消</button>
+      <button type="button" class="btn danger-solid" id="rejectConfirmBtn">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>确认驳回
+      </button>
+    </div>
+  </div>
+</div>
+
+<p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  'use strict';
+
+  var ORDERS = {
+    'CG-001': {
+      id: 'CG-001',
+      total: '¥50,000.00',
+      relation: {
+        gap: '¥0.00',
+        icon: 'equal',
+        verdict: '本单 ¥50,000.00，等于阈值，仅需主管审核。'
+      },
+      route: {
+        title: '已下达 · 按供应商拆发 2 份备货任务',
+        note: '甲粮油供应商 ¥24,000.00、乙粮油供应商 ¥26,000.00；到货仓 徐州总仓；供应商自批准后可见任务。'
+      },
+      approve: {
+        title: '已批准 · 已下达',
+        status: '已下达',
+        desc: '已按供应商拆发 2 份备货任务，供应商自批准后可见任务。',
+        issued: true
+      },
+      financeNote: '本单 ¥50,000.00，等于阈值，不触发财务复核。',
+      suppliers: [
+        {
+          name: '甲粮油供应商',
+          count: '1 行',
+          subtotal: '¥24,000.00',
+          checks: ['资格有效', '报价有效', '交期满足'],
+          line: { no: 1, product: '大米', spec: '25 公斤/袋', qty: '200 袋', unit: '¥120.00', amount: '¥24,000.00', warehouse: '徐州总仓', due: '2026-12-06' }
+        },
+        {
+          name: '乙粮油供应商',
+          count: '1 行',
+          subtotal: '¥26,000.00',
+          checks: ['资格有效', '报价有效', '交期满足'],
+          line: { no: 2, product: '食用油', spec: '5 升×4 桶/箱', qty: '100 箱', unit: '¥260.00', amount: '¥26,000.00', warehouse: '徐州总仓', due: '2026-12-07' }
+        }
+      ]
+    },
+    'CG-002': {
+      id: 'CG-002',
+      total: '¥50,001.00',
+      relation: {
+        gap: '¥1.00',
+        icon: 'alert',
+        verdict: '本单 ¥50,001.00，超出阈值 ¥1.00，须另一名财务复核。'
+      },
+      route: {
+        title: '待财务复核 · 转交财务专员 李静',
+        note: '主管批准不等于下达；财务复核通过后才下达，并同样按供应商拆发。本页不办理财务复核。'
+      },
+      approve: {
+        title: '已批准 · 待财务复核',
+        status: '待财务复核',
+        desc: '已转交财务专员 李静；主管审批已完成，复核通过后才下达，本页不办理财务复核。',
+        issued: false
+      },
+      financeNote: '本单 ¥50,001.00，超出阈值 ¥1.00，转财务专员 李静 复核。',
+      suppliers: [
+        {
+          name: '甲粮油供应商',
+          count: '1 行',
+          subtotal: '¥24,000.00',
+          checks: ['资格有效', '报价有效', '交期满足'],
+          line: { no: 1, product: '大米', spec: '25 公斤/袋', qty: '200 袋', unit: '¥120.00', amount: '¥24,000.00', warehouse: '徐州总仓', due: '2026-12-06' }
+        },
+        {
+          name: '乙粮油供应商',
+          count: '1 行',
+          subtotal: '¥26,001.00',
+          checks: ['资格有效', '报价有效', '交期满足'],
+          line: { no: 2, product: '食用油', spec: '5 升×4 桶/箱', qty: '100 箱', unit: '¥260.01', amount: '¥26,001.00', warehouse: '徐州总仓', due: '2026-12-07' }
+        }
+      ]
+    }
+  };
+
+  var RULE_TEXT = '整单含税总额 ≤ ¥50,000.00，主管审核后即下达；> ¥50,000.00，须另一名财务人员复核后下达。';
+  var SUBMIT_TIME = '2026-12-03 14:26';
+  var ACTOR = '陈立（采购主管）';
+
+  var state = {
+    active: 'CG-001',
+    layer: 'detail',
+    results: { 'CG-001': null, 'CG-002': null }
+  };
+
+  var UI = {
+    orderTabs: document.getElementById('orderTabs'),
+    doc: document.getElementById('orderPanel'),
+    rail: document.getElementById('rail'),
+    content: document.getElementById('content'),
+    topCount: document.getElementById('topCount'),
+    navPending: document.getElementById('navPending'),
+    live: document.getElementById('live'),
+    dialogLayer: document.getElementById('dialogLayer'),
+    dialogBackdrop: document.getElementById('dialogBackdrop'),
+    approveDialog: document.getElementById('approveDialog'),
+    rejectDialog: document.getElementById('rejectDialog'),
+    approveOrderNo: document.getElementById('approveOrderNo'),
+    approveAmount: document.getElementById('approveAmount'),
+    approveRouteTitle: document.getElementById('approveRouteTitle'),
+    approveRouteNote: document.getElementById('approveRouteNote'),
+    approveNote: document.getElementById('approveNote'),
+    rejectOrderNo: document.getElementById('rejectOrderNo'),
+    rejectAmount: document.getElementById('rejectAmount'),
+    rejectReason: document.getElementById('rejectReason'),
+    rejectError: document.getElementById('rejectError'),
+    approveConfirmBtn: document.getElementById('approveConfirmBtn'),
+    rejectConfirmBtn: document.getElementById('rejectConfirmBtn')
+  };
+
+  var activeDialog = null;
+  var lastFocus = null;
+
+  /* ---------- helpers ---------- */
+
+  function icon(name, cls) {
+    return '<svg class="ic' + (cls ? ' ' + cls : '') + '" aria-hidden="true" focusable="false"><use href="#i-' + name + '"></use></svg>';
+  }
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function nowText() {
+    var d = new Date();
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function resultOf(id) { return state.results[id]; }
+
+  function statusText(id) {
+    var res = resultOf(id);
+    return res ? res.status : '待采购主管审核';
+  }
+
+  function pendingCount() {
+    var n = 0;
+    ['CG-001', 'CG-002'].forEach(function (id) { if (!resultOf(id)) n += 1; });
+    return n;
+  }
+
+  function announce(message) {
+    UI.live.textContent = '';
+    window.setTimeout(function () { UI.live.textContent = message; }, 40);
+  }
+
+  /* ---------- render: tabs ---------- */
+
+  function renderTabs() {
+    var html = '';
+    ['CG-001', 'CG-002'].forEach(function (id) {
+      var res = resultOf(id);
+      var selected = state.active === id;
+      var dotClass = res
+        ? (res.kind === 'rejected' ? 'bad' : (res.status === '待财务复核' ? 'finance' : 'ok'))
+        : 'pending';
+      html += '<button type="button" role="tab" id="order-tab-' + id + '" class="order-tab"'
+        + ' aria-selected="' + (selected ? 'true' : 'false') + '"'
+        + ' aria-controls="orderPanel"'
+        + ' tabindex="' + (selected ? '0' : '-1') + '"'
+        + ' aria-label="' + id + '，' + statusText(id) + '，整单含税 ' + ORDERS[id].total + '"'
+        + ' data-order="' + id + '">'
+        + '<span class="tab-no">' + id + '</span>'
+        + '<span class="tab-status"><span class="dot ' + dotClass + '"></span>' + statusText(id) + '</span>'
+        + '</button>';
+    });
+    UI.orderTabs.innerHTML = html;
+  }
+
+  /* ---------- render: document ---------- */
+
+  function tagHtml(id) {
+    var res = resultOf(id);
+    if (!res) {
+      return '<span class="tag tag-pending">' + icon('clock') + '待采购主管审核</span>';
+    }
+    if (res.kind === 'rejected') {
+      return '<span class="tag tag-rejected">' + icon('x-circle') + '已驳回</span>';
+    }
+    if (res.status === '已下达') {
+      return '<span class="tag tag-issued">' + icon('check-circle') + '已下达</span>';
+    }
+    return '<span class="tag tag-finance">' + icon('arrow-right') + '待财务复核</span>';
+  }
+
+  function peopleHtml() {
+    return '<div class="doc-people">'
+      + '<span class="person"><span class="avatar" aria-hidden="true">王</span><span class="p-label">申请人</span><span class="p-name">王敏（采购员）</span></span>'
+      + '<svg class="ic people-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>'
+      + '<span class="person"><span class="avatar av-approver" aria-hidden="true">陈</span><span class="p-label">当前审批人</span><span class="p-name">陈立（采购主管）</span></span>'
+      + '<span class="nonself">' + icon('check') + '申请人与审批人不同</span>'
+      + '</div>';
+  }
+
+  function factsHtml() {
+    return '<dl class="facts">'
+      + '<div class="fact"><dt>来源</dt><dd>手动补库存（无销售单）</dd></div>'
+      + '<div class="fact"><dt>提交时间</dt><dd>' + SUBMIT_TIME + '</dd></div>'
+      + '<div class="fact"><dt>到货仓</dt><dd>徐州总仓</dd></div>'
+      + '<div class="fact"><dt>供应商 / 行数</dt><dd>2 家 / 2 行</dd></div>'
+      + '<div class="fact"><dt>备注</dt><dd>补库存采购</dd></div>'
+      + '<div class="fact"><dt>金额口径</dt><dd>含税价（人民币）</dd></div>'
+      + '</dl>';
+  }
+
+  function linesHtml(order) {
+    var body = '';
+    order.suppliers.forEach(function (supplier) {
+      var checks = supplier.checks.map(function (c) {
+        return '<span class="lg-check">' + icon('check') + c + '</span>';
+      }).join('');
+      body += '<tbody>'
+        + '<tr class="line-group"><th scope="rowgroup" colspan="6">'
+        + '<div class="lg">'
+        + '<span class="lg-name">' + icon('supplier') + supplier.name + '</span>'
+        + '<span class="lg-count">' + supplier.count + '</span>'
+        + '<span class="lg-checks">' + checks + '</span>'
+        + '<span class="lg-sub"><span class="lg-sub-k">小计</span><span class="lg-sub-v">' + supplier.subtotal + '</span></span>'
+        + '</div></th></tr>'
+        + '<tr class="line-row">'
+        + '<th scope="row" class="col-no">' + supplier.line.no + '</th>'
+        + '<td class="col-item"><span class="product">' + supplier.line.product + '</span><span class="spec">' + supplier.line.spec + '</span></td>'
+        + '<td class="num">' + supplier.line.qty + '</td>'
+        + '<td class="num">' + supplier.line.unit + '</td>'
+        + '<td class="col-dest"><span class="wh">' + supplier.line.warehouse + '</span><span class="due">要求到货 ' + supplier.line.due + '</span></td>'
+        + '<td class="num col-amount">' + supplier.line.amount + '</td>'
+        + '</tr>'
+        + '</tbody>';
+    });
+
+    return '<section class="doc-section" aria-labelledby="linesTitle">'
+      + '<div class="sec-head"><h3 class="sec-title" id="linesTitle">采购行（含税）</h3><span class="sec-meta">2 家供应商 / 2 行</span></div>'
+      + '<table class="lines">'
+      + '<caption class="sr-only">采购行明细（含税）：行号、商品与规格、数量、含税单价、到货仓与要求到货、含税金额，按供应商分组并给出小计。</caption>'
+      + '<colgroup><col><col><col><col><col><col></colgroup>'
+      + '<thead><tr>'
+      + '<th scope="col">行</th>'
+      + '<th scope="col">商品 / 规格</th>'
+      + '<th scope="col" class="num">数量</th>'
+      + '<th scope="col" class="num">含税单价</th>'
+      + '<th scope="col">到货仓 / 要求到货</th>'
+      + '<th scope="col" class="num">含税金额</th>'
+      + '</tr></thead>'
+      + body
+      + '<tfoot><tr>'
+      + '<th scope="row" colspan="5" class="tf-label">价税合计（含税）<span class="tf-meta">2 家供应商 / 2 行</span></th>'
+      + '<td class="num tf-amount">' + order.total + '</td>'
+      + '</tr></tfoot>'
+      + '</table>'
+      + '<p class="lines-note">校验口径：供应商资格有效、报价有效、交期满足；任一失效整单退回。金额逐行计至分后合计。</p>'
+      + '</section>';
+  }
+
+  function recordHtml(order, res) {
+    var items = '<li class="rec">'
+      + '<span class="rec-mark">' + icon('doc') + '</span>'
+      + '<div class="rec-body">'
+      + '<p class="rec-head"><span class="rec-action">提交审批</span><span class="rec-actor">王敏（采购员）</span><time>' + SUBMIT_TIME + '</time></p>'
+      + '<p class="rec-note">手动补库存（无销售单），提交采购主管审核。</p>'
+      + '</div></li>';
+
+    if (res) {
+      var cls = res.kind === 'approved' ? 'ok' : 'bad';
+      var markIcon = res.kind === 'approved' ? 'check' : 'x';
+      items += '<li class="rec">'
+        + '<span class="rec-mark ' + cls + '">' + icon(markIcon) + '</span>'
+        + '<div class="rec-body">'
+        + '<p class="rec-head"><span class="rec-action ' + cls + '">' + res.title + '</span><span class="rec-actor">' + res.actor + '</span><time>' + res.at + '</time></p>'
+        + (res.kind === 'rejected'
+          ? '<p class="rec-note rec-reason">驳回原因：' + esc(res.reason) + '</p>'
+          + '<p class="rec-note">本单退回申请人补充说明，未生效额度释放。</p>'
+          : '<p class="rec-note">' + res.desc + '</p>')
+        + '</div></li>';
+    }
+
+    return '<section class="doc-section record-section" aria-labelledby="recTitle">'
+      + '<div class="sec-head"><h3 class="sec-title" id="recTitle">审批记录</h3><span class="sec-meta">' + (res ? '2' : '1') + ' 条 · 只增不删</span></div>'
+      + '<ol class="records">' + items + '</ol>'
+      + '</section>';
+  }
+
+  function resultStripHtml(order, res) {
+    var kind = res.kind === 'rejected'
+      ? 'rejected'
+      : (res.status === '待财务复核' ? 'finance' : 'approved');
+    var body;
+    if (kind === 'rejected') {
+      body = '<p class="rs-reason"><span class="rs-reason-k">驳回原因</span><span>' + esc(res.reason) + '</span></p>'
+        + '<p class="rs-desc">本单退回申请人补充说明，未生效额度释放；本次页面不产生第二次审批。</p>';
+    } else {
+      body = '<p class="rs-desc">' + order.approve.desc + '</p>';
+    }
+    return '<div class="result-strip" data-kind="' + kind + '">'
+      + '<span class="seal">' + icon(kind === 'rejected' ? 'x' : 'check') + '</span>'
+      + '<div class="rs-main">'
+      + '<p class="rs-label">审批结果</p>'
+      + '<p class="rs-title">' + res.title + '</p>'
+      + '<p class="rs-meta"><span>' + res.actor + '</span><time>' + res.at + '</time></p>'
+      + body
+      + '<p class="rs-record-hint">审批记录已更新，可在「审批记录」中查看完整留痕。</p>'
+      + '</div></div>';
+  }
+
+  function flowHtml(order, res) {
+    var steps = [];
+
+    steps.push({
+      state: 'done',
+      icon: 'check',
+      title: '提交审批',
+      flag: '',
+      meta: ['王敏（采购员）', SUBMIT_TIME],
+      note: '来源：手动补库存（无销售单）。'
+    });
+
+    var approveStep = {
+      state: 'current',
+      icon: 'clock',
+      title: '采购主管审核',
+      flag: '当前节点',
+      meta: [ACTOR, '待处理'],
+      note: '整单判断：价税合计与阈值比较，批准或驳回均写入审批记录。'
+    };
+    var financeStep = {
+      state: 'wait',
+      icon: '',
+      title: '财务复核（条件节点）',
+      flag: '',
+      meta: ['财务专员 李静'],
+      note: order.financeNote
+    };
+    var issueStep = {
+      state: 'wait',
+      icon: '',
+      title: '下达：按供应商拆发 2 份备货任务',
+      flag: '',
+      meta: ['按供应商拆发'],
+      note: '供应商自批准（且复核通过）后可见任务；本演示不产生后台数据。'
+    };
+
+    if (res) {
+      if (res.kind === 'approved') {
+        approveStep = {
+          state: 'done',
+          icon: 'check',
+          title: '采购主管审核',
+          flag: '',
+          meta: [ACTOR, res.at],
+          note: '审批结果：' + res.title + '。'
+        };
+        if (order.approve.issued) {
+          financeStep = {
+            state: 'skip',
+            icon: 'minus',
+            title: '财务复核（条件节点）',
+            flag: '未触发',
+            meta: ['等于阈值，不触发'],
+            note: order.financeNote
+          };
+          issueStep = {
+            state: 'done',
+            icon: 'check',
+            title: '下达：按供应商拆发 2 份备货任务',
+            flag: '',
+            meta: ['按供应商拆发'],
+            note: '已按供应商拆发 2 份备货任务，供应商自批准后可见任务。'
+          };
+        } else {
+          financeStep = {
+            state: 'current',
+            tone: 'finance',
+            icon: 'clock',
+            title: '财务复核（条件节点）',
+            flag: '当前节点',
+            meta: ['财务专员 李静', '等待复核'],
+            note: order.financeNote
+          };
+          issueStep = {
+            state: 'wait',
+            icon: '',
+            title: '下达：按供应商拆发 2 份备货任务',
+            flag: '',
+            meta: ['复核通过后'],
+            note: '财务复核通过后才下达，并同样按供应商拆发；本页不办理财务复核。'
+          };
+        }
+      } else {
+        approveStep = {
+          state: 'rejected',
+          icon: 'x',
+          title: '采购主管审核',
+          flag: '已驳回',
+          meta: [ACTOR, res.at],
+          note: '驳回原因：' + res.reason
+        };
+        financeStep = {
+          state: 'skip',
+          icon: 'minus',
+          title: '财务复核（条件节点）',
+          flag: '未触发',
+          meta: ['审批已驳回'],
+          note: '本单已驳回，不进入财务复核。'
+        };
+        issueStep = {
+          state: 'skip',
+          icon: 'minus',
+          title: '下达：按供应商拆发 2 份备货任务',
+          flag: '未触发',
+          meta: ['不产生下达任务'],
+          note: '本单退回申请人补充说明，未生效额度释放。'
+        };
+      }
+    }
+
+    steps.push(approveStep, financeStep, issueStep);
+
+    var items = steps.map(function (step) {
+      var mark = step.icon ? icon(step.icon) : (step.state === 'wait' ? icon('minus') : icon('check'));
+      var flag = step.flag ? '<span class="flow-flag">' + step.flag + '</span>' : '';
+      var meta = step.meta.map(function (m) { return '<span>' + m + '</span>'; }).join('');
+      return '<li class="flow-item" data-state="' + step.state + '"' + (step.tone ? ' data-tone="' + step.tone + '"' : '') + '>'
+        + '<span class="flow-mark" aria-hidden="true">' + mark + '</span>'
+        + '<div class="flow-main">'
+        + '<p class="flow-title"><span class="flow-name">' + step.title + '</span>' + flag + '</p>'
+        + '<p class="flow-meta">' + meta + '</p>'
+        + '<p class="flow-note">' + step.note + '</p>'
+        + '</div></li>';
+    }).join('');
+
+    return '<section class="doc-section" aria-labelledby="flowTitle">'
+      + '<div class="sec-head"><h3 class="sec-title" id="flowTitle">审批流程</h3><span class="sec-meta">提交 / 主管审核 / 财务复核（条件） / 下达</span></div>'
+      + '<ol class="flow">' + items + '</ol>'
+      + '</section>';
+  }
+
+  function renderDoc() {
+    var order = ORDERS[state.active];
+    var res = resultOf(state.active);
+    var layer = state.layer;
+
+    var head = '<header class="doc-head">'
+      + '<p class="doc-eyebrow">采购单 / 手动补库存（无销售单）</p>'
+      + '<div class="doc-title-row">'
+      + '<h2 class="doc-no">' + order.id + '</h2>'
+      + tagHtml(order.id)
+      + '<div class="layers" role="tablist" aria-label="单据信息层">'
+      + '<button type="button" class="layer-tab" role="tab" id="layer-tab-detail" data-layer="detail" aria-controls="layer-panel-detail" aria-selected="' + (layer === 'detail' ? 'true' : 'false') + '" tabindex="' + (layer === 'detail' ? '0' : '-1') + '">审批详情</button>'
+      + '<button type="button" class="layer-tab" role="tab" id="layer-tab-flow" data-layer="flow" aria-controls="layer-panel-flow" aria-selected="' + (layer === 'flow' ? 'true' : 'false') + '" tabindex="' + (layer === 'flow' ? '0' : '-1') + '">审批流程</button>'
+      + '<button type="button" class="layer-tab" role="tab" id="layer-tab-record" data-layer="record" aria-controls="layer-panel-record" aria-label="审批记录，' + (res ? 2 : 1) + ' 条" aria-selected="' + (layer === 'record' ? 'true' : 'false') + '" tabindex="' + (layer === 'record' ? '0' : '-1') + '">审批记录<span class="layer-count" aria-hidden="true">' + (res ? 2 : 1) + '</span></button>'
+      + '</div>'
+      + '</div>'
+      + peopleHtml()
+      + '</header>';
+
+    var strip = res ? resultStripHtml(order, res) : '';
+
+    var detail = '<div class="doc-body" id="layer-panel-detail" role="tabpanel" aria-labelledby="layer-tab-detail"' + (layer === 'detail' ? '' : ' hidden') + '>'
+      + factsHtml()
+      + linesHtml(order)
+      + '</div>';
+
+    var flow = '<div class="doc-body" id="layer-panel-flow" role="tabpanel" aria-labelledby="layer-tab-flow"' + (layer === 'flow' ? '' : ' hidden') + '>'
+      + flowHtml(order, res)
+      + '</div>';
+
+    var record = '<div class="doc-body" id="layer-panel-record" role="tabpanel" aria-labelledby="layer-tab-record"' + (layer === 'record' ? '' : ' hidden') + '>'
+      + recordHtml(order, res)
+      + '</div>';
+
+    UI.doc.innerHTML = head + strip + detail + flow + record;
+    UI.doc.setAttribute('aria-labelledby', 'order-tab-' + order.id);
+  }
+
+  /* ---------- render: approval rail ---------- */
+
+  function thresholdHtml(order) {
+    return '<section class="rail-block">'
+      + '<div class="rail-label-row"><span class="rail-label">阈值关系</span><span class="th-ref">财务复核阈值 ¥50,000.00</span></div>'
+      + '<p class="th-verdict">' + icon(order.relation.icon) + '<span>' + order.relation.verdict + '</span></p>'
+      + '</section>';
+  }
+
+  function routeHtml(order, res) {
+    if (res && res.kind === 'rejected') {
+      return '<section class="rail-block">'
+        + '<p class="rail-label">驳回后去向</p>'
+        + '<p class="route-title">' + icon('arrow-right') + '<span>已退回申请人，等待补充说明</span></p>'
+        + '<p class="route-note">驳回原因已记入审批记录；本单不会下达，未生效额度释放。</p>'
+        + '</section>';
+    }
+    var financeRoute = order.route.title.indexOf('待财务复核') >= 0;
+    return '<section class="rail-block">'
+      + '<p class="rail-label">批准后去向</p>'
+      + '<p class="route-title' + (financeRoute ? ' finance' : '') + '">' + icon('arrow-right') + '<span>' + order.route.title + '</span></p>'
+      + '<p class="route-note">' + order.route.note + '</p>'
+      + '</section>';
+  }
+
+  function resultBlockHtml(res) {
+    var cls = res.kind === 'rejected'
+      ? 'bad'
+      : (res.status === '待财务复核' ? 'finance' : 'ok');
+    var reason = res.kind === 'rejected'
+      ? '<p class="rr-reason">驳回原因：' + esc(res.reason) + '</p>'
+      : '';
+    return '<section class="rail-result" id="railResult" tabindex="-1" aria-label="审批结果">'
+      + '<p class="rail-label">审批结果</p>'
+      + '<p class="rr-title ' + cls + '">' + res.title + '</p>'
+      + '<p class="rr-meta"><span>' + res.actor + '</span><time>' + res.at + '</time></p>'
+      + reason
+      + '</section>';
+  }
+
+  function actionsHtml(res) {
+    if (res) {
+      return '<div class="rail-actions">'
+        + '<div class="btn-pair">'
+        + '<button type="button" class="btn" disabled aria-describedby="lockedNote">' + icon('x') + '驳回</button>'
+        + '<button type="button" class="btn" disabled aria-describedby="lockedNote">' + icon('check') + '批准</button>'
+        + '</div>'
+        + '<p class="locked-note" id="lockedNote">' + icon('lock') + '<span>该单已有审批结果，不会产生第二次审批。</span></p>'
+        + '</div>';
+    }
+    return '<div class="rail-actions">'
+      + '<div class="btn-pair">'
+      + '<button type="button" class="btn danger-outline" data-action="reject">' + icon('x') + '驳回</button>'
+      + '<button type="button" class="btn primary" data-action="approve">' + icon('check') + '批准</button>'
+      + '</div>'
+      + '<p class="action-hint">批准需二次确认；驳回须填写原因。</p>'
+      + '</div>';
+  }
+
+  function renderRail() {
+    var order = ORDERS[state.active];
+    var res = resultOf(state.active);
+    var node = '当前节点：主管审核';
+    if (res) {
+      if (res.kind === 'rejected' || res.status === '已下达') node = '审批结束';
+      else node = '主管审批已完成 · 待财务复核';
+    }
+
+    var html = '<div class="rail-head">'
+      + '<span class="rail-kicker">审批</span>'
+      + '<span class="rail-node">' + node + '</span>'
+      + '</div>'
+      + '<div class="rail-body">'
+      + '<div class="rail-amount"><p class="rail-label">整单含税总额</p><p class="rail-value">' + order.total + '</p></div>';
+
+    if (res) {
+      if (res.kind === 'approved') html += thresholdHtml(order);
+      html += resultBlockHtml(res);
+      html += routeHtml(order, res);
+    } else {
+      html += thresholdHtml(order);
+      html += '<section class="rail-block"><p class="rail-label">审批规则</p><p class="rule-text">' + RULE_TEXT + '</p></section>';
+      html += routeHtml(order, res);
+    }
+
+    html += '</div>' + actionsHtml(res);
+    UI.rail.innerHTML = html;
+  }
+
+  /* ---------- render: counts ---------- */
+
+  function renderCounts() {
+    var n = pendingCount();
+    UI.topCount.textContent = '主管待审 ' + n + ' 单';
+    UI.navPending.textContent = String(n);
+    UI.navPending.title = '主管待审 ' + n + ' 单';
+    UI.navPending.hidden = n === 0;
+  }
+
+  function renderAll() {
+    renderTabs();
+    renderDoc();
+    renderRail();
+    renderCounts();
+  }
+
+  /* ---------- actions ---------- */
+
+  function selectOrder(id, focusTab) {
+    if (!ORDERS[id] || state.active === id) {
+      if (focusTab) {
+        var currentTab = UI.orderTabs.querySelector('[data-order="' + id + '"]');
+        if (currentTab) currentTab.focus();
+      }
+      return;
+    }
+    state.active = id;
+    renderAll();
+    if (UI.content) UI.content.scrollTop = 0;
+    if (focusTab) {
+      var tab = UI.orderTabs.querySelector('[data-order="' + id + '"]');
+      if (tab) tab.focus();
+    }
+    announce('已切换到 ' + id + '，状态：' + statusText(id) + '。');
+  }
+
+  function selectLayer(layer) {
+    if (state.layer === layer) {
+      var same = UI.doc.querySelector('[data-layer="' + layer + '"]');
+      if (same) same.focus();
+      return;
+    }
+    state.layer = layer;
+    renderDoc();
+    var tab = UI.doc.querySelector('[data-layer="' + layer + '"]');
+    if (tab) tab.focus();
+    var layerName = layer === 'detail' ? '审批详情' : (layer === 'flow' ? '审批流程' : '审批记录');
+    announce('已显示' + layerName + '。');
+  }
+
+  function submitResult(result) {
+    if (resultOf(state.active)) return;
+    state.results[state.active] = result;
+    closeDialog(false);
+    renderAll();
+    var target = document.getElementById('railResult');
+    if (target) target.focus({ preventScroll: true });
+    announce(state.active + ' 审批结果：' + result.title + '。审批记录已更新。');
+  }
+
+  function approveCurrent() {
+    var order = ORDERS[state.active];
+    if (resultOf(state.active)) return;
+    submitResult({
+      kind: 'approved',
+      title: order.approve.title,
+      status: order.approve.status,
+      actor: ACTOR,
+      at: nowText(),
+      desc: order.approve.desc,
+      reason: ''
+    });
+  }
+
+  function rejectCurrent() {
+    if (resultOf(state.active)) return;
+    var reason = UI.rejectReason.value.trim();
+    if (!reason) {
+      UI.rejectError.hidden = false;
+      UI.rejectReason.setAttribute('aria-invalid', 'true');
+      UI.rejectReason.focus();
+      return;
+    }
+    submitResult({
+      kind: 'rejected',
+      title: '已驳回',
+      status: '已驳回',
+      actor: ACTOR,
+      at: nowText(),
+      desc: '',
+      reason: reason
+    });
+  }
+
+  /* ---------- dialogs ---------- */
+
+  function focusables(container) {
+    /* 只取真正的 HTML 可聚焦元素：SVG <use> 的 offsetParent 是 undefined 而非 null，会把焦点陷阱带偏 */
+    var nodes = container.querySelectorAll('button, textarea, input, select, a[href], [tabindex]:not([tabindex="-1"])');
+    return Array.prototype.filter.call(nodes, function (el) {
+      return el instanceof HTMLElement && !el.disabled && el.offsetParent !== null;
+    });
+  }
+
+  function openDialog(dialog, trigger, initialFocus) {
+    activeDialog = dialog;
+    lastFocus = trigger || document.activeElement;
+    UI.dialogLayer.hidden = false;
+    dialog.hidden = false;
+    var target = initialFocus || focusables(dialog)[0] || dialog;
+    target.focus();
+  }
+
+  function closeDialog(restoreFocus) {
+    if (!activeDialog) return;
+    var dialog = activeDialog;
+    dialog.hidden = true;
+    UI.dialogLayer.hidden = true;
+    activeDialog = null;
+    if (restoreFocus && lastFocus && document.contains(lastFocus)) {
+      lastFocus.focus();
+    }
+    lastFocus = null;
+  }
+
+  function openApproveDialog(trigger) {
+    var order = ORDERS[state.active];
+    if (resultOf(state.active)) return;
+    UI.approveOrderNo.textContent = order.id;
+    UI.approveAmount.textContent = order.total;
+    UI.approveRouteTitle.innerHTML = icon('arrow-right') + '<span>' + order.route.title + '</span>';
+    UI.approveRouteTitle.classList.toggle('finance', order.route.title.indexOf('待财务复核') >= 0);
+    UI.approveRouteNote.textContent = order.route.note;
+    UI.approveNote.textContent = '确认后本单状态变为「' + order.approve.status + '」，并将 陈立（采购主管） 与操作时间写入审批记录。';
+    openDialog(UI.approveDialog, trigger);
+  }
+
+  function openRejectDialog(trigger) {
+    var order = ORDERS[state.active];
+    if (resultOf(state.active)) return;
+    UI.rejectOrderNo.textContent = order.id;
+    UI.rejectAmount.textContent = order.total;
+    UI.rejectReason.value = '';
+    UI.rejectReason.setAttribute('aria-invalid', 'false');
+    UI.rejectError.hidden = true;
+    openDialog(UI.rejectDialog, trigger, UI.rejectReason);
+  }
+
+  /* ---------- events ---------- */
+
+  UI.orderTabs.addEventListener('click', function (event) {
+    var tab = event.target.closest('[role="tab"]');
+    if (tab && tab.dataset.order) selectOrder(tab.dataset.order, true);
+  });
+
+  UI.doc.addEventListener('click', function (event) {
+    var tab = event.target.closest('[data-layer]');
+    if (tab) selectLayer(tab.dataset.layer);
+  });
+
+  UI.rail.addEventListener('click', function (event) {
+    var button = event.target.closest('button[data-action]');
+    if (!button) return;
+    if (resultOf(state.active)) return;
+    if (button.dataset.action === 'approve') openApproveDialog(button);
+    else openRejectDialog(button);
+  });
+
+  UI.approveConfirmBtn.addEventListener('click', approveCurrent);
+  UI.rejectConfirmBtn.addEventListener('click', rejectCurrent);
+
+  UI.rejectReason.addEventListener('input', function () {
+    if (!UI.rejectError.hidden) {
+      UI.rejectError.hidden = true;
+      UI.rejectReason.setAttribute('aria-invalid', 'false');
+    }
+  });
+
+  UI.dialogLayer.addEventListener('click', function (event) {
+    if (event.target.closest('[data-close]')) {
+      closeDialog(true);
+      return;
+    }
+    if (event.target === UI.dialogBackdrop) closeDialog(true);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (!activeDialog) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeDialog(true);
+      return;
+    }
+    if (event.key === 'Tab') {
+      var list = focusables(activeDialog);
+      if (!list.length) {
+        event.preventDefault();
+        return;
+      }
+      var first = list[0];
+      var last = list[list.length - 1];
+      var inside = list.indexOf(document.activeElement) >= 0;
+      if (!inside) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  function wireTabKeys(container, onPick) {
+    container.addEventListener('keydown', function (event) {
+      var tabs = Array.prototype.slice.call(container.querySelectorAll('[role="tab"]'));
+      var index = tabs.indexOf(document.activeElement);
+      if (index < 0) return;
+      var nextIndex = null;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = tabs.length - 1;
+      if (nextIndex === null) return;
+      event.preventDefault();
+      onPick(tabs[nextIndex]);
+    });
+  }
+
+  wireTabKeys(UI.orderTabs, function (tab) { selectOrder(tab.dataset.order, true); });
+  wireTabKeys(UI.doc, function (tab) { selectLayer(tab.dataset.layer); });
+
+  /* 跳过导航后把焦点交给主内容区，保证键盘用户能继续 Tab */
+  var skipLink = document.querySelector('.skip-link');
+  if (skipLink) {
+    skipLink.addEventListener('click', function () {
+      window.setTimeout(function () { UI.content.focus(); }, 0);
+    });
+  }
+
+  /* ---------- boot ---------- */
+  renderAll();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { /* fonts are local system stacks */ });
+  }
+})();
+</script>
+<noscript>
+  <p style="position:fixed;left:16px;right:16px;bottom:16px;z-index:210;margin:0;padding:12px 16px;background:#1F2328;color:#fff;border-radius:6px;font:14px/1.6 'PingFang SC','Microsoft YaHei',sans-serif;">
+    本页是静态演示，需要启用 JavaScript 才能切换采购单、批准、驳回并查看审批记录。
+  </p>
+</noscript>
+</body>
+</html>

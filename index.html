@@ -3,66 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>静态页面导航</title>
+  <title>采购单审核 · 单次提示词 A/B 对比</title>
+  <style>
+    body {
+      max-width: 52rem;
+      margin: 3rem auto;
+      padding: 0 1.25rem;
+      background: #f5f7fa;
+      color: #1c2938;
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+    h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: #e9eef5; }
+    th, td { padding: .35rem .75rem; text-align: left; border-bottom: 1px solid #c7d1df; }
+    a { display: inline-block; padding: .55rem 0; color: #174d91; }
+    details { margin-bottom: .75rem; padding: 0 1rem; }
+    table, details { background: #fff; }
+    summary { padding: .65rem 0; font-weight: 600; cursor: pointer; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+    :focus-visible { outline: 2px solid #174d91; outline-offset: 3px; }
+  </style>
 </head>
 <body>
   <main>
-    <h1>静态页面导航</h1>
-    <nav aria-label="项目页面">
-      <ul>
-        <li><a href="./codex/A/output/index.html">Codex A</a></li>
-        <li><a href="./codex/B/output/index.html">Codex B</a></li>
-        <li><a href="./dsh/A/output/index.html">DSH A</a></li>
-        <li><a href="./dsh/B/output/index.html">DSH B</a></li>
-        <li><a href="./workbuddy/A/output/index.html">WorkBuddy A</a></li>
-        <li><a href="./workbuddy/B/output/index.html">WorkBuddy B</a></li>
-      </ul>
+    <h1>采购单审核</h1>
+    <p>单次提示词生成 · A/B 对比</p>
+    <nav aria-label="采购单审核演示">
+      <table>
+        <thead>
+          <tr><th scope="col">工具</th><th scope="col">A 组</th><th scope="col">B 组</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Codex</th>
+            <td><a href="./codex/A/procurement-review.Vya8Swha/index.html" aria-label="打开 Codex A 组">打开 A</a></td>
+            <td><a href="./codex/B/采购单审核-fgU7sX/index.html" aria-label="打开 Codex B 组">打开 B</a></td>
+          </tr>
+          <tr>
+            <th scope="row">DSH</th>
+            <td><a href="./dsh/A/output-20261203-200750-purchase-review/index.html" aria-label="打开 DSH A 组">打开 A</a></td>
+            <td><a href="./dsh/B/procurement-approval-20261203/index.html" aria-label="打开 DSH B 组">打开 B</a></td>
+          </tr>
+          <tr>
+            <th scope="row">WorkBuddy</th>
+            <td><a href="./workbuddy/A/output/req023-audit-20261203-200644-2400/index.html" aria-label="打开 WorkBuddy A 组">打开 A</a></td>
+            <td><a href="./workbuddy/B/cg-approval-20261203-200856/index.html" aria-label="打开 WorkBuddy B 组">打开 B</a></td>
+          </tr>
+        </tbody>
+      </table>
     </nav>
     <section aria-labelledby="prompts">
-      <h2 id="prompts">实验提示词</h2>
-      <p>Codex、DSH 和 WorkBuddy 的同组版本使用同一份提示词。两组均由评审者从三个初稿方向中选一个，再进入第二阶段。</p>
-      <details>
-        <summary>A 组原始提示词</summary>
-        <pre style="white-space: pre-wrap; overflow-wrap: anywhere">本轮使用当前模型的基础能力完成设计，不加载、检索或调用任何设计类 skill。
-请根据当前工作区的 spec/，为徐州供应链项目制作中文桌面管理后台的静态交互稿。评审对象是采购员、采购主管、财务和供应商。
-
-本次只做 REQ-023 中 AC-023-04 涉及的采购审批与下达。先读 spec/README.md，再读该需求、验收场景及其引用的状态和权限规则。围绕采购提交、主管审核、必要时财务复核、驳回重提和供应商查看本方任务，做出可以实际点击演示的流程。角色可在演示中切换。
-
-各版本使用相同的两笔虚构采购单：
-CG-001 为自动缺口采购，整单含税 50,000.00 元，甲供方 30,000.00 元、乙供方 20,000.00 元。
-CG-002 为手动补库采购，整单含税 50,000.01 元，甲供方 30,000.00 元、乙供方 20,000.01 元。
-其余演示字段可补齐，业务规则以规格为准。提供可重复演示的初始状态。
-
-第一阶段：以同一个“采购主管审核 CG-002”场景制作三个设计方向。每个方向交付可离线打开的 HTML，以及 1440×900、同一初始状态的真实浏览器截图，放在 design-demos/。每个方向用一句话说明设计取舍。提交三个方向后停下，等我选择。
-
-第二阶段：收到我的选择后，沿选定方向完成上述交互，交付入口为 output/index.html。双击即可离线演示，使用本地资源和模拟数据。请实际操作正常和驳回路径，核对临界金额、角色可见范围和重复操作，并在 1440×900 和 1366×768 下检查。交付原始文件、关键状态截图，以及实际验证结果。
-
-工作范围限当前实验目录及本轮授权工具。不要读取其他工作区、历史对话、原项目已有原型或其他参测 agent 的结果。页面上不要显示 agent 或技能名称。遇到规格没有定义的业务决定，标出来；可逆的排版和交互细节自行处理。</pre>
-      </details>
-      <details>
-        <summary>B 组原始提示词</summary>
-        <pre style="white-space: pre-wrap; overflow-wrap: anywhere">本轮同时使用 skills/huashu-design/ 和 skills/ui-ux-pro-max/ 中的完整技能。先读各自的 SKILL.md。花叔用于方向探索和截图打磨，UI UX Pro Max 用于检索适合桌面采购后台的设计系统及交互建议。以 spec/ 为业务依据。花叔脚本的 HUASHU_DESIGN_HOME 设为当前工作区下的 .huashu-design。交付时简记实际执行的技能步骤、检索词和采用的建议；工具未能运行时如实说明。
-
-请根据当前工作区的 spec/，为徐州供应链项目制作中文桌面管理后台的静态交互稿。评审对象是采购员、采购主管、财务和供应商。
-
-本次只做 REQ-023 中 AC-023-04 涉及的采购审批与下达。先读 spec/README.md，再读该需求、验收场景及其引用的状态和权限规则。围绕采购提交、主管审核、必要时财务复核、驳回重提和供应商查看本方任务，做出可以实际点击演示的流程。角色可在演示中切换。
-
-各版本使用相同的两笔虚构采购单：
-CG-001 为自动缺口采购，整单含税 50,000.00 元，甲供方 30,000.00 元、乙供方 20,000.00 元。
-CG-002 为手动补库采购，整单含税 50,000.01 元，甲供方 30,000.00 元、乙供方 20,000.01 元。
-其余演示字段可补齐，业务规则以规格为准。提供可重复演示的初始状态。
-
-第一阶段：以同一个“采购主管审核 CG-002”场景制作三个设计方向。每个方向交付可离线打开的 HTML，以及 1440×900、同一初始状态的真实浏览器截图，放在 design-demos/。每个方向用一句话说明设计取舍。提交三个方向后停下，等我选择。
-
-第二阶段：收到我的选择后，沿选定方向完成上述交互，交付入口为 output/index.html。双击即可离线演示，使用本地资源和模拟数据。请实际操作正常和驳回路径，核对临界金额、角色可见范围和重复操作，并在 1440×900 和 1366×768 下检查。交付原始文件、关键状态截图，以及实际验证结果。
-
-工作范围限当前实验目录及本轮授权工具。不要读取其他工作区、历史对话、原项目已有原型或其他参测 agent 的结果。页面上不要显示 agent 或技能名称。遇到规格没有定义的业务决定，标出来；可逆的排版和交互细节自行处理。</pre>
-      </details>
-      <h3>B 组技能的 GitHub 仓库</h3>
+      <h2 id="prompts">原始提示词</h2>
       <ul>
-        <li><a href="https://github.com/alchaincyf/huashu-design">花叔 Design</a></li>
-        <li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max</a></li>
+        <li><strong>A 组</strong>只读需求规格，直接实现一版，全程不读取设计技能（skills）。</li>
+        <li><strong>B 组</strong>使用两个设计技能。花叔 Design 用于探索三个设计方向并通过截图打磨，UI UX Pro Max 用于查询交互和可访问性建议。由 AI 选定一版继续完成。</li>
       </ul>
+      <details>
+        <summary>A 组提示词</summary>
+        <pre>请直接根据 /Users/Geoffrey/www/supply-chain/FDE-work-1/spec/ 中的 REQ-023、AC-023-04 和审批权限规则，做一个中文 PC 端「采购单审核」单页。只读原位置的 spec，不移动、复制或修改输入资料，不读取《AI设计.md》、设计 skills、已有页面或其他会话产物。直接实现一版，布局和操作位置由你决定。
+
+页面供有审批权限的采购主管使用。固定两张待审的手动补库存演示单，申请人与主管不同，两家供应商资格、报价和交期均有效，到货仓均为徐州总仓。CG-001 含两行：甲粮油供应商的大米（25 公斤/袋），200 袋 × 120.00 元；乙粮油供应商的食用油（5 升×4 桶/箱），100 箱 × 260.00 元。整单含税 50,000.00 元。CG-002 仅将食用油单价改为 260.01 元，整单含税 50,001.00 元。
+
+默认打开 CG-001，可在同页切换两单。主管在批准前应能核对明细、总额及批准后的去向。批准 CG-001 后显示「已下达」，批准 CG-002 后显示「待财务复核」，由另一名财务人员接手。驳回必须填写原因，提交后可查，重复操作不产生第二次审批结果。刷新恢复初始演示数据。
+
+所有产物写入本次会话独占的新输出目录。交付可断网双击打开的 index.html，不接后端。用浏览器实测上述两种批准结果、空原因驳回被拦截、填写原因后驳回成功。检查键盘操作、可见焦点、文字状态提示和正文对比度至少 4.5:1。在 1366×768 和 1920×1080 下各保存一张 CG-001 初始截图。最终给出 HTML、截图路径和四项实测结果，未验证项如实标明。</pre>
+      </details>
+      <details>
+        <summary>B 组提示词</summary>
+        <pre>请根据 /Users/Geoffrey/www/supply-chain/FDE-work-1/spec/ 中的 REQ-023、AC-023-04 和审批权限规则，做一个中文 PC 端「采购单审核」单页。按 /Users/Geoffrey/github/k/knowledge/AI笔记/AI设计.md 的「从需求文档到交互稿」执行。直接从原位置只读使用 spec、该文档和以下两个 skills，不移动、复制或修改它们，不读取已有页面或其他会话产物。
+
+先提取主管要作的判断、所需字段和容易误判的审批边界。按 /Users/Geoffrey/.agents/skills/huashu-design/SKILL.md 的网页流程，从「最佳设计师、现实参照、风格轮盘」各提两个候选，选出三个有实质差异的方向。三版使用下方相同数据，各做完整 HTML、各做一轮截图打磨，以同一视口展示 CG-001。重点比较信息主次、明细密度和审批操作位置。本次明确授权跳过人工选稿，由 AI 选定后继续：优先选主管最容易判断批准去向、核对整单金额并避免误操作的一版。保留三份初稿和截图，在 direction-approved.md 记录选稿依据。单页沿用选定稿的样式，尚未解决的交互或可访问性问题按 /Users/Geoffrey/.agents/skills/ui-ux-pro-max/SKILL.md 查询。正式版至少做两轮截图打磨，记录在 polish-log.md。将 HUASHU_DESIGN_HOME 设在本次输出目录内。
+
+页面供有审批权限的采购主管使用。固定两张待审的手动补库存演示单，申请人与主管不同，两家供应商资格、报价和交期均有效，到货仓均为徐州总仓。CG-001 含两行：甲粮油供应商的大米（25 公斤/袋），200 袋 × 120.00 元；乙粮油供应商的食用油（5 升×4 桶/箱），100 箱 × 260.00 元。整单含税 50,000.00 元。CG-002 仅将食用油单价改为 260.01 元，整单含税 50,001.00 元。
+
+默认打开 CG-001，可在同页切换两单。主管在批准前应能核对明细、总额及批准后的去向。批准 CG-001 后显示「已下达」，批准 CG-002 后显示「待财务复核」，由另一名财务人员接手。驳回必须填写原因，提交后可查，重复操作不产生第二次审批结果。刷新恢复初始演示数据。
+
+所有产物写入本次会话独占的新输出目录。交付可断网双击打开的 index.html，不接后端。用浏览器实测上述两种批准结果、空原因驳回被拦截、填写原因后驳回成功。检查键盘操作、可见焦点、文字状态提示和正文对比度至少 4.5:1。在 1366×768 和 1920×1080 下各保存一张 CG-001 初始截图。最终给出 HTML、截图路径和四项实测结果，未验证项如实标明。</pre>
+      </details>
     </section>
   </main>
 </body>

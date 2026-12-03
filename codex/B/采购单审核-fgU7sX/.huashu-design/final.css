@@ -1,0 +1,41 @@
+@media(min-width:1181px){.spec{display:inline;margin-left:6px}.queue{min-height:254px}}
+.top-inner{min-height:58px}
+.intro{padding:20px 0 18px}
+.doc-head{padding-block:17px 14px}
+.meta{margin-top:13px}
+.details-heading{padding-block:11px}
+th,td{padding-block:10px}
+.checks{padding-block:14px}
+
+.decision-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.decision-id{color:var(--muted);font-size:13px;font-weight:680;letter-spacing:.03em}
+.sum-box{padding:13px 14px}
+#boundary strong{display:block;color:var(--ink);font-size:14px;margin-top:4px}
+.decision[data-outcome=finance] .sum-box,.badge[data-state=finance]{background:var(--warnbg);color:var(--warning)}
+.decision[data-outcome=finance] .sum-label,.decision[data-outcome=finance] #destination{color:var(--warning)}
+.decision[data-outcome=rejected] #destination{color:var(--error)}
+.route li:last-child{padding-right:2px}
+.order[aria-pressed=true] .order-status{color:var(--brand)}
+.table-wrap:focus-visible{outline-offset:-3px}
+@media(min-width:1600px){
+  .workspace{grid-template-columns:220px minmax(0,1fr) 344px;gap:20px}
+  .intro{padding-block:26px}
+  .decision{padding:22px}
+  .doc-head{padding-block:21px 18px}
+  th,td{padding-block:13px}
+  .checks{padding-block:18px}
+}
+
+#explanation,#modal-impact{text-wrap:pretty}
+.decision[data-outcome=finance] .route li:last-child::before{background:var(--warning);border-color:var(--warning)}
+.decision[data-outcome=rejected] .route li:last-child::before{background:var(--error);border-color:var(--error)}
+.modal-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 13px;background:var(--soft);border:1px solid var(--line);border-radius:6px}
+.modal-facts dd{color:var(--ink);font-size:17px}
+#modal-summary{margin-top:13px}
+#modal-impact{margin-top:11px;color:var(--ink)}
+.modal-actions button{min-width:86px}
+#reason-error{min-height:1.55em}
+#reason-error:empty{display:block}
+@media(min-width:1181px){th:first-child{width:60px}}
+
+.scroll-hint{color:var(--muted);font-size:14px;padding:0 14px 8px}
